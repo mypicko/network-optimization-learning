@@ -96,9 +96,9 @@
     const m = p.stages.flatMap((s) => s.modules).find((x) => x.id === mid);
     return m ? m.title : null;
   }
-  // 术语的“深入学习”链接：m → 5G 路径模块，lm → LTE 路径模块（页面加载了对应路径数据才显示）
+  // 术语的“深入学习”链接：m → 5G 路径模块，lm → LTE 路径模块，im → IMS 路径模块（页面加载了对应路径数据才显示）
   function deeperLinks(e, prefix) {
-    return [["5g", e.m], ["lte", e.lm]].filter(([t, mid]) => mid && moduleTitle(mid, t))
+    return [["5g", e.m], ["lte", e.lm], ["ims", e.im]].filter(([t, mid]) => mid && moduleTitle(mid, t))
       .map(([t, mid]) => `<a href="pathway.html?t=${t}#${esc(mid)}">${prefix}${esc(moduleTitle(mid, t))}</a>`);
   }
 
@@ -183,7 +183,7 @@
     root.innerHTML = `
       <section class="hero">
         <h1>术语表</h1>
-        <p>收录 ${(window.GLOSSARY || []).length} 个 5G 常用术语和缩写${ENTRIES.some((e) => e.mine) ? `，另有 ${ENTRIES.filter((e) => e.mine).length} 条你自己添加或修改的释义（仅你可见）` : ""}。网站正文中带下划线的词，鼠标悬停（手机上点一下）就能看到解释；选中任意词语后右键，可以添加自己的释义。</p>
+        <p>收录 ${(window.GLOSSARY || []).length} 个 5G、4G、IMS 常用术语和缩写${ENTRIES.some((e) => e.mine) ? `，另有 ${ENTRIES.filter((e) => e.mine).length} 条你自己添加或修改的释义（仅你可见）` : ""}。网站正文中带下划线的词，鼠标悬停（手机上点一下）就能看到解释；选中任意词语后右键，可以添加自己的释义。</p>
       </section>
       <div class="gl-tools">
         <input type="search" id="gl-q" placeholder="搜索缩写、英文或中文，如 PRB、会话、干扰" autocomplete="off">

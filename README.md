@@ -21,6 +21,8 @@
 - **4G LTE**（已上线，`pathway.html?t=lte`）：8 个阶段、39 个模块、约 150 小时，题库 156 道客观题、10 个原创案例、5 段信令日志
   无线与系统基础 → 网络架构与标识 → 物理层 → 高层协议与空口流程 → EPC 核心网 → 语音与互操作 → 网络规划与优化（网优方向，选学）→ 演进
   内容稿在 `tools/lte-parts/`（各阶段路线条目与题目，`node tools/lte-parts/build.cjs` 合成 `data/pathways/lte.js` 和 `data/exam/lte.js`），讲解在 `data/lessons/lte/L0–L7.js`
+- **IMS 与语音**（已上线，`pathway.html?t=ims`）：8 个阶段、34 个模块、约 127 小时，题库 136 道客观题、10 个原创案例、5 段信令日志
+  内容稿在 `tools/ims-parts/`（`node tools/ims-parts/build.cjs` 合成 `data/pathways/ims.js` 和 `data/exam/ims.js`），讲解在 `data/lessons/ims/L0–L7.js`
 - 跨路线互链：模块里的“相关路线”（字段 `xref`）在 5G 和 LTE 对应模块之间互相跳转；考试、案例库顶部可切换主题
 - IMS 与语音、射频与天线、承载传输、无线网优、O-RAN、蜂窝物联网、卫星 NTN：规划中
 
@@ -51,6 +53,9 @@ data/pathways/5g.js      5G 路径内容
 data/pathways/lte.js     LTE 路径内容（由 tools/lte-parts/build.cjs 生成）
 data/lessons/lte/L*.js   LTE 各阶段知识讲解
 data/exam/lte.js / data/cases/lte.js / data/logs/lte.js  LTE 题库、案例、信令日志
+data/pathways/ims.js     IMS 路径内容（由 tools/ims-parts/build.cjs 生成）
+data/lessons/ims/L*.js   IMS 各阶段知识讲解
+data/exam/ims.js / data/cases/ims.js / data/logs/ims.js  IMS 题库、案例、信令日志
 assets/topic-switch.js   考试 / 案例库的主题切换条
 data/lessons/5g/*.js    5G 各模块的知识讲解（s0–s7 按原阶段分文件；planning / optimization / ai 为网优方向和 AI 网优模块）
 assets/lesson.js         讲解与课程的共用渲染器（小节编号、配图）

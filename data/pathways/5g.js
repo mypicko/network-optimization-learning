@@ -663,7 +663,7 @@ window.PATHWAYS["5g"] = {
           id: "s5-voice",
           title: "5G 语音：EPS Fallback 与 VoNR",
           hours: 4,
-          xref: [{ t: "lte", m: "lte-volte", note: "VoLTE 基础" }, { t: "lte", m: "lte-srvcc", note: "语音连续性" }],
+          xref: [{ t: "lte", m: "lte-volte", note: "VoLTE 基础" }, { t: "lte", m: "lte-srvcc", note: "语音连续性" }, { t: "ims", m: "ims-vonr", note: "IMS 路线：VoNR 与 EPS Fallback 详解" }],
           goals: [
             "理解 5G 语音的两种方案：EPS Fallback 与 VoNR",
             "理解 IMS 在 5G 语音中的角色",

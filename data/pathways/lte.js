@@ -1459,6 +1459,11 @@ window.PATHWAYS["lte"] = {
               "t": "5g",
               "m": "s5-voice",
               "note": "5G 语音：EPS Fallback 与 VoNR"
+            },
+            {
+              "t": "ims",
+              "m": "ims-call",
+              "note": "IMS 路线：VoLTE 主被叫流程详解"
             }
           ]
         },
@@ -1507,7 +1512,14 @@ window.PATHWAYS["lte"] = {
               "a": "基本 SRVCC 的会话转移要一直通知到对端（远端更新），路径长、时延大。eSRVCC 在拜访网 P-CSCF 附近引入 ATCF/ATGW 作为媒体锚点，STN-SR 指向 ATCF，切换时只需在本地把媒体从 LTE 侧切到 MSC 侧，对端无感，中断时间显著缩短。"
             }
           ],
-          "practice": "在 LTE 覆盖边缘（如地下车库入口）用 VoLTE 通话并慢慢走出覆盖，在日志里找出 B2 测量报告、MobilityFromEUTRACommand 及在 3G/2G 的切换完成，估算从最后一个 LTE 语音包到第一个 CS 语音帧的中断时间。"
+          "practice": "在 LTE 覆盖边缘（如地下车库入口）用 VoLTE 通话并慢慢走出覆盖，在日志里找出 B2 测量报告、MobilityFromEUTRACommand 及在 3G/2G 的切换完成，估算从最后一个 LTE 语音包到第一个 CS 语音帧的中断时间。",
+          "xref": [
+            {
+              "t": "ims",
+              "m": "ims-srvcc",
+              "note": "IMS 侧的 SRVCC / eSRVCC 与 ATCF"
+            }
+          ]
         },
         {
           "id": "lte-interwork",
@@ -1935,7 +1947,14 @@ window.PATHWAYS["lte"] = {
               "a": "先看 RTP 丢包率和抖动，再看对应时段的 RSRP、SINR、上行 BLER、切换次数。丢包集中在切换点附近多为切换中断或频繁切换；集中在弱覆盖区多为上行受限；同时检查语音编码速率（如 AMR-WB 是否降速）和是否频繁触发 eSRVCC。"
             }
           ],
-          "practice": "整理一张 VoLTE 问题排查表：列出单通、吞字、断续、掉话、未接通五种现象，分别写出要看的指标、信令点和可能原因（不需要现网数据，可基于本模块讲解）。"
+          "practice": "整理一张 VoLTE 问题排查表：列出单通、吞字、断续、掉话、未接通五种现象，分别写出要看的指标、信令点和可能原因（不需要现网数据，可基于本模块讲解）。",
+          "xref": [
+            {
+              "t": "ims",
+              "m": "ims-quality",
+              "note": "IMS 路线：MOS、丢包与抖动"
+            }
+          ]
         }
       ]
     },

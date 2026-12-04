@@ -6,7 +6,7 @@ const path = require("path");
 const ROOT = path.join(__dirname, "..", "..");
 global.window = {};
 const load = (rel) => require(path.join(ROOT, rel));
-["data/pathways/5g.js", "data/pathways/lte.js", "data/exam/lte.js", "data/cases/lte.js", "data/logs/lte.js", "data/glossary.js", "data/topics.js"]
+["data/pathways/5g.js", "data/pathways/lte.js", "data/pathways/ims.js", "data/exam/lte.js", "data/cases/lte.js", "data/logs/lte.js", "data/glossary.js", "data/topics.js"]
   .forEach(load);
 for (let i = 0; i < 8; i++) load(`data/lessons/lte/L${i}.js`);
 

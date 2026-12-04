@@ -3,7 +3,7 @@
 window.TOPICS = [
   { id: "5g", mark: "5G", color: "#1f6feb", title: "5G 移动通信", desc: "NR 空口、5GC、端到端信令、网优与演进", status: "live", quick: "quickstart.html?t=5g" },
   { id: "lte", mark: "4G", color: "#0f8b8d", title: "4G LTE", desc: "E-UTRAN、EPC、VoLTE 与 LTE 网优", status: "live" },
-  { id: "ims", title: "IMS 与语音", desc: "SIP、VoLTE、VoNR、IMS 核心网", status: "planned" },
+  { id: "ims", mark: "IMS", color: "#7c4dcc", title: "IMS 与语音", desc: "SIP、IMS 核心网、VoLTE / VoNR 与语音优化", status: "live" },
   { id: "rf", title: "射频与天线", desc: "链路预算、天线原理、射频指标与测试", status: "planned" },
   { id: "transport", title: "承载与传输网", desc: "IPRAN、SPN、OTN、时钟同步", status: "planned" },
   { id: "optimization", title: "无线网络优化", desc: "路测、KPI 体系、参数优化与案例", status: "planned" },

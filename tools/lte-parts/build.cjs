@@ -19,7 +19,9 @@ const XREF = {
   "lte-attach": [{ t: "5g", m: "s4-registration", note: "5G 注册流程对比" }],
   "lte-bearer": [{ t: "5g", m: "s4-qos", note: "5G QoS Flow 模型" }],
   "lte-security": [{ t: "5g", m: "s4-security", note: "5G-AKA 与 SUCI" }],
-  "lte-volte": [{ t: "5g", m: "s5-voice", note: "5G 语音：EPS Fallback 与 VoNR" }],
+  "lte-volte": [{ t: "5g", m: "s5-voice", note: "5G 语音：EPS Fallback 与 VoNR" }, { t: "ims", m: "ims-call", note: "IMS 路线：VoLTE 主被叫流程详解" }],
+  "lte-srvcc": [{ t: "ims", m: "ims-srvcc", note: "IMS 侧的 SRVCC / eSRVCC 与 ATCF" }],
+  "lte-volte-opt": [{ t: "ims", m: "ims-quality", note: "IMS 路线：MOS、丢包与抖动" }],
   "lte-interwork": [{ t: "5g", m: "s1-deploy", note: "NSA / SA 部署方式" }],
   "lte-plan": [{ t: "5g", m: "s6-budget", note: "5G 链路预算" }],
   "lte-kpi": [{ t: "5g", m: "s6-kpi", note: "5G KPI 与测量" }]

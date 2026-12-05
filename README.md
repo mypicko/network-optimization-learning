@@ -66,6 +66,7 @@ search.html              站内搜索
 tools.html               工具箱（计算器）
 exam.html                模拟考试
 data/exam/5g.js          考试题库（客观题；问答题复用路径自测题）
+data/exam/5g-scenes.js   5G 场景题（由 tools/5g-scenes/build.cjs 合成，4G / IMS 场景题合进各自题库）
 assets/exam.js           抽题、判分（纯函数）
 assets/exam-page.js      考试页面
 assets/calc.js           计算器公式（纯函数）

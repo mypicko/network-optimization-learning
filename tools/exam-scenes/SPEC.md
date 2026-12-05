@@ -39,3 +39,10 @@ node -e 'const a=require("./tools/lte-parts/scene-N.js");console.log(a.length,a.
 确认数量等于该阶段模块数、id 都形如 `<模块id>-s1`。不要运行 build.cjs、不要改其他文件（合成由主控统一做）。
 
 最后回报：写了哪些文件、每个文件几道题（单选/多选数）、哪些事实你没有十足把握（如实列出）。
+
+## 5G 补充说明
+
+- 文件：`tools/5g-scenes/scene-N.js`，**N 是阶段序号 0–8**（不是模块 id 前缀：比如 `s6-kpi`、`s6-coverage`、`s6-troubleshoot` 在阶段 7，写进 `scene-7.js`）。阶段与模块对应以 `data/pathways/5g.js` 为准。
+- 已有题在 `data/exam/5g.js`（每模块 4 题左右），讲解在 `data/lessons/5g/`（s0–s7.js、planning.js、optimization.js、ai.js），用 `grep -n '"模块id"' data/lessons/5g/*.js` 找到对应讲解。
+- 标准名称用 NR / 5GC 规范里的写法，规范编号常用：`TS 38.211/212/213/214`（物理层）、`TS 38.300`、`TS 38.321`（MAC）、`TS 38.331`（RRC）、`TS 38.133`、`TS 23.501/502`、`TS 24.501`（5GS NAS）、`TS 33.501`。只写你确定的编号和原因值。
+- 合成：`node tools/5g-scenes/build.cjs` → `data/exam/5g-scenes.js`（由主控运行）。

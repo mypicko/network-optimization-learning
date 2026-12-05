@@ -1,16 +1,17 @@
-// 4G / IMS 模拟考试场景题：每个模块正好 1 道，格式与规范见 tools/exam-scenes/SPEC.md
+// 5G / 4G / IMS 模拟考试场景题：每个模块正好 1 道，格式与规范见 tools/exam-scenes/SPEC.md
 const test = require("node:test");
 const assert = require("node:assert");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..", "..");
 global.window = global.window || {};
-["lte", "ims"].forEach((t) => {
+["5g", "lte", "ims"].forEach((t) => {
   require(path.join(ROOT, `data/pathways/${t}.js`));
   require(path.join(ROOT, `data/exam/${t}.js`));
 });
+require(path.join(ROOT, "data/exam/5g-scenes.js"));
 
-["lte", "ims"].forEach((topic) => {
+["5g", "lte", "ims"].forEach((topic) => {
   test(`${topic} 场景题：每个模块正好 1 道，题干与解析符合规范`, () => {
     const mods = window.PATHWAYS[topic].stages.flatMap((s) => s.modules);
     const scenes = window.EXAM_BANK[topic].filter((q) => /-s1$/.test(q.id));

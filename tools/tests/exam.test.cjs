@@ -6,7 +6,7 @@ const path = require("node:path");
 const root = path.join(__dirname, "..", "..");
 const E = require(path.join(root, "assets/exam.js"));
 global.window = {};
-["data/pathways/5g.js", "data/quickstart/5g.js", "data/exam/5g.js"].forEach((f) => require(path.join(root, f)));
+["data/pathways/5g.js", "data/quickstart/5g.js", "data/exam/5g.js", "data/exam/5g-scenes.js"].forEach((f) => require(path.join(root, f)));
 const W = global.window;
 const bank = E.buildBank({ topic: "5g", bank: W.EXAM_BANK["5g"], pathway: W.PATHWAYS["5g"], quickstart: W.QUICKSTART["5g"] });
 const moduleIds = W.PATHWAYS["5g"].stages.flatMap((s) => s.modules.map((m) => m.id));

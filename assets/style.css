@@ -57,6 +57,8 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
+  /* 超长的英文串（信令名、原因值、SIP 地址）在窄屏上允许断开，避免撑出横向滚动条 */
+  overflow-wrap: break-word;
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
@@ -441,7 +443,8 @@ mark.note-comment { background: rgba(31, 111, 235, .12); border-bottom: 2px soli
 .calc-ref { margin-top: 10px; }
 .calc-ref summary { cursor: pointer; color: var(--accent); }
 .nu-table tr.on td { background: var(--accent-soft); font-weight: 600; }
-.calc-jump a { margin-right: 16px; }
+.calc-jump { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.calc-jump a { white-space: nowrap; }
 .calc-group { font-size: 15px; color: var(--muted); font-weight: 600; letter-spacing: .05em; margin: 28px 0 -6px; scroll-margin-top: 16px; }
 .lb-table { width: auto; min-width: 280px; }
 .lb-table td.num { text-align: right; font-variant-numeric: tabular-nums; padding-left: 24px; }
@@ -541,12 +544,12 @@ mark.note-comment { background: rgba(31, 111, 235, .12); border-bottom: 2px soli
 .rm-stat { font-size: 12px; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
 .rm-stage ol { list-style: none; margin: 0; padding: 0; }
 .rm-node {
-  display: flex; align-items: center; gap: 6px; width: 100%; text-align: left; font: inherit; font-size: 13px;
+  display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0; text-align: left; font: inherit; font-size: 13px;
   padding: 4px 6px; margin: 2px 0; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--text); cursor: pointer;
 }
 .rm-node:hover, .rm-node:focus-visible { background: var(--surface); border-color: var(--border); }
 .rm-node .sec-no { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 26px; }
-.rm-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rm-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rm-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; border: 1.5px solid var(--muted); background: transparent; }
 .st-learning .rm-dot { border-color: var(--learning); background: linear-gradient(90deg, var(--learning) 50%, transparent 50%); }
 .st-done .rm-dot { border-color: var(--done); background: var(--done); }
@@ -588,7 +591,7 @@ mark.note-comment { background: rgba(31, 111, 235, .12); border-bottom: 2px soli
   .rm-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
   .roadmap { padding: 4px 10px 10px; }
 }
-@media (max-width: 480px) { .rm-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .rm-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- 备用地址提示（只在 GitHub Pages 上显示） ---------- */
 .mirror-notice { background: var(--accent-soft); border-bottom: 1px solid var(--border); font-size: 14px; }
@@ -806,3 +809,8 @@ mark.note-comment { background: rgba(31, 111, 235, .12); border-bottom: 2px soli
 .nav-sub .nav-mod.st-done > a::after, .nav-sub .nav-mod.st-skip > a::after { content: " ✓"; color: var(--done); }
 .nav-sub .nav-mod.st-skip > a::after { color: var(--skip); }
 @media (max-width: 760px) { .nav-sub.manual:not([hidden]) { display: block; } }
+
+/* ---------- 窄屏：正文里的长串（信令名、原因值、SIP URI）可在任意处换行 ---------- */
+@media (max-width: 640px) {
+  .mod-body, .lesson-body, .case-body, .ex-q, .sr-list, .gl-list { overflow-wrap: anywhere; }
+}

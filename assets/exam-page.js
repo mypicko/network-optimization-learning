@@ -167,7 +167,8 @@
     state = { ...state, view: "result", responses: resp, selfGrades: {}, elapsed: Date.now() - state.startedAt };
     // 客观题判分后立即记入错题本：答错进本，原来在错题本里的题答对了则移出
     if (R) state.paper.filter((q) => q.type !== "essay").forEach((q) => R.record(E.reviewMeta(q, sourceOf), E.grade(q, resp[q.key])));
-    saveHistory(true);
+    const s = saveHistory(true);
+    if (window.Track) window.Track("交卷", { topic, count: s.total, percent: s.percent, minutes: Math.round(state.elapsed / 60000) });
     render();
     window.scrollTo(0, 0);
   }

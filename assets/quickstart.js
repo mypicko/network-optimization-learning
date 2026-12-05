@@ -165,7 +165,10 @@
         const i = q.lessons.findIndex((l) => l.id === lid);
         const next = q.lessons.slice(i + 1).find((l) => !isDone(q.id, l.id));
         if (next) openLesson(next.id, true);
-        else root.querySelector(".pathway-hero").scrollIntoView({ behavior: "smooth" });
+        else {
+          if (window.Track) window.Track("快速入门-全部完成", { topic: q.pathway });
+          root.querySelector(".pathway-hero").scrollIntoView({ behavior: "smooth" });
+        }
       }
     });
     root.addEventListener("change", (e) => {

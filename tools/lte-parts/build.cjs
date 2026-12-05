@@ -48,7 +48,16 @@ window.PATHWAYS = window.PATHWAYS || {};
 window.PATHWAYS["lte"] = `;
 fs.writeFileSync(path.join(ROOT, "data/pathways/lte.js"), header + JSON.stringify(pathway, null, 2) + ";\n");
 
-const bank = STAGES.flatMap((n) => require(path.join(DIR, `exam-${n}.js`)));
+// 每个阶段：普通题 exam-N.js + 场景题 scene-N.js（可缺省），场景题排在所属模块的普通题之后
+const bank = STAGES.flatMap((n) => {
+  const base = require(path.join(DIR, `exam-${n}.js`));
+  const sceneFile = path.join(DIR, `scene-${n}.js`);
+  const scenes = fs.existsSync(sceneFile) ? require(sceneFile) : [];
+  const own = new Set(stages[n].modules.map((m) => m.id));
+  const stray = [...base, ...scenes].filter((q) => !own.has(q.m));
+  if (stray.length) throw new Error(`阶段 ${n} 有题目不属于本阶段模块：${stray.map((q) => q.id).join(", ")}`);
+  return stages[n].modules.flatMap((m) => [...base, ...scenes].filter((q) => q.m === m.id));
+});
 const examHeader = `// 4G LTE 模拟考试题库（客观题，由 tools/lte-parts/build.cjs 合成），字段同 data/exam/5g.js
 // 问答题自动复用路径模块的自测问答题（data/pathways/lte.js 的 quiz）
 window.EXAM_BANK = window.EXAM_BANK || {};

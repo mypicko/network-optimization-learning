@@ -24,7 +24,7 @@ test("模块完成、错题、考试都算活跃日；只统计路线主题的�
   });
   assert.strictEqual(s.total, 3);
   assert.strictEqual(s.week, 2);
-  assert.strictEqual(s.streak, 4);   // 今天、-1（入门快线）、-2（错题）、-3（模块）
+  assert.strictEqual(s.streak, 4);   // 今天、-1（快速入门）、-2（错题）、-3（模块）
   assert.strictEqual(s.recent.length, 14);
   assert.strictEqual(s.recent[13].active, true);
 });

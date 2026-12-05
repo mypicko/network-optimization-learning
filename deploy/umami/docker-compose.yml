@@ -1,0 +1,42 @@
+# Umami 自建访问统计（stats.promptso.top），基于官方 docker-compose.yml 调整：
+#   - 固定版本号，升级时改这里再 docker compose pull && docker compose up -d
+#   - 只监听本机 127.0.0.1:3000，由 Nginx 反向代理并加 HTTPS，不直接暴露端口
+#   - 数据库密码、密钥放在同目录的 .env（从 .env.example 复制，不要提交到仓库）
+# 服务器上的位置：/opt/umami/docker-compose.yml 与 /opt/umami/.env
+services:
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.1
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      DATABASE_URL: postgresql://umami:${POSTGRES_PASSWORD:?请在 .env 里设置 POSTGRES_PASSWORD}@db:5432/umami
+      APP_SECRET: ${APP_SECRET:?请在 .env 里设置 APP_SECRET}
+      TWO_FACTOR_ENCRYPTION_KEY: ${TWO_FACTOR_ENCRYPTION_KEY:?请在 .env 里设置 TWO_FACTOR_ENCRYPTION_KEY}
+      # 统计脚本改名，减少被广告拦截插件按 script.js 拦掉
+      TRACKER_SCRIPT_NAME: tt.js
+    depends_on:
+      db:
+        condition: service_healthy
+    init: true
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:3000/api/heartbeat || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - umami-db-data:/var/lib/postgresql/data
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  umami-db-data:

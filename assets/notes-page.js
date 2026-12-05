@@ -70,7 +70,7 @@
 
   function reviewHtml() {
     const list = Review ? Review.wrong() : [];
-    if (!list.length) return empty("错题本是空的。在模块自测、入门快线或模拟考试里没答对的题，会自动记到这里。");
+    if (!list.length) return empty("错题本是空的。在模块自测、快速入门或模拟考试里没答对的题，会自动记到这里。");
     const today = Review.today();
     const due = Review.due();
     const later = list.filter((it) => !Review.isDue(it, today)).sort((a, b) => String(a.due).localeCompare(String(b.due)));

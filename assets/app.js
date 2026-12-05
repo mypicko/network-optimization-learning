@@ -1,6 +1,6 @@
 // 通途：渲染与本地进度
 (function () {
-  // ---------- 学习状态：统一由 assets/roadmap.js 的 ModuleStatus 读写（入门快线的“已完成”也走这里） ----------
+  // ---------- 学习状态：统一由 assets/roadmap.js 的 ModuleStatus 读写（快速入门的“已完成”也走这里） ----------
   const MS = window.ModuleStatus;
   const statusOf = (pid, mid) => MS.get(pid, mid);
   const isDone = (pid, mid) => statusOf(pid, mid) === "done";
@@ -119,7 +119,7 @@
     el.innerHTML = live.map((t) => {
       const p = window.PATHWAYS[t.id];
       const s = stats(p);
-      const quick = t.quick ? `<a class="tc-link" href="${esc(t.quick)}">零基础入门快线 →</a>` : "";
+      const quick = t.quick ? `<a class="tc-link" href="${esc(t.quick)}">零基础快速入门 →</a>` : "";
       return `<div class="topic-card live" style="--tc:${esc(t.color || "#1f6feb")}">
           <div class="topic-head">${topicMark(t)}<h3><a href="pathway.html?t=${t.id}">${esc(t.title)}</a></h3><span class="badge live">已上线</span></div>
           <p>${esc(t.desc)}</p>
@@ -360,16 +360,16 @@
   function quickBanner(pid) {
     const t = (window.TOPICS || []).find((x) => x.id === pid);
     return t && t.quick
-      ? `<p class="quick-banner">刚接触这个领域？建议先走 <a href="${esc(t.quick)}">入门快线</a>（约 11 小时，带讲解和判分自测），再回来按岗位学习。</p>`
+      ? `<p class="quick-banner">刚接触这个领域？建议先走 <a href="${esc(t.quick)}">快速入门</a>（每课都有讲解、动手练习和判分自测），再回来按岗位学习。</p>`
       : "";
   }
 
-  // 路线页头部的标签页：把同一主题的入门快线、考试、案例、术语收拢到一起
+  // 路线页头部的标签页：把同一主题的快速入门、考试、案例、术语收拢到一起
   function topicTabs(pid) {
     const t = topicOf(pid);
     const enc = encodeURIComponent(pid);
     const tabs = [["路线", null, true]];
-    if (t.quick) tabs.push(["入门快线", t.quick]);
+    if (t.quick) tabs.push(["快速入门", t.quick]);
     tabs.push(["模拟考试", `exam.html?t=${enc}`]);   // 每条路线都有考试：至少有模块自测问答题
     if (((window.CASES || {})[pid] || []).length) tabs.push(["网优案例", `cases.html?t=${enc}`]);
     tabs.push(["术语表", "glossary.html"]);
@@ -730,7 +730,7 @@
     visible.forEach((scope) => renderFlows(scope));
   });
 
-  // 供入门快线、术语表等页面复用
+  // 供快速入门、术语表等页面复用
   window.App = {
     renderHome,
     renderPathway,

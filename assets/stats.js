@@ -9,7 +9,7 @@
   const addDays = (t, n) => { const d = new Date(t); d.setDate(d.getDate() + n); return d; };
 
   // 纯函数：progress { 主题: { 模块: 时间戳 } }、days ["YYYY-MM-DD"]、review { items }、exams [{ id: 时间戳 }]
-  // topics 只统计这些主题的模块（入门快线等不算进“模块”数）
+  // topics 只统计这些主题的模块（快速入门等不算进“模块”数）
   function learningStats({ progress = {}, days = [], review = {}, exams = [], topics = [], now = Date.now() }) {
     const active = new Set(days.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)));
     const doneTimes = [];

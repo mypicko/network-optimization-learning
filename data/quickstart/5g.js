@@ -1,4 +1,4 @@
-// 5G 入门快线：给零基础或转岗读者的精简课程，每课有讲解正文、动手练习和判分自测
+// 5G 快速入门：给零基础或转岗读者的精简课程，每课有讲解正文、动手练习和判分自测
 // 课程结构：lessons → sections（h 标题 / p 段落 / list 列表 / table 表格 / flow Mermaid 图 / tip 提示 / routes 学习路线）
 // 正文中 **加粗** 会渲染为粗体；deeper 指向完整路径中的模块，供深入学习
 window.QUICKSTART = window.QUICKSTART || {};
@@ -6,7 +6,7 @@ window.QUICKSTART = window.QUICKSTART || {};
 window.QUICKSTART["5g"] = {
   id: "5g-quick",
   pathway: "5g",
-  title: "5G 入门快线",
+  title: "5G 快速入门",
   subtitle: "9 节课，从零建立 5G 全局认识，再按岗位进入完整路径。每课都有讲解、动手练习和自测。",
   audience: "刚入行、转岗，或想快速了解 5G 的同学；只需要高中数学和基本的上网常识",
   lessons: [
@@ -519,7 +519,7 @@ window.QUICKSTART["5g"] = {
       sections: [
         {
           h: "按岗位推荐的学习顺序",
-          p: ["完整的 5G 路径有 30 个模块，不必按顺序全部学完。根据你的岗位，先学下面这些（点击可直接跳转）："],
+          p: ["完整的 5G 路径有 39 个模块，不必按顺序全部学完。根据你的岗位，先学下面这些（点击可直接跳转）："],
           routes: [
             { role: "无线 / 基站工程师", desc: "重点在空口和协议栈", modules: ["s0-ofdm", "s0-mimo", "s2-numerology", "s2-ssb", "s2-channels", "s2-coding", "s2-beam", "s3-stack", "s3-rrc", "s3-access", "s3-mobility", "s3-ran-arch"] },
             { role: "核心网工程师", desc: "重点在 5GC 流程和信令", modules: ["s0-lte", "s4-sba", "s4-registration", "s4-pdu", "s4-qos", "s4-slicing", "s4-security", "s5-e2e", "s5-paging", "s5-voice"] },

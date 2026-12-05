@@ -29,7 +29,7 @@
   const modInfo = {};
   (pathway ? pathway.stages : []).forEach((s, i) => s.modules.forEach((m, j) => { modInfo[m.id] = { no: `${i}.${j + 1}`, title: m.title, stage: s.id }; }));
   const lessonInfo = {};
-  (quick ? quick.lessons : []).forEach((l, i) => { lessonInfo[l.id] = `入门快线 第 ${i} 课 ${l.title}`; });
+  (quick ? quick.lessons : []).forEach((l, i) => { lessonInfo[l.id] = `快速入门 第 ${i} 课 ${l.title}`; });
   const sourceOf = (q) => (q.lesson ? lessonInfo[q.lesson] : modInfo[q.module] ? `${modInfo[q.module].no} ${modInfo[q.module].title}` : "模拟考试");
   const stageOf = (q) => (modInfo[q.module] || {}).stage;
 

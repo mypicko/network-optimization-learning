@@ -1,4 +1,4 @@
-// 结构化讲解的共用渲染器：入门快线的课程和完整路径的模块讲解都用它
+// 结构化讲解的共用渲染器：快速入门的课程和完整路径的模块讲解都用它
 // 小节结构：{ h 标题, p [段落], figures [图], list [列表], steps [步骤], table {head, rows},
 //            flow Mermaid, after [段落], tip 提示, routes（由调用方渲染） }
 // 图：{ svg: "<svg…>" 或 flow: "Mermaid 源码", caption: "图注" }，由 data/figures/<主题>.js 按模块挂到小节上

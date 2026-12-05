@@ -1,6 +1,6 @@
 // 错题本：记录自测题的作答结果。只保存在当前浏览器（localStorage），不上传
 // 数据结构：{ items: { [key]: { key, q, a, title, page, scope, wrong, right, status: "wrong" | "ok", updated } } }
-//   key 形如 "5g/s0-ofdm/0"（路径模块第 1 题）或 "qs-5g/qs-01/2"（入门快线）
+//   key 形如 "5g/s0-ofdm/0"（路径模块第 1 题）或 "qs-5g/qs-01/2"（快速入门）
 // 间隔复习：答错后 1 天复习；到期复习答对依次推后 3 / 7 / 14 天，第 4 轮再答对视为掌握、移出错题本；
 //   任何一轮答错都回到第 0 轮。字段 stage（已通过的复习轮数）、due（下次复习日，本地日期 YYYY-MM-DD）
 // 纯函数（apply* / list*）不修改旧对象，便于在 Node 里单元测试；浏览器里由 ReviewStore 包一层存取

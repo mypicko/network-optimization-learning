@@ -1,4 +1,4 @@
-// 入门快线页面：课程渲染、判分自测、进度
+// 快速入门页面：课程渲染、判分自测、进度
 (function () {
   const { esc, bar, isDone, setDone, renderFlows } = window.App.util;
 
@@ -30,7 +30,7 @@
     const quiz = l.quiz;
     if (!quiz || !quiz.length) return "";
     return `<h4>自测</h4>` + quiz.map((q, i) => `
-      <div class="mcq" id="${l.id}-q${i + 1}" data-answer="${q.answer}" data-qkey="qs-${esc(qs.id)}/${esc(l.id)}/${i}" data-qi="${i}" data-lid="${esc(l.id)}" data-qtitle="${esc(`入门快线 第 ${idx} 课 ${l.title}`)}">
+      <div class="mcq" id="${l.id}-q${i + 1}" data-answer="${q.answer}" data-qkey="qs-${esc(qs.id)}/${esc(l.id)}/${i}" data-qi="${i}" data-lid="${esc(l.id)}" data-qtitle="${esc(`快速入门 第 ${idx} 课 ${l.title}`)}">
         <p class="mcq-q">Q${i + 1}. ${esc(q.q)}</p>
         <div class="mcq-opts">${q.options.map((o, j) =>
           `<button type="button" class="mcq-opt" data-i="${j}">${String.fromCharCode(65 + j)}. ${esc(o)}</button>`).join("")}</div>
@@ -42,7 +42,7 @@
     const done = isDone(q.id, l.id);
     const deeper = (l.deeper || []).map((id) => moduleLink(q.pathway, mods, id)).filter(Boolean);
     const isLast = idx === q.lessons.length - 1;
-    return `<details class="module lesson${done ? " done" : ""}" id="${l.id}" data-note-scope="${l.id}" data-note-title="${esc(`入门快线 第 ${idx} 课 ${l.title}`)}">
+    return `<details class="module lesson${done ? " done" : ""}" id="${l.id}" data-note-scope="${l.id}" data-note-title="${esc(`快速入门 第 ${idx} 课 ${l.title}`)}">
       <summary>
         <label class="check" title="标记完成"><input type="checkbox" data-lid="${l.id}" ${done ? "checked" : ""}></label>
         <span class="mod-index">第 ${idx} 课</span>
@@ -56,13 +56,13 @@
         ${renderQuiz(q, l, idx)}
         ${deeper.length ? `<h4>想深入，看完整路径的这些模块</h4><div class="deeper">${deeper.join("")}</div>` : ""}
         <div class="lesson-next">
-          <button class="btn" data-finish="${l.id}">${isLast ? "完成入门快线 🎉" : "完成本课，下一课 →"}</button>
+          <button class="btn" data-finish="${l.id}">${isLast ? "完成快速入门 🎉" : "完成本课，下一课 →"}</button>
         </div>
       </div>
     </details>`;
   }
 
-  // 入门快线的选择题也记入错题本（参考答案 = 正确选项 + 解析）
+  // 快速入门的选择题也记入错题本（参考答案 = 正确选项 + 解析）
   function recordMcq(q, box, correct) {
     if (!window.ReviewStore) return;
     const lesson = q.lessons.find((l) => l.id === box.dataset.lid);
@@ -80,7 +80,7 @@
     const q = (window.QUICKSTART || {})[pid];
     const root = document.getElementById("quickstart");
     if (!q) {
-      root.innerHTML = `<section class="hero"><h1>该主题的入门快线还在建设中</h1><p><a href="index.html">返回主题列表</a></p></section>`;
+      root.innerHTML = `<section class="hero"><h1>该主题的快速入门还在建设中</h1><p><a href="index.html">返回主题列表</a></p></section>`;
       return;
     }
     document.title = q.title + " · 通途";
@@ -90,6 +90,7 @@
     root.innerHTML = `
       <section class="hero pathway-hero">
         <a class="back" href="index.html">← 全部主题</a>
+        ${window.TopicSwitch ? window.TopicSwitch.html(pid, "quickstart.html", (id) => !!(window.QUICKSTART || {})[id]) : ""}
         <h1>${esc(q.title)}</h1>
         <p>${esc(q.subtitle)}</p>
         <p class="meta">适合：${esc(q.audience)} · ${q.lessons.length} 节课 · 约 ${Math.round(totalMin / 60)} 小时（含动手练习）</p>

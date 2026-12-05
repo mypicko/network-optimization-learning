@@ -26,7 +26,7 @@ test("题库完整性：题号唯一、答案合法、每个模块都有客观�
   assert.equal(new Set(bank.map((x) => x.key)).size, bank.length, "错题本 key 重复");
 });
 
-test("题库组装：复用问答题和入门快线单选题，key 与错题本一致", () => {
+test("题库组装：复用问答题和快速入门单选题，key 与错题本一致", () => {
   const essays = bank.filter((x) => x.type === "essay");
   const quizCount = W.PATHWAYS["5g"].stages.flatMap((s) => s.modules).reduce((a, m) => a + (m.quiz || []).length, 0);
   assert.equal(essays.length, quizCount);

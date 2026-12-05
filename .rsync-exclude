@@ -9,3 +9,4 @@ tools/
 .nojekyll
 .rsync-exclude
 .DS_Store
+deploy/

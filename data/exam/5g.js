@@ -2,7 +2,7 @@
 // 字段：id 题号  m 所属模块 id  t 题型（single 单选 / multi 多选 / judge 判断）  q 题干
 //       o 选项（判断题没有）  a 答案（单选：选项下标；多选：下标数组；判断：true / false）  e 解析
 // 问答题不在这里重复：考试时自动复用路径模块的自测问答题（data/pathways/5g.js 的 quiz），
-// 以及入门快线的单选题（data/quickstart/5g.js），见 assets/exam.js 的 buildBank
+// 以及快速入门的单选题（data/quickstart/5g.js），见 assets/exam.js 的 buildBank
 // 以后找到授权合适的外部题库，可以按同样格式追加到 window.EXAM_BANK[主题] 数组里
 window.EXAM_BANK = window.EXAM_BANK || {};
 

@@ -217,7 +217,7 @@ a.btn:hover { text-decoration: none; }
 .term-tip .tip-body { margin: 4px 0 6px; }
 .term-tip .tip-foot { font-size: 13px; }
 
-/* 入门快线课程正文 */
+/* 快速入门课程正文 */
 .lesson-body p { margin: 0 0 10px; }
 .lesson-summary { color: var(--muted); }
 .lesson-list { padding-left: 20px; margin: 0 0 10px; }

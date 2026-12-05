@@ -157,7 +157,11 @@ Object.assign(window.LESSONS["5g"], {
             ["HSS", "用户签约数据和鉴权数据", "UDM / AUSF"],
             ["PCRF", "策略和计费规则", "PCF"]
           ]
-        }
+        },
+        after: [
+          "**为什么把 MME 和 SGW 分开**：控制面信令量随用户数和移动性增长，用户面流量随业务增长，两者扩容节奏完全不同。LTE 第一次在核心网把信令和数据交给不同网元，这是 5G 控制与转发彻底分离的雏形。R14 又引入 **CUPS**，把 SGW、PGW 各自拆成控制面和用户面两部分，几乎就是 SMF + UPF 的前身。",
+          "现网中 SGW 和 PGW 常合设为一个物理网元（常称 SAE-GW），MME 以 **MME Pool** 方式组网，一个 eNB 同时连多个 MME（S1-flex），某台 MME 故障时终端可以被其他 MME 接管。想系统了解各网元，详见 LTE 路线 1.1 和 4.1。"
+        ]
       },
       {
         h: "主要接口",
@@ -173,14 +177,30 @@ Object.assign(window.LESSONS["5g"], {
             ["Gx", "PGW ↔ PCRF", "Diameter，策略下发"],
             ["SGi", "PGW ↔ 外部网络", "普通 IP"]
           ]
-        }
+        },
+        after: [
+          "X2 不是必需的：两个 eNB 之间没有 X2 时，切换走 **S1 切换**，由 MME 中转，信令更多、时延更长。现网通常靠 ANR（自动邻区关系）在发现新邻区后自动建立 X2。5G 中对应的接口是 Xn（gNB ↔ gNB）和 N2 / N3（gNB ↔ AMF / UPF）。",
+          "LTE 核心网接口大多是点对点的 GTPv2-C 和 Diameter，每对网元之间单独定义一套消息；5GC 改成服务化接口（HTTP/2），一个网元提供的服务可以被多个网元调用，这是两代核心网最直观的区别。"
+        ]
       },
       {
         h: "协议栈和 RRC 状态",
         p: [
           "空口控制面：NAS（终端与 MME 之间，分 EMM 移动性管理和 ESM 会话管理）→ RRC → PDCP → RLC → MAC → PHY。用户面：PDCP → RLC → MAC → PHY，核心网侧用 GTP-U 隧道。",
-          "LTE 只有两种 RRC 状态：**RRC_IDLE** 和 **RRC_CONNECTED**。5G 增加了 RRC_INACTIVE，见 3.2。"
-        ]
+          "LTE 只有两种 RRC 状态：**RRC_IDLE** 和 **RRC_CONNECTED**。5G 增加了 RRC_INACTIVE，见 3.2。",
+          "空闲态下 eNB 不保存终端上下文，MME 只知道终端在哪个跟踪区列表里；有下行数据时 MME 发起寻呼，终端发 Service Request 回到连接态。频繁在两态之间来回，就是 LTE 信令开销大的一个来源，也是 5G 引入 INACTIVE 的直接动机。"
+        ],
+        table: {
+          head: ["层", "主要职责", "到了 5G 有什么变化"],
+          rows: [
+            ["NAS", "EMM：附着、TAU、鉴权、安全；ESM：承载激活与修改", "拆成 5GMM 和 5GSM，注册与会话分离"],
+            ["RRC", "系统消息、连接建立与释放、测量与切换控制、安全激活", "新增 INACTIVE 态，系统消息可按需请求"],
+            ["PDCP", "ROHC 头压缩、加密、控制面完整性保护、切换时按序递交", "用户面也可做完整性保护，承担重排序"],
+            ["RLC", "分段重组，TM / UM / AM 三种模式，AM 模式做 ARQ 重传", "取消 RLC 级联和重排序，处理更简单"],
+            ["MAC", "调度、HARQ、逻辑信道复用、随机接入", "灵活时隙与多参数集，调度粒度更细"],
+            ["PHY", "OFDMA / SC-FDMA、Turbo 编码、MIMO、测量", "LDPC / Polar 编码，取消 CRS，增加波束管理"]
+          ]
+        }
       },
       {
         h: "附着与默认承载建立",
@@ -200,7 +220,11 @@ Object.assign(window.LESSONS["5g"], {
     MME->>eNB: Initial Context Setup（携带 Attach Accept）
     eNB->>UE: RRC 重配置（建立无线承载）
     UE->>MME: Attach Complete
-    MME->>GW: Modify Bearer（告知下行隧道地址）`
+    MME->>GW: Modify Bearer（告知下行隧道地址）`,
+        after: [
+          "几个容易忽略的细节：Attach Request 装在 RRCConnectionSetupComplete 里上行；终端优先用 GUTI 表明身份，MME 不认识这个 GUTI 时才发 Identity Request 要 IMSI；Initial Context Setup 同时完成三件事——激活空口安全、建立默认承载的无线资源、把 Attach Accept 送到终端。",
+          "附着失败时先看 **EMM 原因值**：#3 非法终端、#7 不允许 EPS 业务（多为签约问题）、#15 跟踪区内无合适小区、#19 ESM 失败（默认承载没建起来，再看 ESM 原因值，如 #27 APN 缺失或未知）。附着流程的逐条解读详见 LTE 路线 4.2。"
+        ]
       },
       {
         h: "EPS 承载与 QCI",
@@ -216,7 +240,11 @@ Object.assign(window.LESSONS["5g"], {
             ["5", "Non-GBR", "IMS 信令"],
             ["9", "Non-GBR", "默认承载，普通上网"]
           ]
-        }
+        },
+        after: [
+          "每个 QCI 是一组标准化的特性：资源类型（GBR 或 Non-GBR）、优先级、包时延预算、丢包率。GBR 承载还要带保证速率和最大速率，基站据此做准入控制；Non-GBR 承载共享 APN-AMBR 和 UE-AMBR 限速。",
+          "LTE 的承载模型有一个明显的不便：每多一种 QoS 需求，就要多建一条端到端承载、多一个无线承载，信令和资源开销都随之增加。5G 把粒度细化为 QoS 流，用 QFI 标记数据包，多条 QoS 流可以映射到同一个 DRB，灵活得多（见 4.4）。"
+        ]
       },
       {
         h: "从 LTE 到 5G：变了什么",
@@ -232,6 +260,31 @@ Object.assign(window.LESSONS["5g"], {
           ]
         },
         tip: "很多 5G 概念都能在 LTE 中找到“原型”，学 5G 时多问一句“LTE 里是怎么做的”，理解会快很多。"
+      },
+      {
+        h: "现网排查：附着与上网问题怎么定界",
+        p: ["LTE 的端到端排查思路和 5G 完全相通：先判断卡在哪一段，再看对应的原因值。下表是常见现象和首先要看的信息。"],
+        table: {
+          head: ["现象", "常见原因", "首先看什么"],
+          rows: [
+            ["RRC 连接建立失败", "上行覆盖差、PRACH 干扰、基站准入拒绝", "随机接入是否完成、RRCConnectionReject"],
+            ["附着被拒", "签约限制、区域限制、默认承载失败", "EMM / ESM 原因值、HSS 签约"],
+            ["Initial Context Setup 失败", "基站资源不足、终端能力或安全算法不匹配", "S1AP 失败原因值"],
+            ["附着成功但不能上网", "APN 配置错误、PGW 地址池或 SGi 路由问题", "默认承载参数、用户面抓包"],
+            ["VoLTE 无法建立", "IMS APN 未建立、QCI 1 专用承载失败", "第二条 PDN 连接、Gx 上的策略下发"]
+          ]
+        },
+        tip: "看原因值时注意它是谁发的：EMM / ESM 原因值来自 MME，S1AP 原因值来自 eNB 或 MME，Diameter 结果码来自 HSS 或 PCRF。分清发送方，就分清了该找哪个专业。"
+      },
+      {
+        h: "LTE 在 5G 时代仍在干什么",
+        list: [
+          "**NSA 的控制面锚点**：Option 3x 中，终端的 RRC 信令和 NAS 信令全部走 LTE，5G 只承担数据分流（见 1.3）。",
+          "**语音兜底**：SA 早期的 EPS Fallback 就是把通话交回 LTE，用 VoLTE 完成；VoNR 离开 5G 覆盖时也要切到 LTE 继续通话（见 5.3）。",
+          "**4G / 5G 互操作**：5GC 与 EPC 通过 N26 接口交换上下文，SA 终端在 4G、5G 之间切换时 IP 地址保持不变，详见 LTE 路线 5.4。",
+          "**广覆盖与物联网**：低频 LTE 仍是连续覆盖的基础，NB-IoT、LTE Cat.1 承担了大部分物联网连接（见 LTE 路线 7.2）。"
+        ],
+        after: ["所以 5G 工程师在现网中几乎每天都要和 LTE 打交道：NSA 掉线、语音回落、互操作乒乓，问题根因都可能在 LTE 侧。把 LTE 的架构、附着和承载吃透，是学好 5G 的前提。"]
       }
     ]
   }

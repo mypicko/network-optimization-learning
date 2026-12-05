@@ -703,6 +703,7 @@
     Array.from(nodes).forEach((node) => {
       renderQueue = renderQueue.then(async () => {
         if (!node.isConnected || node.hasAttribute("data-processed")) return;
+        if (!node.dataset.src) node.dataset.src = node.textContent;  // 留住源码，切换深浅色时重画
         node.setAttribute("data-processed", "true");
         try {
           const { svg, bindFunctions } = await window.mermaid.render(`mmd-${++mermaidSeq}`, node.textContent);
@@ -715,6 +716,19 @@
       });
     });
   }
+
+  // 切换深浅色：已画好的流程图还原成源码，看得见的立即按新配色重画，折叠着的等展开时再画
+  window.addEventListener("theme-change", () => {
+    if (!window.mermaid) return;
+    mermaidReady = false;
+    const visible = new Set();
+    document.querySelectorAll("pre.mermaid[data-processed][data-src]").forEach((node) => {
+      node.textContent = node.dataset.src;
+      node.removeAttribute("data-processed");
+      if (!node.closest("details:not([open])")) visible.add(node.parentElement);
+    });
+    visible.forEach((scope) => renderFlows(scope));
+  });
 
   // 供入门快线、术语表等页面复用
   window.App = {

@@ -85,6 +85,50 @@ Object.assign(window.LESSONS["5g"], {
           "MAC 把多个逻辑信道的数据和 MAC CE 复用成传输块，交给物理层。",
           "物理层编码调制后在 PDSCH 上发出；终端侧逆序处理。"
         ]
+      },
+      {
+        h: "与 LTE 层二的对比",
+        table: {
+          head: ["对比项", "LTE", "NR"],
+          rows: [
+            ["QoS 映射层", "无，EPS 承载与 DRB 一一对应", "SDAP：多个 QoS 流可映射到一个 DRB"],
+            ["重排序在哪一层", "RLC（UM / AM）", "PDCP，RLC 只负责把分段重组"],
+            ["RLC 串接", "有，多个小包可拼成一个 RLC PDU", "取消，RLC 头可提前生成"],
+            ["用户面完整性保护", "不支持", "可选支持"],
+            ["MAC 头结构", "所有子头集中在 PDU 开头", "每个子头紧挨着自己的 SDU，便于边收边处理"],
+            ["PDCP 序号长度", "多种长度（如 7、12、15、18 比特）", "12 或 18 比特"],
+            ["下行 HARQ 进程数", "FDD 8 个", "最多 16 个"]
+          ]
+        },
+        after: [
+          "MAC 子头“交织”在数据之间，意味着发送端可以每生成一个 MAC SDU 就立即编码，接收端也可以收到一段解一段，不必等整个传输块的头部全部确定，这与取消 RLC 串接一起，构成 NR 层二低时延的基础。",
+          "重排序从 RLC 挪到 PDCP，是因为双连接和 PDCP 复制场景下，同一个承载的数据可能经过两条 RLC 路径，只有在 PDCP 才能统一排序（LTE 协议栈见 LTE 路线 1.2）。"
+        ]
+      },
+      {
+        h: "现网怎么看：RRCReconfiguration 中的层二参数",
+        table: {
+          head: ["参数（示例字段）", "所在层", "含义与调整影响"],
+          rows: [
+            ["sdap-Config：mappedQoS-FlowsToAdd、defaultDRB", "SDAP", "哪些 QFI 映射到本 DRB，是否为默认 DRB"],
+            ["pdcp-SN-SizeDL / pdcp-SN-SizeUL", "PDCP", "序号长度，高速率业务需要 18 比特，避免序号回绕"],
+            ["t-Reordering", "PDCP", "等待乱序包的时长：过长时延抖动大，过短会把迟到的包当丢失"],
+            ["discardTimer、headerCompression", "PDCP", "包在发送缓存中最长存放时间；是否启用 ROHC"],
+            ["sn-FieldLength、t-PollRetransmit、maxRetxThreshold", "RLC AM", "序号长度、轮询重传等待时间、最大重传次数"],
+            ["priority、prioritisedBitRate、bucketSizeDuration", "MAC 逻辑信道", "逻辑信道优先级和保证速率，决定 LCP 时谁先拿资源"],
+            ["drx-Config、bsr-Config、phr-Config", "MAC 小区组", "连接态 DRX、BSR 和 PHR 的触发与周期"]
+          ]
+        }
+      },
+      {
+        h: "层二常见坑与排查思路",
+        list: [
+          "**RLC 达到最大重传次数**：会触发无线链路失败，终端随后发起 RRC 重建。若重建原因集中为此类，说明上行或下行覆盖存在长时间的“半通不通”，应从覆盖和干扰入手，而不只是调大 maxRetxThreshold。",
+          "**t-Reordering 设置不当**：设置过短时，迟到的包被当作丢失，TCP 会误判拥塞而降速，表现为空口很好但下载速率上不去。",
+          "**上行速率低但无线条件好**：检查 BSR 上报是否及时、逻辑信道优先级和 prioritisedBitRate 是否合理，以及 SR 周期是否过长导致终端迟迟拿不到授权。",
+          "**VoNR 语音质量问题**：确认语音承载使用 RLC UM 并启用 ROHC，再看 PDCP 丢弃定时器是否与语音时延要求匹配；ROHC 能力需要终端支持，兼容问题因终端而异。"
+        ],
+        tip: "分析层二问题时，先对照 RRCReconfiguration 确认每个承载用了什么模式和参数，再去看 PDCP / RLC 的统计，能少走很多弯路。"
       }
     ]
   },
@@ -162,6 +206,48 @@ Object.assign(window.LESSONS["5g"], {
           ]
         },
         after: ["SIB1 以外的系统消息可以设置为**按需提供**：空闲态终端通过随机接入请求，基站才广播，节省小区开销。"]
+      },
+      {
+        h: "与 LTE 的对比",
+        table: {
+          head: ["对比项", "LTE", "NR"],
+          rows: [
+            ["RRC 状态", "IDLE、CONNECTED 两态", "IDLE、INACTIVE、CONNECTED 三态"],
+            ["寻呼", "只有 MME 发起的核心网寻呼", "核心网寻呼 + INACTIVE 态的 RAN 寻呼"],
+            ["空闲时网络掌握的位置", "TA 列表", "IDLE 为 TA 列表；INACTIVE 为 RAN 通知区"],
+            ["必需的系统消息", "MIB、SIB1、SIB2", "MIB、SIB1（最小系统消息）"],
+            ["其他系统消息", "周期广播", "可周期广播，也可按需请求"],
+            ["信令承载", "SRB0–SRB2", "SRB0–SRB3（SRB3 用于双连接辅节点）"]
+          ]
+        },
+        after: ["LTE 的空闲态终端每次有数据都要重新走 RRC 建立、安全激活和 S1 上下文建立；NR 的 INACTIVE 态把这部分“重建成本”省掉，是针对智能手机小包业务的专门优化（LTE RRC 状态见 LTE 路线 3.1）。"]
+      },
+      {
+        h: "INACTIVE 态的关键参数与恢复流程",
+        p: ["基站用带 **suspendConfig** 的 RRCRelease 把终端送入 INACTIVE 态，其中的关键字段如下："],
+        list: [
+          "**fullI-RNTI / shortI-RNTI**：终端在 INACTIVE 态下的标识，内含锚点基站的信息，新基站据此找到保存上下文的基站。",
+          "**ran-PagingCycle**：RAN 寻呼周期。",
+          "**ran-NotificationAreaInfo**：RAN 通知区，可用小区列表或 RAN 区域码列表表示。",
+          "**t380**：周期性 RNA 更新定时器，到期后终端即使没移动也要发起一次恢复（原因为 rna-Update）。",
+          "**nextHopChainingCount**：恢复时推导新接入层密钥所需的参数，保证恢复后的安全性。"
+        ],
+        steps: [
+          "终端有上行数据、被 RAN 寻呼或需要做 RNA 更新时，在新小区发起随机接入，发送 **RRCResumeRequest**（携带 I-RNTI、恢复原因和 resumeMAC-I）。",
+          "如果新小区不在锚点基站，新基站通过 Xn 向锚点基站取回终端上下文（Retrieve UE Context）。",
+          "新基站下发 **RRCResume**，终端恢复承载和安全配置，回复 RRCResumeComplete。",
+          "若上下文换了基站，新基站再向 AMF 发起路径切换，把 N2、N3 连接迁到自己这里。"
+        ],
+        after: ["网络也可以不恢复连接，而是直接回复 RRCRelease（例如只是周期性 RNA 更新），或回复 RRCSetup 让终端退回完整建立（例如上下文已找不到）。INACTIVE 态的终端如果收到核心网寻呼，说明网络侧状态已不一致，终端会转入 IDLE 并按 NAS 流程响应。"]
+      },
+      {
+        h: "现网常见问题与按需系统消息",
+        list: [
+          "**恢复变成建立**：大量 RRCResumeRequest 收到的却是 RRCSetup，通常意味着上下文获取失败，例如锚点基站之间没有 Xn、上下文保存时间过短或已被释放。",
+          "**寻呼不到**：RAN 通知区配得过大，RAN 寻呼开销大；配得过小，RNA 更新频繁。还要确认 RAN 寻呼失败后是否有回退到核心网寻呼的机制，做法因厂家而异。",
+          "**常看的指标**：RRC 恢复成功率、INACTIVE 态用户数、RAN 寻呼成功率，以及恢复与建立次数之比。",
+          "**按需系统消息怎么请求**：SIB1 的 schedulingInfo 中用 si-BroadcastStatus 标明某个系统消息是否正在广播；未广播时，终端可以用专用前导请求（基于 Msg1，配置在 si-RequestConfig 中），或在 Msg3 中发送 RRCSystemInfoRequest 请求。"
+        ]
       }
     ]
   },
@@ -230,6 +316,48 @@ Object.assign(window.LESSONS["5g"], {
           ]
         },
         tip: "看接入问题时，先在日志里把 Msg1 到 RRCSetupComplete 的每一步时间戳标出来，问题卡在哪一步就一目了然。"
+      },
+      {
+        h: "与 LTE 随机接入的差异",
+        table: {
+          head: ["对比项", "LTE", "NR"],
+          rows: [
+            ["前导与波束", "无波束概念", "PRACH 时机与 SSB 关联，终端按选中的 SSB 选择时机和前导"],
+            ["前导序列", "长序列 839 为主（另有 TDD 专用短格式）", "长序列 839 和短序列 139 两大类，多种格式"],
+            ["Msg3 中的终端标识", "S-TMSI（40 比特）或随机数", "5G-S-TMSI 的右侧 39 比特（ng-5G-S-TMSI-Part1）或随机数"],
+            ["两步随机接入", "无", "R16 引入 MsgA / MsgB"],
+            ["其他触发场景", "初始接入、重建、切换、失步等", "另有波束失败恢复、按需系统消息请求、INACTIVE 恢复"]
+          ]
+        },
+        after: ["5G-S-TMSI 共 48 比特，Msg3 放不下，所以 Msg3 只带一部分，剩余部分在 RRCSetupComplete 中补齐（LTE 随机接入见 LTE 路线 3.2）。"]
+      },
+      {
+        h: "关键参数：前导、SSB 与时机",
+        table: {
+          head: ["参数（示例字段）", "作用"],
+          rows: [
+            ["ssb-perRACH-OccasionAndCB-PreamblesPerSSB", "每个 PRACH 时机对应几个 SSB，以及每个 SSB 分到多少个竞争前导"],
+            ["rsrp-ThresholdSSB", "终端只能选 SS-RSRP 高于该门限的 SSB 发起接入"],
+            ["msg1-FDM", "同一时刻在频域并列几个 PRACH 时机"],
+            ["preambleReceivedTargetPower", "基站期望收到的前导功率，决定首发功率"],
+            ["ra-ResponseWindow", "等待 Msg2 的时间窗"],
+            ["ra-ContentionResolutionTimer", "等待 Msg4 竞争解决的定时器"]
+          ]
+        },
+        after: [
+          "接入时延估算（示例）：Msg1 发出后约 2 ms 收到 Msg2，再过约 3 ms 发出 Msg3，约 5 ms 后收到 Msg4（RRCSetup），终端处理后发送 RRCSetupComplete，整个空口过程约十几毫秒。实际数值取决于 TDD 图样中上行时隙出现的时机和基站处理时间。",
+          "RRC 建立成功率通常按建立原因分开统计，如 mo-Signalling、mo-Data、mt-Access、mo-VoiceCall、emergency 等。被叫（mt-Access）成功率低时还要联系寻呼一起看。"
+        ]
+      },
+      {
+        h: "PRACH 规划的常见坑",
+        list: [
+          "**PRACH 时机必须落在上行**：TDD 小区中，prach-ConfigurationIndex 选择的时隙和符号要与 TDD 图样中的上行资源对得上，否则有效的 PRACH 时机会很少甚至没有，导致接入慢或失败。",
+          "**Ncs 与覆盖半径不匹配**：Ncs 偏小，远端终端的前导时延超出零相关区，会被误检为别的前导或检测不到；Ncs 偏大则每个根序列能生成的前导少，相邻小区更容易复用到相同根序列。",
+          "**上下行不平衡**：终端按下行最强 SSB 选择 PRACH 时机，但上行覆盖往往弱于下行，下行能占上、上行打不通，表现为前导功率攀升到上限仍无 Msg2。",
+          "**前导虚警**：大气波导等远端干扰会让基站在没有终端的情况下“检测”到前导，产生大量无后续的 Msg2，虚警高时要结合上行干扰一起排查。",
+          "**高速场景**：多普勒频偏会让前导检测出现模糊，长序列可启用限制集（restricted set）来应对，代价是可用前导数减少。"
+        ]
       }
     ]
   },
@@ -356,7 +484,8 @@ Object.assign(window.LESSONS["5g"], {
             ["Option 8（传统 CPRI）", "射频与物理层之间", "全部基带", "最严格：传输时域采样，带宽巨大"]
           ]
         },
-        after: ["**CU-CP / CU-UP 分离**的好处：用户面可以靠近用户或与 UPF 共址部署，控制面集中，两者独立扩容。"]
+        after: ["**CU-CP / CU-UP 分离**的好处：用户面可以靠近用户或与 UPF 共址部署，控制面集中，两者独立扩容。"],
+        tip: "为什么 3GPP 选在 PDCP 与 RLC 之间切分：PDCP 以上的功能（加密、头压缩、承载映射）对实时性要求不高，适合集中；RLC 以下与调度、HARQ 紧密耦合，需要和射频靠近。在这里切分，中传只需承载与用户流量相当的数据，对时延的容忍度也较高，普通的 IP 传输网就能满足。另一个好处是：终端在同一 CU 下的不同 DU 之间切换时，PDCP 实体和安全上下文仍在同一个 CU 内，可以不做跨基站的数据前转，是否更换密钥因厂家和配置而异。"
       },
       {
         h: "部署形态",
@@ -382,6 +511,62 @@ Object.assign(window.LESSONS["5g"], {
       {
         h: "O-RAN 简述",
         p: ["O-RAN 联盟在 3GPP 架构基础上，进一步开放 DU 与射频单元之间的前传接口（7-2x），并引入 RAN 智能控制器（RIC），目标是让不同厂家的设备可以混合组网、引入第三方智能应用。O-RAN 是本站规划中的独立主题。"]
+      },
+      {
+        h: "CU / DU 分离后，一次接入怎么走",
+        p: [
+          "RRC 终结在 CU，但只有 DU 掌握本小区的物理层和 MAC 资源，所以 RRC 消息要靠 F1AP 在两者之间“搬运”：上行由 DU 把 RRC 消息封装后交给 CU，下行由 CU 生成 RRC 消息交给 DU 发出。",
+          "终端的低层配置（CellGroupConfig，含 RLC、MAC、物理层参数）由 DU 生成，经 F1 交给 CU，由 CU 把它装进 RRCSetup 或 RRCReconfiguration 下发。这就是为什么分析 CU / DU 分离设备的问题时，RRC 消息内容错了，原因可能在 DU。"
+        ],
+        flow: `sequenceDiagram
+    participant UE
+    participant DU as gNB-DU
+    participant CU as gNB-CU
+    participant AMF
+    UE->>DU: Msg3 RRCSetupRequest
+    DU->>CU: F1AP Initial UL RRC Message Transfer（含 DU 生成的低层配置）
+    CU->>DU: F1AP DL RRC Message Transfer（RRCSetup）
+    DU->>UE: RRCSetup
+    UE->>DU: RRCSetupComplete
+    DU->>CU: F1AP UL RRC Message Transfer
+    CU->>AMF: NGAP Initial UE Message
+    AMF->>CU: NGAP Initial Context Setup Request
+    CU->>DU: F1AP UE Context Setup Request`,
+        table: {
+          head: ["接口", "典型过程", "作用"],
+          rows: [
+            ["F1", "F1 Setup", "DU 上电后向 CU 注册，上报所服务的小区信息"],
+            ["F1", "Initial UL / UL / DL RRC Message Transfer", "在 CU 与 DU 之间传递 RRC 消息"],
+            ["F1", "UE Context Setup / Modification / Release", "在 DU 上建立、修改、释放终端上下文和承载"],
+            ["E1", "E1 Setup", "CU-UP 与 CU-CP 之间建立关联"],
+            ["E1", "Bearer Context Setup / Modification / Release", "CU-CP 指挥 CU-UP 建立、修改、释放用户面承载（SDAP、PDCP）"]
+          ]
+        }
+      },
+      {
+        h: "与 LTE 架构的对比",
+        table: {
+          head: ["对比项", "LTE", "NR"],
+          rows: [
+            ["基站逻辑结构", "eNB 为一个整体，无标准化的内部切分", "gNB 可拆为 CU 和 DU，CU 可再拆为 CU-CP 和 CU-UP"],
+            ["基站间接口", "X2", "Xn"],
+            ["基站与核心网接口", "S1（S1-MME / S1-U）", "NG（N2 / N3）"],
+            ["基站内部接口", "BBU 与 RRU 之间的 CPRI（设备内部，非 3GPP 接口）", "F1、E1 为 3GPP 标准接口"],
+            ["NSA 组网", "—", "EN-DC 中的 en-gNB 经 X2 连 LTE 主站，用户面经 S1-U 连 EPC"]
+          ]
+        },
+        after: ["NSA 阶段的 5G 基站并不使用 NG 和 Xn，而是借用 LTE 的 X2 和 S1-U，这是现网 NSA 与 SA 信令看起来差别很大的原因（LTE 网络架构见 LTE 路线 1.1）。"]
+      },
+      {
+        h: "现网常见问题与排查思路",
+        list: [
+          "**F1 链路中断**：CU 与 DU 分设时，F1 的 SCTP 偶联断开会导致该 DU 下所有小区不可用。告警中先看 SCTP 偶联状态和中传链路。",
+          "**CU-UP 资源不足**：承载建立失败、E1 承载上下文建立失败增多，用户面容量需要扩容或负载分担。",
+          "**前传问题**：光模块故障、光纤衰耗过大或前传时延超限，会导致射频单元掉线或小区退服；用波分前传时还要核对各波长的对应关系。",
+          "**时间同步**：TDD 要求小区之间严格时间同步，协议对小区相位同步精度的要求是 3 微秒以内，常用卫星授时或 1588v2 地面授时。某站失步后，它的下行会落入邻站的上行时隙，表现为周边小区上行干扰突然抬升。",
+          "**NG 与 Xn 配置**：Xn 未建立时切换只能走 N2，时延更长；NG 偶联异常会导致整站无法接入核心网，排查时先看 NG Setup 是否成功。"
+        ],
+        tip: "CU / DU 分离设备出问题时，先判断故障点在 CU、DU 还是两者之间的接口：只影响一个 DU 下的小区，多半在 DU 或 F1；影响一个 CU 下的所有小区，多半在 CU 或 NG。"
       }
     ]
   }

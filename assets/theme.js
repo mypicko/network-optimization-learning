@@ -32,14 +32,21 @@
       try { localStorage.setItem(KEY, next); } catch (e) { /* 存储不可用时只在本页生效 */ }
       apply(next);
       sync();
-      window.dispatchEvent(new CustomEvent("theme-change", { detail: { dark: isDark() } }));
+      notify();
     });
     sync();
     header.appendChild(b);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", button); else button();
+  const notify = () => window.dispatchEvent(new CustomEvent("theme-change", { detail: { dark: isDark() } }));
   // 其他标签页改了外观，这里同步
-  window.addEventListener("storage", (e) => { if (e.key === KEY) apply(read()); });
+  window.addEventListener("storage", (e) => { if (e.key === KEY) { apply(read()); notify(); } });
+  // 跟随系统时，系统切换深浅色也要通知（流程图等需要重画）
+  if (window.matchMedia) {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onSystem = () => { if (read() === "auto") notify(); };
+    if (mq.addEventListener) mq.addEventListener("change", onSystem); else if (mq.addListener) mq.addListener(onSystem);
+  }
 
   window.Theme = { isDark, read, MODES };
 })();

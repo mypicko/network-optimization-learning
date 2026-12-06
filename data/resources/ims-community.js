@@ -1,5 +1,5 @@
 // 社区精选资源 · IMS 与语音（B 站，浏览器模式挖掘 + 字幕审核后精选，格式同 data/resources/5g-community.js）
-// 生成时间：2026-12-05。系列课按分集链接（?p=N）放进对应模块；无字幕的视频在推荐理由中注明未逐句核对
+// 生成时间：2026-12-05，2026-12-06 补充一轮（按标题和分集目录选入，推荐理由注明未逐句核对）。系列课按分集链接（?p=N）放进对应模块；无字幕的视频在推荐理由中注明未逐句核对
 window.RESOURCES_COMMUNITY = window.RESOURCES_COMMUNITY || {};
 window.RESOURCES_COMMUNITY["ims"] = {
   "ims-history": [
@@ -48,6 +48,13 @@ window.RESOURCES_COMMUNITY["ims"] = {
       "url": "https://www.bilibili.com/video/BV1KXHczpETo",
       "meta": "B 站 · 12分钟",
       "note": "系统梳理 IMPI 与 IMPU 的用途、由 IMSI 推导的格式、SIP URI 与 Tel URI 及 PSI，正对本模块核心。"
+    },
+    {
+      "type": "video",
+      "title": "华为 LTE 网规网优课 · 第 126 集 IMS网络中的相关标识",
+      "url": "https://www.bilibili.com/video/BV1AC4y1D71a?p=126",
+      "meta": "B 站 · 12分钟 · 第 126 集",
+      "note": "12 分钟专讲 IMS 网络中的标识（私有标识、公有标识等），与本模块内容直接对应；未逐句核对"
     }
   ],
   "ims-sip": [
@@ -94,6 +101,13 @@ window.RESOURCES_COMMUNITY["ims"] = {
       "url": "https://www.bilibili.com/video/BV1XrR3BxEcz",
       "meta": "B 站 · 9分钟",
       "note": "RFC 3261 解析系列：讲梯形模型、AOR 与 Contact，点明 ACK/BYE 依 Contact 端到端发送，可作对话路由铺垫。"
+    },
+    {
+      "type": "video",
+      "title": "Sip协议的工作原理",
+      "url": "https://www.bilibili.com/video/BV1Eh411b7Af",
+      "meta": "B 站 · 13分钟",
+      "note": "13 分钟讲 SIP 的工作原理，包括代理、注册服务器和请求的转发路径，可作为理解对话与路由前的铺垫；未逐句核对"
     }
   ],
   "ims-sdp": [
@@ -341,6 +355,20 @@ window.RESOURCES_COMMUNITY["ims"] = {
       "url": "https://www.bilibili.com/video/BV1T8YSzQENB",
       "meta": "B 站 · 1分钟",
       "note": "实测联通关闭 SMS over SGs 后非 IMS 终端信号变空心，直观体现短信转向 IMS 的影响，原因为推测。"
+    },
+    {
+      "type": "video",
+      "title": "华为 LTE 网规网优课 · 第 52 集 短信业务（一）",
+      "url": "https://www.bilibili.com/video/BV1AC4y1D71a?p=52",
+      "meta": "B 站 · 12分钟 · 第 52 集",
+      "note": "华为网规网优课「短信业务」第一讲，讲 LTE 下短信的实现方式，可对照本模块 SGs 短信部分；未逐句核对"
+    },
+    {
+      "type": "video",
+      "title": "华为 LTE 网规网优课 · 第 53 集 短信业务（二）",
+      "url": "https://www.bilibili.com/video/BV1AC4y1D71a?p=53",
+      "meta": "B 站 · 17分钟 · 第 53 集",
+      "note": "「短信业务」第二讲（17 分钟），继续讲短信流程，与上一集连着看；未逐句核对"
     }
   ],
   "ims-srvcc": [
@@ -515,6 +543,13 @@ window.RESOURCES_COMMUNITY["ims"] = {
       "url": "https://www.bilibili.com/video/BV1FZ4y1p7xV",
       "meta": "B 站 · 3分钟",
       "note": "三分钟介绍 5G 消息是什么、能做什么，以短信入口加 Chatbot 交互为主线，适合零基础先建立印象，偏推广口吻。无字幕，未逐句核对"
+    },
+    {
+      "type": "video",
+      "title": "中国电信的5G消息原来长这样？",
+      "url": "https://www.bilibili.com/video/BV1AB4y1m7qM",
+      "meta": "B 站 · 6分钟",
+      "note": "6 分钟的终端实机演示，直观看到 5G 消息的界面和卡片式交互，适合先有感性认识再看原理；未逐句核对"
     }
   ],
   "ims-cloud": [
@@ -524,6 +559,20 @@ window.RESOURCES_COMMUNITY["ims"] = {
       "url": "https://www.bilibili.com/video/BV1wG411z7qQ",
       "meta": "B 站 · 20分钟",
       "note": "5G 新通话第 3 集，讲 IMS 数据通道的定义、建立步骤以及与 5QI/QoS 流的关系，适合了解新通话架构。"
+    },
+    {
+      "type": "video",
+      "title": "5G-NR 网优原理培训 · 第 57 集 5G组网架构及云化演进-01",
+      "url": "https://www.bilibili.com/video/BV16T41197u6?p=57",
+      "meta": "B 站 · 31分钟 · 第 57 集",
+      "note": "网优培训课的「5G 组网架构及云化演进」一集（31 分钟），讲核心网从专用硬件到云化的演进路线，适合配合本模块前半部分；按分集目录选入，未逐句核对"
+    },
+    {
+      "type": "video",
+      "title": "华为云计算——SDN和NFV技术详解",
+      "url": "https://www.bilibili.com/video/BV1D4411J7QE",
+      "meta": "B 站 · 1小时13分钟",
+      "note": "72 分钟讲 SDN 与 NFV 的原理和关系，收藏 1600+，是理解 IMS 虚拟化底座的通用背景课；无字幕，未逐句核对"
     }
   ]
 };

@@ -1,5 +1,5 @@
 // 社区精选资源（B 站，浏览器模式挖掘 + 字幕审核后精选，格式同 tools/review.html 导出）
-// 生成时间：2026-11-21（10 个模块）；2026-11-23 补充 20 个模块，同样经字幕审核后精选；2026-11-26 补充 9 个规划与优化模块
+// 生成时间：2026-11-21（10 个模块）；2026-11-23 补充 20 个模块，同样经字幕审核后精选；2026-11-26 补充 9 个规划与优化模块；2026-12-06 补充 3 个模块（按标题和分集目录选入，推荐理由注明未逐句核对）
 window.RESOURCES_COMMUNITY = window.RESOURCES_COMMUNITY || {};
 window.RESOURCES_COMMUNITY["5g"] = {
   "s0-ofdm": [
@@ -552,6 +552,13 @@ window.RESOURCES_COMMUNITY["5g"] = {
       "url": "https://www.bilibili.com/video/BV1MWASeHEh6",
       "meta": "B 站 · 27分钟",
       "note": "专讲 5G 寻呼：5GC 寻呼和 RAN 寻呼的机制、跟踪区列表和寻呼流程。"
+    },
+    {
+      "type": "video",
+      "title": "【5G小课堂】5GC典型信令流程 (中国联通)",
+      "url": "https://www.bilibili.com/video/BV1e5411b72d",
+      "meta": "B 站 · 30分钟",
+      "note": "29 分钟串讲 5GC 典型信令流程，含服务请求与寻呼，可配合本模块的 UE 发起 / 网络发起两条流程对照看；无字幕，未逐句核对"
     }
   ],
   "s5-voice": [
@@ -630,6 +637,20 @@ window.RESOURCES_COMMUNITY["5g"] = {
       "url": "https://www.bilibili.com/video/BV14z42187MF",
       "meta": "B 站 · 13分钟",
       "note": "12 分钟用两种方法算 5G 上下行理论速率：调制阶数、流数、帧结构配比逐项代入，适合配合本站速率计算器核对。"
+    },
+    {
+      "type": "video",
+      "title": "IUV-5G全网建设-容量计算1（无线部分）",
+      "url": "https://www.bilibili.com/video/BV1sg411Q7wP",
+      "meta": "B 站 · 20分钟",
+      "note": "用 IUV 仿真软件演示 5G 无线侧容量计算的步骤，能看到从业务需求推到小区数的完整算式；按标题和简介选入，未逐句核对"
+    },
+    {
+      "type": "video",
+      "title": "5G 网络规划与优化（83 讲） · 第 66 集 IUV-容量规划",
+      "url": "https://www.bilibili.com/video/BV1mLYXzZEiX?p=66",
+      "meta": "B 站 · 58分钟 · 第 66 集",
+      "note": "国家级精品课里的容量规划实操一讲（约 1 小时），在仿真环境里把话务模型、单站容量和站点数算一遍；按分集目录选入，未逐句核对"
     }
   ],
   "s6-params": [
@@ -807,6 +828,20 @@ window.RESOURCES_COMMUNITY["5g"] = {
       "url": "https://www.bilibili.com/video/BV16T41197u6",
       "meta": "B 站 · 31小时5分钟 · 59P",
       "note": "约 30 小时的 5G 网优原理系列培训，从频谱、组网、信道讲到信令流程，评论称讲师“天花板”，适合按需挑章节看。"
+    },
+    {
+      "type": "video",
+      "title": "5G-NR 网优原理培训 · 第 52 集 5G网络测试及问题分析",
+      "url": "https://www.bilibili.com/video/BV16T41197u6?p=52",
+      "meta": "B 站 · 38分钟 · 第 52 集",
+      "note": "网优培训课的「5G 网络测试及问题分析」一集，从路测数据出发讲问题定位思路，适合配合本模块的分析方法看；按分集目录选入，未逐句核对"
+    },
+    {
+      "type": "video",
+      "title": "5G 网络规划与优化（83 讲） · 第 47 集 网络优化问题分析",
+      "url": "https://www.bilibili.com/video/BV1mLYXzZEiX?p=47",
+      "meta": "B 站 · 7分钟 · 第 47 集",
+      "note": "6 分钟概括无线网络优化的问题分析流程，适合先建立「现象 → 数据 → 原因 → 措施」的框架；按分集目录选入，未逐句核对"
     }
   ],
   "s7-r16-r17": [

@@ -1,5 +1,5 @@
 // 社区精选资源 · 4G LTE（B 站，浏览器模式挖掘 + 字幕审核后精选，格式同 data/resources/5g-community.js）
-// 生成时间：2026-12-05。系列课按分集链接（?p=N）放进对应模块；无字幕的视频在推荐理由中注明未逐句核对
+// 生成时间：2026-12-05，2026-12-06 补充一轮（按标题和分集目录选入，推荐理由注明未逐句核对）。系列课按分集链接（?p=N）放进对应模块；无字幕的视频在推荐理由中注明未逐句核对
 window.RESOURCES_COMMUNITY = window.RESOURCES_COMMUNITY || {};
 window.RESOURCES_COMMUNITY["lte"] = {
   "lte-evolution": [
@@ -69,6 +69,27 @@ window.RESOURCES_COMMUNITY["lte"] = {
       "url": "https://www.bilibili.com/video/BV1nZ4y1s76t?p=3",
       "meta": "B 站 · 22分钟 · 第 3 集",
       "note": "《LTE 原理与实践》第 3 集专讲 MIMO 关键技术，21 分钟串起分集、复用与传输模式；无字幕，未逐句核对"
+    },
+    {
+      "type": "video",
+      "title": "【小白也能看懂】MIMO 技术入门：码字、层映射、预编码、PMI、TM 模式、波束赋形",
+      "url": "https://www.bilibili.com/video/BV1fT4y1A71E",
+      "meta": "B 站 · 1小时14分钟",
+      "note": "74 分钟从码字、层映射、预编码、PMI / RI 讲到 TM 传输模式和波束赋形，收藏 3700+，内容系统，适合当本模块的主视频；未逐句核对"
+    },
+    {
+      "type": "video",
+      "title": "MIMO的预编码矩阵、层映射、端口、UE反馈数据，LTE传输模式TM的特点",
+      "url": "https://www.bilibili.com/video/BV1aY4y1S7or",
+      "meta": "B 站 · 8分钟",
+      "note": "7 分钟梳理 MIMO 处理链（码字 → 层 → 预编码 → 天线端口）和各 TM 模式的特点，适合看完长视频后快速复习；未逐句核对"
+    },
+    {
+      "type": "video",
+      "title": "LTE 基础概述 · 第 5 集 MIMO",
+      "url": "https://www.bilibili.com/video/BV1ug4y1a7Uz?p=5",
+      "meta": "B 站 · 17分钟 · 第 5 集",
+      "note": "LTE 基础课中的 MIMO 一节（17 分钟），讲空间分集与空间复用的区别，适合入门；无字幕，未逐句核对"
     }
   ],
   "lte-arch": [
@@ -140,6 +161,20 @@ window.RESOURCES_COMMUNITY["lte"] = {
       "url": "https://www.bilibili.com/video/BV1P3411F7XX?p=16",
       "meta": "B 站 · 24分钟 · 第 16 集",
       "note": "华为 HCIA-LTE 课第 16 集：UE 与 E-UTRAN 标识，IMSI、GUTI、C-RNTI、ECGI、PCI 等一次梳理"
+    },
+    {
+      "type": "video",
+      "title": "LTE 原理与实践 · 第 26 集 LTE原理-LTE接口协议-2无线空口协议-EUTRAN空中标识",
+      "url": "https://www.bilibili.com/video/BV1nZ4y1s76t?p=26",
+      "meta": "B 站 · 6分钟 · 第 26 集",
+      "note": "6 分钟讲 E-UTRAN 空口上的各类标识，适合配合本模块的 RNTI 和 UE 标识部分；无字幕，未逐句核对"
+    },
+    {
+      "type": "video",
+      "title": "华为 HCIA-LTE 课 · 第 69 集 LTE PCI规划",
+      "url": "https://www.bilibili.com/video/BV1P3411F7XX?p=69",
+      "meta": "B 站 · 18分钟 · 第 69 集",
+      "note": "18 分钟讲 LTE PCI 规划，涉及 PCI 分组与模 3 干扰规避，能把本模块的 PCI 结构和现网规划联系起来；未逐句核对"
     }
   ],
   "lte-frame": [
@@ -498,6 +533,13 @@ window.RESOURCES_COMMUNITY["lte"] = {
       "url": "https://www.bilibili.com/video/BV1AC4y1D71a?p=47",
       "meta": "B 站 · 8分钟 · 第 47 集",
       "note": "华为网规网优课第 47 集起讲 CSFB 业务流程（共 5 集），联合附着、主被叫回落与返回 LTE"
+    },
+    {
+      "type": "video",
+      "title": "华为 LTE 网规网优课 · 第 100 集 语音互操作流程",
+      "url": "https://www.bilibili.com/video/BV1AC4y1D71a?p=100",
+      "meta": "B 站 · 29分钟 · 第 100 集",
+      "note": "28 分钟讲 LTE 与 2G / 3G 的语音互操作流程，把 CSFB 放到整体语音方案里对比，适合在看完 CSFB 基本流程后加深理解；未逐句核对"
     }
   ],
   "lte-volte": [
@@ -560,6 +602,20 @@ window.RESOURCES_COMMUNITY["lte"] = {
       "url": "https://www.bilibili.com/video/BV1Vj411U7zZ",
       "meta": "B 站 · 1小时42分钟",
       "note": "运营商内训录屏，讲 4G/5G 互操作基础、EPC 与 5GC 互通和 N26 等要点，开头约十分钟是签到闲聊，内容全但节奏松散。"
+    },
+    {
+      "type": "video",
+      "title": "5G-NR 网优原理培训 · 第 59 集 SA和NSA的理想与现实",
+      "url": "https://www.bilibili.com/video/BV16T41197u6?p=59",
+      "meta": "B 站 · 1小时3分钟 · 第 59 集",
+      "note": "1 小时讲 SA 和 NSA 组网在现网中的取舍与实际问题，能帮助理解锚点配置和 4G / 5G 互操作为什么复杂；按分集目录选入，未逐句核对"
+    },
+    {
+      "type": "video",
+      "title": "5G 移动通信技术精品课 · 第 18 集 NSA组网开机入网流程",
+      "url": "https://www.bilibili.com/video/BV1gRcuzhESP?p=18",
+      "meta": "B 站 · 17分钟 · 第 18 集",
+      "note": "16 分钟讲 NSA 组网下 UE 开机入网流程，含在 LTE 锚点上添加 NR 辅节点的过程；按分集目录选入，未逐句核对"
     }
   ],
   "lte-plan": [
@@ -762,6 +818,15 @@ window.RESOURCES_COMMUNITY["lte"] = {
       "url": "https://www.bilibili.com/video/BV1fJdwBkEQM",
       "meta": "B 站 · 1分钟",
       "note": "一分钟梳理电联 2.1G 频段重耕给 5G 的方案，短小直观，可作为重耕路径的现网案例补充。无字幕，未逐句核对"
+    }
+  ],
+  "lte-pcc": [
+    {
+      "type": "video",
+      "title": "华为 HCIA-LTE 课 · 第 27 集 LTE QOS参数",
+      "url": "https://www.bilibili.com/video/BV1P3411F7XX?p=27",
+      "meta": "B 站 · 18分钟 · 第 27 集",
+      "note": "17 分钟讲 LTE QoS 参数（QCI、ARP、GBR / MBR 等），即 PCC 下发给网关和基站的策略内容；不涉及 PCRF 与 Gx / Rx 接口本身，可作为补充；未逐句核对"
     }
   ]
 };

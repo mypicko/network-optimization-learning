@@ -43,15 +43,18 @@
 
   // ---------- 设置 ----------
   function defaults() {
-    const stored = { count: 20, types: E.TYPES.map((t) => t.id), scope: "all", stages: [], ...store.get(SETTINGS_KEY, {}) };
+    const stored = { count: 20, types: E.TYPES.map((t) => t.id), scope: "all", stages: [], scene: false, ...store.get(SETTINGS_KEY, {}) };
     // 设置跨主题共用：只保留当前主题存在的阶段，切到别的主题时“按阶段”的选择不会串
     const own = new Set((pathway ? pathway.stages : []).map((st) => st.id));
     const saved = { ...stored, stages: (stored.stages || []).filter((id) => own.has(id)) };
     // 从首页“开始今日复习”进来：只考今天到期的题，题型不限，题数取全部到期题
     if (new URLSearchParams(location.search).get("scope") === "due" && dueKeys().length) {
-      return { ...saved, scope: "due", types: E.TYPES.map((t) => t.id), count: Math.max(1, dueKeys().length) };
+      return { ...saved, scope: "due", scene: false, types: E.TYPES.map((t) => t.id), count: Math.max(1, dueKeys().length) };
     }
-    return saved.scope === "due" && !dueKeys().length ? { ...saved, scope: "all" } : saved;
+    // 链接带 ?scene=1：直接进入“只练场景题”
+    const sceneLink = new URLSearchParams(location.search).get("scene") === "1" && bank.some((q) => q.scene);
+    const base = sceneLink ? { ...saved, scene: true } : saved;
+    return base.scope === "due" && !dueKeys().length ? { ...base, scope: "all" } : base;
   }
 
   const inBank = (keys) => keys.filter((k) => bank.some((q) => q.key === k));
@@ -60,7 +63,7 @@
   function poolFor(s) {
     const wrongKeys = R ? R.wrong().map((w) => w.key) : [];
     const only = s.scope === "wrong" ? wrongKeys : s.scope === "due" ? dueKeys() : null;
-    const opts = { types: s.types, onlyKeys: only };
+    const opts = { types: s.types, onlyKeys: only, onlyScene: !!s.scene };
     const pool = E.filterBank(bank, opts);
     return s.scope === "stages" && s.stages.length ? pool.filter((q) => s.stages.includes(stageOf(q))) : pool;
   }
@@ -70,6 +73,7 @@
     const wrongN = R ? inBank(R.wrong().map((w) => w.key)).length : 0;
     const dueN = dueKeys().length;
     const typeCount = (t) => bank.filter((q) => q.type === t).length;
+    const sceneN = bank.filter((q) => q.scene).length;
     const history = store.get(HISTORY_KEY, []).slice(0, 8);
     return `
       <section class="hero">
@@ -84,6 +88,8 @@
           <label class="ex-custom">自定义 <input type="number" id="ex-count" min="1" max="${bank.length}" value="${COUNTS.includes(s.count) ? "" : s.count}" placeholder="题数"></label></div>
         <h2>题型</h2>
         <div class="ex-row">${E.TYPES.map((t) => `<label class="ex-check"><input type="checkbox" data-type="${t.id}"${s.types.includes(t.id) ? " checked" : ""}> ${t.label}</label>`).join("")}</div>
+        ${sceneN ? `<h2>专项</h2><div class="ex-row"><label class="ex-check"><input type="checkbox" id="ex-scene"${s.scene ? " checked" : ""}> 只练实战场景题（${sceneN} 道）</label></div>
+        <p class="meta">每个模块 1 道：给出信令片段、KPI 变化或用户投诉，判断原因和处理办法。可以和题型、阶段一起筛选。</p>` : ""}
         <h2>范围</h2>
         <div class="ex-row ex-col">
           <label class="ex-check"><input type="radio" name="scope" value="all"${s.scope === "all" ? " checked" : ""}> 全部内容</label>
@@ -108,7 +114,8 @@
       count: custom > 0 ? Math.min(Math.floor(custom), bank.length) : active ? Number(active.dataset.count) : 20,
       types: [...r.querySelectorAll("[data-type]:checked")].map((x) => x.dataset.type),
       scope: (r.querySelector("[name=scope]:checked") || {}).value || "all",
-      stages: [...r.querySelectorAll("[data-stage]:checked")].map((x) => x.dataset.stage)
+      stages: [...r.querySelectorAll("[data-stage]:checked")].map((x) => x.dataset.stage),
+      scene: !!(r.querySelector("#ex-scene") || {}).checked
     };
   }
 

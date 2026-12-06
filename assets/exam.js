@@ -1,6 +1,6 @@
 // 模拟考试的纯逻辑：组装题库、随机抽题、判分、生成错题本条目
 // 题库来源：data/exam/<主题>.js（单选 / 多选 / 判断）+ 路径模块的自测问答题 + 快速入门的单选题
-// 统一题目结构：{ key, id, type, module, lesson, q, options, answer, explain, page, scope }
+// 统一题目结构：{ key, id, type, module, lesson, q, options, answer, explain, page, scope, scene }
 //   key 与错题本一致：路径问答题沿用 "5g/<模块>/<序号>"，快速入门沿用 "qs-<快线 id>/<课>/<序号>"，
 //   新题为 "exam-5g/<题号>"——同一道题无论在哪里答错，都落在错题本的同一条记录上
 (function (root) {
@@ -17,7 +17,8 @@
     const page = `pathway.html?t=${topic}`;
     const out = bank.map((x) => ({
       key: `exam-${topic}/${x.id}`, id: x.id, type: x.t, module: x.m, q: x.q,
-      options: x.o || null, answer: x.a, explain: x.e || "", page, scope: x.m
+      options: x.o || null, answer: x.a, explain: x.e || "", page, scope: x.m,
+      scene: /-s1$/.test(x.id)
     }));
     if (pathway) {
       pathway.stages.forEach((st) => st.modules.forEach((m) => (m.quiz || []).forEach((qz, i) => out.push({
@@ -57,11 +58,12 @@
   }
 
   // 筛选：题型、模块范围、只考错题（onlyKeys）
-  function filterBank(bank, { types, modules, onlyKeys } = {}) {
+  // onlyScene：只要「实战场景题」（题号以 -s1 结尾，见 tools/exam-scenes/SPEC.md）
+  function filterBank(bank, { types, modules, onlyKeys, onlyScene } = {}) {
     const ts = types && types.length ? new Set(types) : null;
     const ms = modules && modules.length ? new Set(modules) : null;
     const ks = onlyKeys ? new Set(onlyKeys) : null;
-    return bank.filter((x) => (!ts || ts.has(x.type)) && (!ms || ms.has(x.module)) && (!ks || ks.has(x.key)));
+    return bank.filter((x) => (!ts || ts.has(x.type)) && (!ms || ms.has(x.module)) && (!ks || ks.has(x.key)) && (!onlyScene || x.scene));
   }
 
   // 抽题：在各题型之间尽量均衡地轮流抽取，再按 判断 → 单选 → 多选 → 问答 排序，像正式试卷一样

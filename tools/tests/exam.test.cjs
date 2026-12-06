@@ -53,6 +53,19 @@ test("抽题：数量、题型筛选、不重复、按题型排序、可复现",
   assert.deepEqual(wrongOnly.map((x) => x.key).sort(), ["5g/s0-ofdm/0", "exam-5g/s0-ofdm-1"]);
 });
 
+test("场景题：带 scene 标记，可只抽场景题并与题型、模块筛选叠加", () => {
+  const scenes = bank.filter((x) => x.scene);
+  const mods = W.PATHWAYS["5g"].stages.flatMap((s) => s.modules);
+  assert.equal(scenes.length, mods.length, "每个模块 1 道场景题");
+  assert.ok(scenes.every((x) => /-s1$/.test(x.id) && x.key.startsWith("exam-5g/")));
+  assert.ok(bank.filter((x) => !x.scene).every((x) => !/^【场景】/.test(x.q)), "非场景题不应带【场景】");
+  const p = E.draw(bank, { count: 9999, onlyScene: true }, E.rng(4));
+  assert.equal(p.length, scenes.length);
+  assert.ok(E.draw(bank, { count: 50, onlyScene: true, types: ["multi"] }).every((x) => x.scene && x.type === "multi"));
+  const m = E.filterBank(bank, { onlyScene: true, modules: ["s0-ofdm"] });
+  assert.deepEqual(m.map((x) => x.id), ["s0-ofdm-s1"]);
+});
+
 test("判分：单选、多选（须完全一致）、判断、未作答、问答", () => {
   const single = { type: "single", answer: 1 };
   assert.equal(E.grade(single, 1), true);

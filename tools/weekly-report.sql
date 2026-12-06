@@ -1,0 +1,125 @@
+-- 访问统计周报的数据查询（自建 Umami 的 PostgreSQL，只读）
+-- 由 tools/weekly-report.sh 通过 SSH 送到服务器执行，输出一行 JSON，再由 tools/weekly_report.py 排版
+-- 变量：site = 网站 ID，days = 统计天数，end_day = 截止日期（含当天，北京时间，YYYY-MM-DD）
+-- 隐私：只做聚合统计，不输出 session_id、IP、城市等能定位到个人的字段
+\set ON_ERROR_STOP on
+\pset format unaligned
+\pset tuples_only on
+
+with
+bounds as (
+  select ((:'end_day')::date + 1 - (:'days')::int) as cur_start,
+         ((:'end_day')::date + 1) as cur_end,
+         ((:'end_day')::date + 1 - 2 * (:'days')::int) as prev_start
+),
+ev as (
+  select e.*, (e.created_at at time zone 'Asia/Shanghai') as local_at
+  from website_event e
+  where e.website_id = (:'site')::uuid
+    and e.created_at >= ((select prev_start from bounds)::timestamp at time zone 'Asia/Shanghai')
+    and e.created_at <  ((select cur_end from bounds)::timestamp at time zone 'Asia/Shanghai')
+),
+cur as (select * from ev where local_at >= (select cur_start from bounds)),
+prev as (select * from ev where local_at < (select cur_start from bounds)),
+-- 自定义事件的属性：每个事件一行，常用键展开成列
+cur_events as (
+  select c.event_id, c.event_name, c.url_path,
+         max(d.string_value) filter (where d.data_key = 'topic') as topic,
+         max(d.string_value) filter (where d.data_key = 'module') as module,
+         max(d.string_value) filter (where d.data_key = 'lesson') as lesson,
+         max(d.string_value) filter (where d.data_key = 'tool') as tool,
+         max(d.string_value) filter (where d.data_key = 'keyword') as keyword,
+         max(d.string_value) filter (where d.data_key = 'host') as host,
+         max(d.string_value) filter (where d.data_key = 'case') as case_id,
+         max(d.number_value) filter (where d.data_key = 'hits') as hits,
+         max(d.number_value) filter (where d.data_key = 'percent') as percent,
+         max(d.number_value) filter (where d.data_key = 'count') as qcount,
+         max(d.number_value) filter (where d.data_key = 'minutes') as minutes
+  from cur c left join event_data d on d.website_event_id = c.event_id
+  where c.event_type = 2
+  group by c.event_id, c.event_name, c.url_path
+),
+summary as (
+  select json_build_object(
+    'pv',       (select count(*) from cur where event_type = 1),
+    'visitors', (select count(distinct session_id) from cur where event_type = 1),
+    'visits',   (select count(distinct visit_id) from cur where event_type = 1),
+    'events',   (select count(*) from cur where event_type = 2),
+    'prev_pv',       (select count(*) from prev where event_type = 1),
+    'prev_visitors', (select count(distinct session_id) from prev where event_type = 1),
+    'prev_visits',   (select count(distinct visit_id) from prev where event_type = 1),
+    'prev_events',   (select count(*) from prev where event_type = 2)
+  ) as j
+),
+daily as (
+  select coalesce(json_agg(json_build_object('day', day, 'pv', pv, 'visitors', uv) order by day), '[]') as j
+  from (
+    select to_char(local_at::date, 'MM-DD') as day, count(*) as pv, count(distinct session_id) as uv
+    from cur where event_type = 1 group by local_at::date
+  ) t
+),
+pages as (
+  select coalesce(json_agg(json_build_object('path', path, 'topic', topic, 'pv', pv, 'visitors', uv) order by pv desc), '[]') as j
+  from (
+    select url_path as path, substring(coalesce(url_query, '') from '(?:^|&)t=([a-z0-9]+)') as topic,
+           count(*) as pv, count(distinct session_id) as uv
+    from cur where event_type = 1 group by 1, 2 order by 3 desc limit 15
+  ) t
+),
+referrers as (
+  select coalesce(json_agg(json_build_object('domain', domain, 'visits', n) order by n desc), '[]') as j
+  from (
+    select referrer_domain as domain, count(distinct visit_id) as n
+    from cur where event_type = 1 and coalesce(referrer_domain, '') <> '' and referrer_domain not like '%promptso.top'
+    group by 1 order by 2 desc limit 10
+  ) t
+),
+sessions as (
+  select s.* from session s where s.session_id in (select distinct session_id from cur where event_type = 1)
+),
+devices as (
+  select json_build_object(
+    'device',  (select coalesce(json_agg(json_build_object('name', k, 'n', n) order by n desc), '[]') from (select coalesce(device, '未知') k, count(*) n from sessions group by 1) a),
+    'os',      (select coalesce(json_agg(json_build_object('name', k, 'n', n) order by n desc), '[]') from (select coalesce(os, '未知') k, count(*) n from sessions group by 1 order by 2 desc limit 6) a),
+    'browser', (select coalesce(json_agg(json_build_object('name', k, 'n', n) order by n desc), '[]') from (select coalesce(browser, '未知') k, count(*) n from sessions group by 1 order by 2 desc limit 6) a),
+    'country', (select coalesce(json_agg(json_build_object('name', k, 'n', n) order by n desc), '[]') from (select coalesce(country, '未知') k, count(*) n from sessions group by 1 order by 2 desc limit 6) a)
+  ) as j
+),
+event_counts as (
+  select coalesce(json_agg(json_build_object('name', event_name, 'n', n, 'prev', p) order by n desc), '[]') as j
+  from (
+    select coalesce(c.event_name, p.event_name) as event_name, coalesce(c.n, 0) as n, coalesce(p.n, 0) as p
+    from (select event_name, count(*) n from cur where event_type = 2 group by 1) c
+    full join (select event_name, count(*) n from prev where event_type = 2 group by 1) p using (event_name)
+  ) t
+),
+exams as (
+  select coalesce(json_agg(json_build_object('topic', topic, 'n', n, 'avg_percent', avg_p, 'avg_count', avg_c, 'avg_minutes', avg_m) order by n desc), '[]') as j
+  from (
+    select coalesce(topic, '未知') as topic, count(*) n, round(avg(percent)) avg_p, round(avg(qcount)) avg_c, round(avg(minutes)) avg_m
+    from cur_events where event_name = '交卷' group by 1
+  ) t
+),
+top_of as (
+  -- 各类事件里最常出现的对象（模块、课程、工具、外链域名、案例）
+  select json_build_object(
+    'modules', (select coalesce(json_agg(json_build_object('topic', topic, 'name', module, 'n', n) order by n desc), '[]') from (select topic, module, count(*) n from cur_events where event_name = '模块完成' group by 1, 2 order by 3 desc limit 10) a),
+    'videos',  (select coalesce(json_agg(json_build_object('topic', topic, 'name', nullif(module, ''), 'n', n) order by n desc), '[]') from (select topic, module, count(*) n from cur_events where event_name = '看视频' group by 1, 2 order by 3 desc limit 10) a),
+    'lessons', (select coalesce(json_agg(json_build_object('topic', topic, 'name', lesson, 'n', n) order by n desc), '[]') from (select topic, lesson, count(*) n from cur_events where event_name = '快速入门-完成本课' group by 1, 2 order by 3 desc limit 10) a),
+    'tools',   (select coalesce(json_agg(json_build_object('name', tool, 'n', n) order by n desc), '[]') from (select tool, count(*) n from cur_events where event_name = '使用计算工具' group by 1 order by 2 desc limit 10) a),
+    'hosts',   (select coalesce(json_agg(json_build_object('name', host, 'n', n) order by n desc), '[]') from (select host, count(*) n from cur_events where event_name = '打开外链' group by 1 order by 2 desc limit 10) a),
+    'cases',   (select coalesce(json_agg(json_build_object('topic', topic, 'name', case_id, 'n', n) order by n desc), '[]') from (select topic, case_id, count(*) n from cur_events where event_name = '案例作答' group by 1, 2 order by 3 desc limit 10) a),
+    'searches', (select coalesce(json_agg(json_build_object('name', keyword, 'n', n, 'zero', zero) order by n desc), '[]') from (select keyword, count(*) n, bool_or(hits = 0) zero from cur_events where event_name = '站内搜索' and keyword is not null group by 1 order by 2 desc limit 15) a)
+  ) as j
+)
+select json_build_object(
+  'range', (select json_build_object('start', cur_start, 'end', cur_end - 1, 'days', (:'days')::int) from bounds),
+  'summary', (select j from summary),
+  'daily', (select j from daily),
+  'pages', (select j from pages),
+  'referrers', (select j from referrers),
+  'devices', (select j from devices),
+  'events', (select j from event_counts),
+  'exams', (select j from exams),
+  'top', (select j from top_of)
+);

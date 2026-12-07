@@ -51,3 +51,25 @@ test("周报：搜不到结果的关键词单独标出，空数据给出提示",
     top: { modules: [], videos: [], lessons: [], tools: [], hosts: [], cases: [], searches: [] } });
   assert.match(empty, /本周还没有访问数据/);
 });
+
+test("周报 HTML：完整页面，指标卡带环比，内容和 Markdown 一致", () => {
+  const html = W.renderHtml(sample);
+  assert.match(html, /^<!doctype html>/);
+  assert.match(html, /<title>通途 · 访问统计周报（2026-11-30 至 2026-12-06）<\/title>/);
+  assert.match(html, /<div class="kpi-label">浏览量<\/div><div class="kpi-value">120<\/div>/);
+  assert.match(html, /class="chg up">\+20%/);
+  assert.match(html, /class="chg down">-25%/);
+  assert.match(html, /LTE 多天线与传输模式/);
+  assert.match(html, /<td class="bad">无结果<\/td>/);
+  assert.match(html, /class="bar" style="width:100%"/);
+  assert.match(html, /prefers-color-scheme:dark/);
+  assert.doesNotMatch(html, /<(script|link)\b/, "不引用外部脚本或样式");
+});
+
+test("周报 HTML：转义搜索词等用户输入，空表显示提示", () => {
+  const evil = { ...sample, top: { ...sample.top, searches: [{ name: "<img src=x onerror=alert(1)>", n: 1, zero: true }], tools: [] } };
+  const html = W.renderHtml(evil);
+  assert.doesNotMatch(html, /<img/);
+  assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt;/);
+  assert.match(html, /<p class="empty">本周暂无数据<\/p>/);
+});

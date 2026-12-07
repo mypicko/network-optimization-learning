@@ -1,5 +1,5 @@
 -- 访问统计周报的数据查询（自建 Umami 的 PostgreSQL，只读）
--- 由 tools/weekly-report.sh 通过 SSH 送到服务器执行，输出一行 JSON，再由 tools/weekly_report.py 排版
+-- 由 tools/weekly-report.sh 通过 SSH 送到服务器执行，输出一行 JSON，再由 tools/weekly-report.cjs 排版
 -- 变量：site = 网站 ID，days = 统计天数，end_day = 截止日期（含当天，北京时间，YYYY-MM-DD）
 -- 隐私：只做聚合统计，不输出 session_id、IP、城市等能定位到个人的字段
 \set ON_ERROR_STOP on

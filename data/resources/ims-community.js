@@ -1,5 +1,5 @@
 // 社区精选资源 · IMS 与语音（B 站，浏览器模式挖掘 + 字幕审核后精选，格式同 data/resources/5g-community.js）
-// 生成时间：2026-12-05，2026-12-06 补充一轮（按标题和分集目录选入，推荐理由注明未逐句核对）。系列课按分集链接（?p=N）放进对应模块；无字幕的视频在推荐理由中注明未逐句核对
+// 生成时间：2026-12-05，2026-12-06、2026-12-08 各补充一轮（按标题、简介和分集目录选入，推荐理由注明未逐句核对）。系列课按分集链接（?p=N）放进对应模块；无字幕的视频在推荐理由中注明未逐句核对
 window.RESOURCES_COMMUNITY = window.RESOURCES_COMMUNITY || {};
 window.RESOURCES_COMMUNITY["ims"] = {
   "ims-history": [
@@ -346,6 +346,13 @@ window.RESOURCES_COMMUNITY["ims"] = {
       "url": "https://www.bilibili.com/video/BV129Y56MEZJ",
       "meta": "B 站 · 2分钟",
       "note": "一分钟讲清无条件、遇忙、无应答、不可及四种呼叫前转，强调判定在网络侧、IMS 下由 TAS 执行，适合快速建立概念。"
+    },
+    {
+      "type": "video",
+      "title": "【补充业务专题】补充业务全景：转移、限制、等待、来显与多方通话",
+      "url": "https://www.bilibili.com/video/BV12RY56qEEv",
+      "meta": "B 站 · 2分钟",
+      "note": "同一作者的补充业务专题总览，两分钟过一遍呼叫转移、呼叫限制、呼叫等待、来电显示和多方通话，适合学 MMTel 细节前先建立全景。按标题选入，未逐句核对"
     }
   ],
   "ims-sms": [
@@ -415,6 +422,13 @@ window.RESOURCES_COMMUNITY["ims"] = {
       "url": "https://www.bilibili.com/video/BV1p64y1E7Pq",
       "meta": "B 站 · 45分钟",
       "note": "直播课逐步拆解 VoLTE 打 PSTN：号码规整、BGCF 选路、MGCF 经 H.248 控制媒体网关并转 ISUP，媒体面路径也讲到。"
+    },
+    {
+      "type": "video",
+      "title": "VoLTE呼叫流程（VoLTE打PSTN）第2部分",
+      "url": "https://www.bilibili.com/video/BV1Wg4y1r7Xk",
+      "meta": "B 站 · 22分钟",
+      "note": "接第 1 部分，继续讲 VoLTE 打 PSTN 的后续流程，建议先看第 1 部分。按标题选入，未逐句核对"
     }
   ],
   "ims-vonr": [
@@ -447,6 +461,20 @@ window.RESOURCES_COMMUNITY["ims"] = {
       "url": "https://www.bilibili.com/video/BV1AC4y1D71a?p=158",
       "meta": "B 站 · 8分钟 · 第 158 集",
       "note": "华为网规网优高级课第 158 集，讲 VoLTE 性能评估的指标体系与评估方法，适合入门 VoLTE 网优的工程师。无字幕，未逐句核对"
+    },
+    {
+      "type": "video",
+      "title": "华为 LTE 网规网优课 · 第 159 集 VoLTE优化全景",
+      "url": "https://www.bilibili.com/video/BV1AC4y1D71a?p=159",
+      "meta": "B 站 · 12分钟 · 第 159 集",
+      "note": "接第 158 集，从性能评估转到优化，梳理 VoLTE 网优的整体思路和常见问题方向。无字幕，按分集标题选入，未逐句核对"
+    },
+    {
+      "type": "video",
+      "title": "VoLTE IMS KPI 与性能（VoLTE 网络质量）",
+      "url": "https://www.bilibili.com/video/BV13v4y1o7MM",
+      "meta": "B 站 · 20分钟",
+      "note": "沃想 IMS 系列第 7 集（转载自 TelecomTutorial），讲 VoLTE / IMS 的 KPI 与网络质量指标。标题为英文，可能是英文讲解；按标题选入，未逐句核对"
     }
   ],
   "ims-trace": [
@@ -573,6 +601,24 @@ window.RESOURCES_COMMUNITY["ims"] = {
       "url": "https://www.bilibili.com/video/BV1D4411J7QE",
       "meta": "B 站 · 1小时13分钟",
       "note": "72 分钟讲 SDN 与 NFV 的原理和关系，收藏 1600+，是理解 IMS 虚拟化底座的通用背景课；无字幕，未逐句核对"
+    }
+  ],
+  "ims-emergency": [
+    {
+      "type": "video",
+      "title": "手机没信号，紧急电话为什么可能打通？",
+      "url": "https://www.bilibili.com/video/BV1fFWJ67E4N",
+      "meta": "B 站 · 2分钟",
+      "note": "科普短片，讲没有本网信号时紧急呼叫为什么仍可能接通，只适合建立直观印象，不涉及紧急 PDN、紧急注册（sos）和 E-CSCF 等本模块重点。按标题选入，未逐句核对"
+    }
+  ],
+  "ims-roaming": [
+    {
+      "type": "video",
+      "title": "5G国际漫游技术深度解析 第1集：5G漫游概述与架构",
+      "url": "https://www.bilibili.com/video/BV16i5j6XEoG",
+      "meta": "B 站 · 16分钟",
+      "note": "讲 GSMA NG.113 的漫游场景矩阵，对比本地出口（LBO）和归属地路由（HR）两种架构下拜访网、归属网的网元分布，并梳理 SEPP 和各跨网接口。讲的是 5GS 漫游，VoLTE 的 S8HR 语音漫游没有专门展开，适合作为理解 LBO / HR 的背景。按简介选入，未逐句核对"
     }
   ]
 };

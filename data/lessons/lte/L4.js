@@ -312,6 +312,26 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "专用承载建立流程（网络发起）",
+        flow: `sequenceDiagram
+    participant UE
+    participant ENB as eNB
+    participant MME
+    participant SGW
+    participant PGW
+    participant PCRF
+    PCRF->>PGW: Gx RAR（新的 PCC 规则）
+    PGW->>SGW: Create Bearer Request（QoS、上行 TFT、PGW 上行 TEID）
+    SGW->>MME: Create Bearer Request（SGW S1-U 上行 TEID）
+    Note over MME: 分配 EBI
+    MME->>ENB: E-RAB Setup Request（含 Activate Dedicated EPS Bearer Context Request）
+    Note over ENB: 按 QCI / ARP / GBR 准入
+    ENB->>UE: RRCConnectionReconfiguration（新建 DRB）
+    UE-->>ENB: RRCConnectionReconfigurationComplete
+    ENB-->>MME: E-RAB Setup Response（eNB 下行 TEID）
+    UE->>MME: Activate Dedicated EPS Bearer Context Accept（上行 NAS）
+    MME-->>SGW: Create Bearer Response
+    SGW-->>PGW: Create Bearer Response
+    PGW-->>PCRF: Gx RAA / 规则安装结果`,
         steps: [
           "**触发**：PCRF 根据 AF（如 P-CSCF）的请求或自身策略，向 PGW 发 Gx RAR 下发新的 PCC 规则（见 4.6）。",
           "**PGW 发起**：PGW 根据 PCC 规则的 QCI / ARP 决定新建承载，向 SGW 发 Create Bearer Request（含 QoS、上行 TFT、PGW 上行 TEID）。",
@@ -417,6 +437,26 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "终端发起的服务请求与 S1 释放",
+        flow: `sequenceDiagram
+    participant UE
+    participant ENB as eNB
+    participant MME
+    participant SGW
+    Note over ENB: 用户不活动定时器超时
+    ENB->>MME: UE Context Release Request（user inactivity）
+    MME->>SGW: Release Access Bearers Request（删除 eNB 下行 TEID）
+    SGW-->>MME: Release Access Bearers Response
+    MME->>ENB: UE Context Release Command
+    ENB->>UE: RRCConnectionRelease
+    ENB-->>MME: UE Context Release Complete
+    Note over UE: 进入 ECM-IDLE，之后有上行数据
+    UE->>ENB: 随机接入，RRCConnectionRequest（mo-Data）
+    UE->>ENB: RRCConnectionSetupComplete（NAS Service Request）
+    ENB->>MME: Initial UE Message（Service Request）
+    MME->>ENB: Initial Context Setup Request（恢复 E-RAB，下发 KeNB）
+    ENB->>UE: 安全模式与 RRCConnectionReconfiguration
+    ENB-->>MME: Initial Context Setup Response（eNB 下行 TEID）
+    MME->>SGW: Modify Bearer Request（下行路径恢复）`,
         p: [
           "终端在空闲态有上行数据时，发起 Service Request（RRC 建立原因 mo-Data），后续流程与上面第 5–6 步相同。Service Request 是一条很短的 NAS 消息，只包含 KSI、序列号和短 MAC，用于让 MME 确认身份。"
         ],

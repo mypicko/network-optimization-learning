@@ -24,6 +24,19 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "前提：联合附着与 SGs 关联",
+        flow: `sequenceDiagram
+    participant UE
+    participant MME
+    participant HSS
+    participant VLR as MSC/VLR
+    UE->>MME: Attach Request（combined EPS/IMSI attach）
+    Note over UE,HSS: 鉴权、安全模式、Update Location 等与普通附着相同（略）
+    Note over MME: 按 TAI→LAI 映射选出 MSC/VLR
+    MME->>VLR: SGsAP-LOCATION-UPDATE-REQUEST（IMSI、LAI）
+    VLR-->>MME: SGsAP-LOCATION-UPDATE-ACCEPT（可能分配 TMSI）
+    Note over MME,VLR: SGs 关联建立
+    MME->>UE: Attach Accept（EPS 与非 EPS 附着结果）
+    UE->>MME: Attach Complete`,
         p: [
           "要让 MSC 能找到一个驻留在 LTE 上的用户，终端开机时要做**联合附着（combined EPS/IMSI attach）**：在 LTE 附着的同时，由 MME 通过 SGs 接口代替终端向 MSC/VLR 做一次位置更新。此后 MSC/VLR 知道“这个用户在哪个 MME 下”，MME 也知道“这个用户对应哪个 MSC/VLR”，这叫 **SGs 关联**。"
         ],
@@ -62,6 +75,24 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "被叫 CSFB 流程",
+        flow: `sequenceDiagram
+    participant UE
+    participant ENB as eNB
+    participant MME
+    participant VLR as MSC/VLR
+    participant G as 2G/3G 小区
+    Note over VLR: 收到主叫来话（IAM）
+    VLR->>MME: SGsAP-PAGING-REQUEST（IMSI，可带主叫号码）
+    MME->>ENB: S1AP Paging（CN domain = CS，空闲态时）
+    ENB->>UE: RRC Paging
+    Note over UE,MME: 连接态时 MME 改发 NAS CS SERVICE NOTIFICATION
+    UE->>MME: Extended Service Request（被叫 CS 回落）
+    MME->>VLR: SGsAP-SERVICE-REQUEST
+    MME->>ENB: UE Context Modification Request（CS Fallback Indicator）
+    ENB->>UE: RRCConnectionRelease（重定向到 2G/3G）或切换
+    UE->>G: 在 2G/3G 接入
+    G->>VLR: Paging Response
+    VLR->>UE: Setup（呼叫继续）`,
         steps: [
           "主叫的呼叫到达被叫所在 MSC（IAM 等）。MSC/VLR 查到该用户有 SGs 关联，向对应 MME 发 **SGsAP-PAGING-REQUEST**，可带主叫号码等信息。",
           "若 UE 空闲：MME 在 TA 列表内寻呼，寻呼消息中 **CN domain 标为 CS**。若 UE 已在连接态：MME 下发 NAS 消息 **CS SERVICE NOTIFICATION**。",
@@ -154,6 +185,24 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "开机：IMS PDN 连接与注册",
+        flow: `sequenceDiagram
+    participant UE
+    participant MME
+    participant PGW as PGW（IMS APN）
+    participant P as P-CSCF
+    participant CORE as I-CSCF / S-CSCF / HSS
+    UE->>MME: Attach / TAU
+    MME-->>UE: Attach Accept / TAU Accept（IMS VoPS 指示）
+    UE->>MME: PDN Connectivity Request（APN = IMS）
+    MME->>PGW: Create Session Request
+    PGW-->>MME: Create Session Response（PCO 带 P-CSCF 地址）
+    MME-->>UE: 建立 QCI 5 默认承载
+    UE->>P: REGISTER
+    P->>CORE: REGISTER（I-CSCF 查 HSS 选 S-CSCF）
+    CORE-->>UE: 401 Unauthorized（鉴权挑战）
+    UE->>P: REGISTER（带鉴权响应）
+    P->>CORE: REGISTER
+    CORE-->>UE: 200 OK（随后向 TAS 等做第三方注册）`,
         steps: [
           "UE 完成 LTE 附着（见 4.2），MME 在 Attach Accept / TAU Accept 中通过 **IMS VoPS 指示**告诉 UE 当前网络是否支持 IMS 语音。",
           "UE 发起到 **IMS APN** 的 PDN 连接，建立一条 **QCI 5** 的默认承载，专门承载 SIP 信令。PGW 通常通过 PCO 把 **P-CSCF 地址**下发给 UE（P-CSCF 发现）。",

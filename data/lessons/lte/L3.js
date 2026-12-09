@@ -561,6 +561,18 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "SCell 配置、激活与跨载波调度",
+        flow: `sequenceDiagram
+    participant UE
+    participant ENB as eNB
+    ENB->>UE: RRCConnectionReconfiguration（sCellToAddModList，盲配或基于 A4 / A1 测量）
+    UE-->>ENB: RRCConnectionReconfigurationComplete
+    Note over UE: SCell 已配置，默认去激活
+    ENB->>UE: Activation / Deactivation MAC CE（激活 SCell）
+    Note over UE: 监听 SCell 的 PDCCH（或由 PCell 跨载波调度），上报 SCell 的 CSI
+    ENB->>UE: 在 PCell 与 SCell 上同时调度数据
+    ENB->>UE: MAC CE 去激活（或 sCellDeactivationTimer 超时）
+    Note over UE: 停止监听该载波以省电
+    ENB->>UE: RRCConnectionReconfiguration（sCellToReleaseList，删除或经 A6 更换）`,
         steps: [
           "**配置**：eNB 根据策略（盲配置，或基于 A4 / A1 等测量）通过 RRC 重配置把 SCell 加给终端，此时 SCell 默认处于去激活状态。",
           "**激活**：有数据要发时，eNB 发送 Activation / Deactivation MAC CE 激活 SCell，终端开始监听其 PDCCH、上报其 CSI。",

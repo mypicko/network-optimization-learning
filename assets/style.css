@@ -814,3 +814,13 @@ mark.note-comment { background: rgba(31, 111, 235, .12); border-bottom: 2px soli
 @media (max-width: 640px) {
   .mod-body, .lesson-body, .case-body, .ex-q, .sr-list, .gl-list { overflow-wrap: anywhere; }
 }
+
+/* 学习路线全文版（guide-*.html，由 tools/prerender.cjs 生成） */
+.guide-toc ol { list-style: none; padding-left: 0; }
+.guide-toc ol ol { padding-left: 1.4em; margin: 0.2em 0 0.6em; }
+.guide-toc li { margin: 0.15em 0; }
+.guide .stage > h2 { margin-top: 2.2em; padding-bottom: 0.3em; border-bottom: 1px solid var(--border); }
+.guide-module { margin: 1.8em 0 2.4em; }
+.guide-module h3 { margin-bottom: 0.2em; }
+.guide-module details.quiz { margin: 0.4em 0; }
+.guide-module details.quiz summary { cursor: pointer; }

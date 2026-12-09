@@ -104,10 +104,12 @@ node tools/figures/build.mjs
 ```
 
 ## 发布更新
-改了 `assets/` 或 `data/` 下的文件后，提交前运行一次：
+改了 `assets/` 或 `data/` 下的文件后，提交前依次运行：
 ```bash
+node tools/prerender.cjs
 python3 tools/bump_version.py
 ```
+`prerender.cjs` 把学习路线全文（`guide-5g.html` / `guide-lte.html` / `guide-ims.html`）和术语表正文直接写成 HTML，并更新 `sitemap.xml`。站内其他页面都由 JS 渲染，百度等不执行 JS 的爬虫只能通过这些静态页看到正文；忘了运行时 `tools/tests/prerender.test.cjs` 会报"已过期"。
 它会给 HTML 里引用的 JS / CSS 加上按文件内容生成的版本号（`?v=…`），避免浏览器缓存旧文件导致“新页面 + 旧脚本”出错。推送到 master 后 GitHub Pages 会自动重新部署。
 
 ## 新增一个主题

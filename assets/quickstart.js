@@ -84,6 +84,9 @@
       return;
     }
     document.title = q.title + " · 通途";
+    // 按主题设置规范链接，避免 4G / IMS 版被当成 5G 版的重复页
+    const canon = document.querySelector('link[rel="canonical"]') || document.head.appendChild(Object.assign(document.createElement("link"), { rel: "canonical" }));
+    canon.href = `https://learn.promptso.top/quickstart.html?t=${q.pathway}`;
     const mods = moduleIndex((window.PATHWAYS || {})[q.pathway]);
     const totalMin = q.lessons.reduce((a, l) => a + l.minutes, 0);
 

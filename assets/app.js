@@ -408,6 +408,9 @@
       return;
     }
     document.title = p.title + " · 通途";
+    // 按主题设置规范链接，避免 4G / IMS 版被当成 5G 版的重复页
+    const canon = document.querySelector('link[rel="canonical"]') || document.head.appendChild(Object.assign(document.createElement("link"), { rel: "canonical" }));
+    canon.href = `https://learn.promptso.top/pathway.html?t=${pid}`;
 
     const nav = p.stages.map((s, i) =>
       `<li class="nav-stage" data-nav-stage="${s.id}">
@@ -431,7 +434,7 @@
         <a class="back" href="index.html">← 全部主题</a>
         <h1 class="ph-title">${topicMark(topicOf(pid), "lg")}<span>${esc(p.title)}</span></h1>
         <p>${esc(p.subtitle)}</p>
-        <p class="meta">适合：${esc(p.audience)} · ${esc(p.version)}</p>
+        <p class="meta">适合：${esc(p.audience)} · ${esc(p.version)} · <a href="guide-${esc(pid)}.html">全文版（便于通读和打印）</a></p>
         ${topicTabs(pid)}
         <div class="overall"></div>
         <button class="btn" id="continue">继续学习</button>

@@ -1,8 +1,10 @@
 // 访问统计周报排版：读入 tools/weekly-report.sql 的查询结果（JSON），输出中文 HTML（默认）或 Markdown
 // 用法：node tools/weekly-report.cjs < data.json > 周报.html          （一般由 tools/weekly-report.sh 调用）
 //       node tools/weekly-report.cjs --md < data.json > 周报.md
+//       加 --links tools/out/links-latest.json 时附上链接巡检结果（3 天内的才用）
 // 先把数据整理成「内容块」列表（标题、指标卡、表格、列表、提示），再分别输出成 HTML 或 Markdown，两种格式内容一致
 // 模块、快速入门课程、案例的 id 会换成站内的中文标题，名称表从 data/ 下的数据文件读取
+const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
@@ -104,11 +106,52 @@ function buildReport(data, names = loadNames()) {
   table(["网站", "次数"], t.hosts.map((x) => [x.name, x.n]));
 
   b.push({ type: "h2", text: "六、站内搜索" });
-  table(["关键词", "次数", "结果"], t.searches.map((x) => [x.name, x.n, x.zero ? { text: "无结果", bad: true } : "有"]));
+  const ss = t.search_stats;
+  if (ss && ss.n) {
+    const pct = Math.round((ss.zero / ss.n) * 100);
+    b.push({ type: "p", text: `本周搜索 ${ss.n} 次，其中 ${ss.zero} 次没有搜到结果（${pct}%）。` });
+  }
+  b.push({ type: "note", text: "为保护隐私，只记录术语表里的术语；其他搜索内容只记命中条数，不记原文。" });
+  table(["术语", "次数", "结果"], t.searches.map((x) => [x.name, x.n, x.zero ? { text: "无结果", bad: true } : "有"]));
   const zero = t.searches.filter((x) => x.zero).map((x) => x.name);
-  if (zero.length) b.push({ type: "note", text: `搜不到结果的词：${zero.join("、")}。可以考虑补进术语表或讲解。` });
+  if (zero.length) b.push({ type: "note", text: `搜不到结果的术语：${zero.join("、")}。可以检查讲解里是否漏了这些词。` });
 
+  if (data.links) linkSection(b, data.links);
   return b;
+}
+
+// 链接巡检结果（tools/check-links.cjs 生成的 links-latest.json）
+function linkSection(b, L) {
+  const when = new Date(L.checked_at).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false });
+  const broken = L.broken || [];
+  const unknown = L.unknown || [];
+  const rows = (list, bad) => list.map((x) => [x.url, bad ? { text: x.reason, bad: true } : x.reason, (x.where || []).join("；")]);
+  b.push({ type: "h2", text: "七、链接巡检" });
+  b.push({ type: "p", text: `巡检时间 ${when}，共检查 ${L.total} 个外部链接：正常 ${L.ok}，失效 ${broken.length}，未能确认 ${unknown.length}。${L.skipped_bili ? "本次跳过了 B 站视频。" : ""}` });
+  if (!broken.length && !unknown.length) {
+    b.push({ type: "p", text: "所有链接都能正常打开。" });
+    return;
+  }
+  if (broken.length) {
+    b.push({ type: "h3", text: "失效链接（需要替换或删除）" });
+    b.push({ type: "table", head: ["链接", "原因", "所在位置"], rows: rows(broken, true) });
+  }
+  if (unknown.length) {
+    b.push({ type: "h3", text: "未能确认" });
+    b.push({ type: "note", text: "多为网站拦截脚本访问或临时网络问题，不一定失效，下次巡检会再查；可以用浏览器打开确认。" });
+    b.push({ type: "table", head: ["链接", "原因", "所在位置"], rows: rows(unknown, false) });
+  }
+}
+
+// 读取链接巡检结果；文件不存在或超过 maxDays 天没更新就不放进周报
+function loadLinks(file, now = Date.now(), maxDays = 3) {
+  try {
+    const L = JSON.parse(fs.readFileSync(file, "utf8"));
+    const age = now - new Date(L.checked_at).getTime();
+    return age >= 0 && age <= maxDays * 86400000 ? L : null;
+  } catch (_) {
+    return null;
+  }
 }
 
 // ---------- Markdown ----------
@@ -239,7 +282,7 @@ ${body}
 const render = (data, names) => toMarkdown(buildReport(data, names));
 const renderHtml = (data, names) => toHtml(buildReport(data, names));
 
-module.exports = { render, renderHtml, buildReport, change, loadNames };
+module.exports = { render, renderHtml, buildReport, change, loadNames, loadLinks };
 
 if (require.main === module) {
   const asMd = process.argv.includes("--md");
@@ -249,6 +292,9 @@ if (require.main === module) {
   process.stdin.on("end", () => {
     try {
       const data = JSON.parse(input);
+      const li = process.argv.indexOf("--links");
+      const links = li >= 0 ? loadLinks(process.argv[li + 1]) : null;
+      if (links) data.links = links;
       process.stdout.write(asMd ? render(data) : renderHtml(data));
     } catch (e) {
       console.error("周报生成失败：查询结果不是合法 JSON，或格式不对。", e.message);

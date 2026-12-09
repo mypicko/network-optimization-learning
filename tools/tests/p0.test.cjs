@@ -111,6 +111,17 @@ test("搜索：高亮会转义 HTML，摘要截取命中位置", () => {
   assert.equal(S.glossarySlug("5G NR"), "g-5G_20NR");
 });
 
+test("搜索统计：只有术语表里的词才上报原词，其余只报命中条数", () => {
+  const g = W.GLOSSARY;
+  assert.deepEqual(S.searchTrackPayload("rsrp", 12, g), { term: "RSRP", hits: 12 });
+  assert.deepEqual(S.searchTrackPayload("  参考信号接收功率 ", 3, g), { term: "RSRP", hits: 3 });
+  assert.deepEqual(S.searchTrackPayload("SS-RSRP", 3, g), { term: "RSRP", hits: 3 });
+  assert.deepEqual(S.searchTrackPayload("Signal-to-Noise  Ratio", 1, g), { term: "SNR", hits: 1 });
+  assert.deepEqual(S.searchTrackPayload("张三 13800138000", 0, g), { hits: 0 });
+  assert.deepEqual(S.searchTrackPayload("RSRP 怎么优化", 5, g), { hits: 5 }, "术语加其他字也不上报原文");
+  assert.deepEqual(S.searchTrackPayload("", -1, g), { hits: 0 });
+});
+
 test("备份：带上模块学习状态，旧备份没有 status 字段时为 null", () => {
   const text = JSON.stringify(B.buildBackup({ progress: {}, status: { "5g": { a: "skip" } }, notes: {}, review: { items: {} } }, "now"));
   assert.deepEqual(B.parseBackup(text).status, { "5g": { a: "skip" } });

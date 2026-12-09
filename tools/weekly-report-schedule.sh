@@ -4,6 +4,7 @@
 #       bash tools/weekly-report-schedule.sh uninstall   卸载
 #       bash tools/weekly-report-schedule.sh status      查看是否已安装、最近一次运行日志
 #       bash tools/weekly-report-schedule.sh run         立刻按定时任务的方式跑一次（用来验证）
+# 流程：先跑链接巡检（tools/check-links.cjs，约 10–15 分钟），再生成周报，巡检结果写在周报第七节；巡检出错不影响周报。
 # 说明：电脑在周一 9:00 处于睡眠时，launchd 会在唤醒后补跑一次；关机错过的不补。
 #       生成后自动打开报告并弹出系统通知；运行日志在 tools/out/schedule.log。
 #       改时间：设置 REPORT_WEEKDAY（0=周日，1=周一…）、REPORT_HOUR、REPORT_MINUTE 后重新 install。
@@ -72,6 +73,8 @@ status() {
 notify() { osascript -e "display notification \"$1\" with title \"通途 · 访问统计周报\"" >/dev/null 2>&1 || true; }
 
 run() {
+  echo "[$(date '+%F %T')] 开始链接巡检"
+  node "$DIR/check-links.cjs" 2>&1 | tail -n 30 || echo "链接巡检出错，本次周报不含巡检结果"
   echo "[$(date '+%F %T')] 开始生成周报"
   if out="$(bash "$DIR/weekly-report.sh" 2>&1)"; then
     echo "$out"
@@ -88,5 +91,5 @@ case "${1:-}" in
   uninstall) uninstall ;;
   status) status ;;
   run) run ;;
-  *) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  *) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

@@ -383,7 +383,29 @@ Object.assign(window.LESSONS["ims"], {
           "S-CSCF 立即发 NOTIFY，Subscription-State: active，消息体为完整（full）的 reginfo 文档。",
           "UE 回 200 OK。此后注册状态每次变化，S-CSCF 发一次 NOTIFY（一般为 partial，只含变化部分）。",
           "UE 在订阅到期前刷新；常见做法是订阅时长与注册时长相当，具体因运营商和终端而异。"
-        ]
+        ],
+        flow: `sequenceDiagram
+    participant UE
+    participant P as P-CSCF
+    participant S as S-CSCF
+    UE->>P: REGISTER（鉴权过程略）
+    P->>S: REGISTER
+    S-->>P: 200 OK（Service-Route、P-Associated-URI）
+    P-->>UE: 200 OK
+    P->>S: SUBSCRIBE（Event：reg，P-CSCF 为自己订阅）
+    S-->>P: 200 OK
+    S->>P: NOTIFY（active，reginfo full）
+    P-->>S: 200 OK
+    UE->>P: SUBSCRIBE（Event：reg，Request-URI 为自己的 IMPU）
+    P->>S: SUBSCRIBE（按 Service-Route 转发）
+    S-->>UE: 200 OK（Expires 为订阅时长）
+    S->>UE: NOTIFY（Subscription-State：active，reginfo full，version 0）
+    UE-->>S: 200 OK
+    Note over UE,S: 注册状态变化时 S-CSCF 再发 NOTIFY（通常为 partial，version 递增）
+    UE->>S: SUBSCRIBE 刷新（到期前，经 P-CSCF）
+    S-->>UE: 200 OK
+    S->>UE: NOTIFY（当前状态）
+    UE-->>S: 200 OK`
       },
       {
         h: "读懂 reginfo 文档",
@@ -427,6 +449,22 @@ Object.assign(window.LESSONS["ims"], {
           "S-CSCF 同样通知 P-CSCF，P-CSCF 删除注册状态和 IPsec SA。",
           "S-CSCF 向 AS 发注销的第三方 REGISTER，订阅随之终止（Subscription-State: terminated）。"
         ],
+        flow: `sequenceDiagram
+    participant UE
+    participant P as P-CSCF
+    participant S as S-CSCF
+    participant HSS
+    participant AS
+    HSS->>S: RTR（运营商注销该用户）
+    S-->>HSS: RTA
+    S->>UE: NOTIFY（registration terminated，contact 事件 deactivated 或 rejected）
+    UE-->>S: 200 OK
+    S->>P: NOTIFY（同一份注销状态）
+    P-->>S: 200 OK
+    Note over P: 删除注册状态和 IPsec SA
+    S->>AS: 第三方 REGISTER（Expires 0）
+    AS-->>S: 200 OK
+    Note over UE: deactivated：立即发起新的初始注册<br/>rejected：不立即自动重注册`,
         tip: "“终端显示已注册但打不进来”，要检查网络侧是否发过注销 NOTIFY 而终端没处理；“终端被注销后反复狂注册”，要检查 NOTIFY 中用的是 deactivated 还是 rejected。"
       },
       {

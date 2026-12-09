@@ -138,7 +138,17 @@
     return out + esc(s.slice(last));
   }
 
-  const api = { TYPES, buildIndex, search, snippet, highlight, glossarySlug };
+  // 搜索统计只上报命中条数；搜索词只有恰好是术语表里的术语（或其英文全称、中文名、别名）时才带上，
+  // 并统一成术语本名。其余输入（可能含姓名、电话等）一律不上报原文
+  const normTerm = (s) => String(s ?? "").trim().replace(/\s+/g, " ").toLowerCase();
+  function searchTrackPayload(keyword, hits, glossary = []) {
+    const k = normTerm(keyword);
+    const hit = k && glossary.find((e) => [e.t, e.en, e.zh, ...(e.alias || [])].some((x) => x && normTerm(x) === k));
+    const n = Math.max(0, Number(hits) || 0);
+    return hit ? { term: hit.t, hits: n } : { hits: n };
+  }
+
+  const api = { TYPES, buildIndex, search, snippet, highlight, glossarySlug, searchTrackPayload };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SearchIndex = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,4 +1,4 @@
-// 访问统计周报的排版：tools/weekly-report.cjs 把服务器查询结果（JSON）渲染成中文 Markdown
+// 访问统计周报的排版：tools/weekly-report.cjs 把服务器查询结果（JSON）渲染成中文 HTML / Markdown
 const test = require("node:test");
 const assert = require("node:assert");
 const path = require("path");
@@ -20,7 +20,8 @@ const sample = {
     lessons: [{ topic: "lte", name: "lq0", n: 2 }],
     tools: [{ name: "链路预算", n: 5 }],
     hosts: [], cases: [{ topic: "lte", name: "l-mod3", n: 2 }],
-    searches: [{ name: "PCI", n: 4, zero: false }, { name: "S8HR", n: 2, zero: true }]
+    searches: [{ name: "PCI", n: 4, zero: false }, { name: "S8HR", n: 2, zero: true }],
+    search_stats: { n: 20, zero: 5 }
   }
 };
 
@@ -47,6 +48,8 @@ test("周报：把模块、课程、案例 id 换成中文名，主题换成显�
 test("周报：搜不到结果的关键词单独标出，空数据给出提示", () => {
   const md = W.render(sample);
   assert.match(md, /S8HR.*无结果/);
+  assert.match(md, /本周搜索 20 次，其中 5 次没有搜到结果（25%）/);
+  assert.match(md, /不记原文/);
   const empty = W.render({ ...sample, summary: { ...sample.summary, pv: 0, visitors: 0, visits: 0, events: 0 }, daily: [], pages: [], referrers: [], events: [], exams: [],
     top: { modules: [], videos: [], lessons: [], tools: [], hosts: [], cases: [], searches: [] } });
   assert.match(empty, /本周还没有访问数据/);
@@ -72,4 +75,28 @@ test("周报 HTML：转义搜索词等用户输入，空表显示提示", () => 
   assert.doesNotMatch(html, /<img/);
   assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt;/);
   assert.match(html, /<p class="empty">本周暂无数据<\/p>/);
+});
+
+test("周报：附上链接巡检结果，失效链接标红，过期结果不用", () => {
+  const links = {
+    checked_at: "2026-12-07T01:00:00Z", total: 394, ok: 392, skipped_bili: false,
+    broken: [{ url: "https://www.bilibili.com/video/BV1xxxxxxxxx", reason: "稿件不可见", where: ["lte · 切换 · 某视频"], kind: "bili" }],
+    unknown: [{ url: "https://www.itu.int/x", reason: "HTTP 403（网站可能拒绝脚本访问，请用浏览器确认）", where: ["5g · 某模块"], kind: "web" }]
+  };
+  const md = W.render({ ...sample, links });
+  assert.match(md, /## 七、链接巡检/);
+  assert.match(md, /共检查 394 个外部链接：正常 392，失效 1，未能确认 1/);
+  assert.match(md, /BV1xxxxxxxxx \| \*\*稿件不可见\*\* \| lte · 切换 · 某视频/);
+  assert.match(W.renderHtml({ ...sample, links }), /<td class="bad">稿件不可见<\/td>/);
+  assert.match(W.render({ ...sample, links: { ...links, broken: [], unknown: [] } }), /所有链接都能正常打开/);
+  assert.doesNotMatch(W.render(sample), /链接巡检/, "没有巡检结果时不出现这一节");
+
+  const fs = require("fs");
+  const os = require("os");
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "wr-")), "links.json");
+  fs.writeFileSync(f, JSON.stringify(links));
+  const t = new Date("2026-12-07T01:00:00Z").getTime();
+  assert.ok(W.loadLinks(f, t + 86400000));
+  assert.equal(W.loadLinks(f, t + 4 * 86400000), null, "超过 3 天不用");
+  assert.equal(W.loadLinks(f + ".missing", t), null);
 });

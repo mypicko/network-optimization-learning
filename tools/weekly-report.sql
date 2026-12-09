@@ -28,7 +28,7 @@ cur_events as (
          max(d.string_value) filter (where d.data_key = 'module') as module,
          max(d.string_value) filter (where d.data_key = 'lesson') as lesson,
          max(d.string_value) filter (where d.data_key = 'tool') as tool,
-         max(d.string_value) filter (where d.data_key = 'keyword') as keyword,
+         max(d.string_value) filter (where d.data_key = 'term') as term,
          max(d.string_value) filter (where d.data_key = 'host') as host,
          max(d.string_value) filter (where d.data_key = 'case') as case_id,
          max(d.number_value) filter (where d.data_key = 'hits') as hits,
@@ -109,7 +109,9 @@ top_of as (
     'tools',   (select coalesce(json_agg(json_build_object('name', tool, 'n', n) order by n desc), '[]') from (select tool, count(*) n from cur_events where event_name = '使用计算工具' group by 1 order by 2 desc limit 10) a),
     'hosts',   (select coalesce(json_agg(json_build_object('name', host, 'n', n) order by n desc), '[]') from (select host, count(*) n from cur_events where event_name = '打开外链' group by 1 order by 2 desc limit 10) a),
     'cases',   (select coalesce(json_agg(json_build_object('topic', topic, 'name', case_id, 'n', n) order by n desc), '[]') from (select topic, case_id, count(*) n from cur_events where event_name = '案例作答' group by 1, 2 order by 3 desc limit 10) a),
-    'searches', (select coalesce(json_agg(json_build_object('name', keyword, 'n', n, 'zero', zero) order by n desc), '[]') from (select keyword, count(*) n, bool_or(hits = 0) zero from cur_events where event_name = '站内搜索' and keyword is not null group by 1 order by 2 desc limit 15) a)
+    -- 站内搜索只按术语统计（前端只在搜索词是术语表里的术语时才上报，旧版上报的搜索原文 keyword 不再读取）
+    'searches', (select coalesce(json_agg(json_build_object('name', term, 'n', n, 'zero', zero) order by n desc), '[]') from (select term, count(*) n, bool_or(hits = 0) zero from cur_events where event_name = '站内搜索' and term is not null group by 1 order by 2 desc limit 15) a),
+    'search_stats', (select json_build_object('n', count(*), 'zero', count(*) filter (where hits = 0)) from cur_events where event_name = '站内搜索')
   ) as j
 )
 select json_build_object(

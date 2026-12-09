@@ -49,14 +49,14 @@
     const input = root.querySelector("#sr-q");
     let timer = null;
     let trackTimer = null;
-    // 停止输入 1.5 秒后记一次搜索词（只截取前 30 个字），用来了解大家在找什么
+    // 停止输入 1.5 秒后记一次搜索：只记命中条数；搜索词是术语表里的术语时才记下术语名（见 searchTrackPayload）
     const trackSearch = (v) => {
       clearTimeout(trackTimer);
       const kw = v.trim();
       if (kw.length < 2 || !window.Track) return;
       trackTimer = setTimeout(() => {
         const hits = S.search(index(), kw).reduce((a, g) => a + g.total, 0);
-        window.Track("站内搜索", { keyword: kw.slice(0, 30), hits });
+        window.Track("站内搜索", S.searchTrackPayload(kw, hits, window.GLOSSARY || []));
       }, 1500);
     };
     if (q) trackSearch(q);

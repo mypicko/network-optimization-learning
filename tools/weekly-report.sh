@@ -4,6 +4,7 @@
 #       bash tools/weekly-report.sh 2026-12-06        统计截至指定日期（含当天）的 7 天
 #       REPORT_DAYS=30 bash tools/weekly-report.sh    改统计天数
 #       REPORT_FORMAT=md bash tools/weekly-report.sh  改成输出 Markdown
+# 链接巡检：tools/out/links-latest.json 是 3 天内生成的就一并写进周报（定时任务会先跑 tools/check-links.cjs）
 # 需要：能用 SSH 密钥登录服务器（默认别名 learn-server，可用 STATS_HOST 覆盖），本机有 node
 # 隐私：查询只返回聚合数字；数据库密码留在服务器的 /opt/umami/.env 里，脚本不读取也不传输
 set -euo pipefail
@@ -26,7 +27,7 @@ JSON="$(ssh -o BatchMode=yes "$HOST" \
   "cd /opt/umami && docker compose exec -T db psql -U umami -d umami -X -q -v site=$SITE -v days=$DAYS -v end_day=$END_DAY" \
   < "$DIR/weekly-report.sql")" || { echo "查询失败：检查 SSH 能否登录 $HOST、Umami 容器是否在运行" >&2; exit 1; }
 
-FLAG=""; [ "$FORMAT" = md ] && FLAG="--md"
-printf '%s' "$JSON" | node "$DIR/weekly-report.cjs" $FLAG > "$OUT"
+FLAGS=(--links "$OUT_DIR/links-latest.json"); [ "$FORMAT" = md ] && FLAGS+=(--md)
+printf '%s' "$JSON" | node "$DIR/weekly-report.cjs" "${FLAGS[@]}" > "$OUT"
 echo "周报已生成：$OUT"
 [ -n "${STATS_NO_OPEN:-}" ] || { command -v open >/dev/null && open "$OUT"; } || true

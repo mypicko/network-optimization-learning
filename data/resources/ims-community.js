@@ -1,5 +1,5 @@
 // 社区精选资源 · IMS 与语音（B 站，浏览器模式挖掘 + 字幕审核后精选，格式同 data/resources/5g-community.js）
-// 生成时间：2026-12-05，2026-12-06、2026-12-08 各补充一轮（按标题、简介和分集目录选入，推荐理由注明未逐句核对）。系列课按分集链接（?p=N）放进对应模块；无字幕的视频在推荐理由中注明未逐句核对
+// 生成时间：2026-12-05，2026-12-06、2026-12-08、2026-12-09 各补充一轮（按标题、简介和分集目录选入，推荐理由注明未逐句核对）。系列课按分集链接（?p=N）放进对应模块；无字幕的视频在推荐理由中注明未逐句核对
 window.RESOURCES_COMMUNITY = window.RESOURCES_COMMUNITY || {};
 window.RESOURCES_COMMUNITY["ims"] = {
   "ims-history": [
@@ -165,6 +165,13 @@ window.RESOURCES_COMMUNITY["ims"] = {
       "url": "https://www.bilibili.com/video/BV1xW411s72q",
       "meta": "B 站 · 15分钟",
       "note": "在 OpenIMSCore 实验台停掉 HSS 复现注册回 480 并抓包验证，体会 HSS 在注册中的作用；无字幕，未逐句核对。"
+    },
+    {
+      "type": "video",
+      "title": "IMSlab 模拟注册故障第 5 集：HSS 设置 Barring，S-CSCF 回 403",
+      "url": "https://www.bilibili.com/video/BV1Pp411o78r",
+      "meta": "B 站 · 14分钟",
+      "note": "在 OpenIMSCore 实验台修改 HSS 签约数据，把 IMPU 设为 barring（类似欠费停机），复现注册被拒并抓包，直观看到签约数据如何影响注册；与上一个视频同一系列。按简介选入，未逐句核对。"
     }
   ],
   "ims-as": [
@@ -183,6 +190,13 @@ window.RESOURCES_COMMUNITY["ims"] = {
       "url": "https://www.bilibili.com/video/BV1p64y1E7Pq",
       "meta": "B 站 · 45分钟",
       "note": "直播分享 VoLTE 打 PSTN：经 BGCF 选 MGCF、SIP/H.248/ISUP 互通及媒体走 SBC 与 IM-MGW，口语化但扎实。"
+    },
+    {
+      "type": "video",
+      "title": "华为 LTE 网规网优课 · 第 125 集 IMS各网元的功能",
+      "url": "https://www.bilibili.com/video/BV1AC4y1D71a?p=125",
+      "meta": "B 站 · 28分钟 · 第 125 集",
+      "note": "逐个介绍 IMS 网元的功能，其中包括 BGCF、MGCF、IM-MGW、MRF 这些互通和媒体网元，适合先建立整体印象再看本模块的接口细节；按分集标题选入，未逐句核对各网元讲解的深度。"
     }
   ],
   "ims-sbc": [

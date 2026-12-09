@@ -175,6 +175,27 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "专用承载建立：逐条消息",
+        flow: `sequenceDiagram
+    participant UE
+    participant ENB as eNB
+    participant MME
+    participant GW as SGW / PGW
+    participant PCRF
+    participant P as P-CSCF
+    P->>PCRF: Rx AAR（媒体描述来自 SDP）
+    PCRF-->>P: Rx AAA
+    PCRF->>GW: Gx RAR（Charging-Rule-Install：QCI 1、ARP、GBR）
+    GW-->>PCRF: Gx RAA
+    GW->>MME: Create Bearer Request（承载 QoS + TFT）
+    MME->>ENB: E-RAB Setup Request（含 Activate Dedicated EPS Bearer Context Request）
+    Note over ENB: GBR 准入控制
+    ENB->>UE: RRCConnectionReconfiguration（增加语音 DRB）
+    UE-->>ENB: RRCConnectionReconfigurationComplete
+    ENB-->>MME: E-RAB Setup Response
+    UE->>MME: Activate Dedicated EPS Bearer Context Accept（上行 NAS）
+    MME-->>GW: Create Bearer Response
+    GW-->>PCRF: 规则安装成功
+    PCRF->>P: Rx RAR（资源分配成功，若已订阅）`,
         steps: [
           "PCRF 回 Rx AAA 后，向 PGW 发 Gx **RAR**，携带 Charging-Rule-Install（规则名、QCI 1、ARP、GBR-UL/DL、MBR、流描述）。",
           "PGW 回 RAA，并向 SGW 发 **Create Bearer Request**（承载级 QoS + TFT），SGW 转给 MME。",
@@ -387,6 +408,23 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "呼叫前转（CDIV）怎么实现",
+        flow: `sequenceDiagram
+    participant A as 主叫侧
+    participant S as 被叫 S-CSCF
+    participant TAS as 被叫 TAS
+    participant B as 原被叫 UE
+    participant C as 前转目标
+    A->>S: INVITE（Request-URI 为原被叫）
+    S->>TAS: INVITE（被叫方向 iFC 触发）
+    TAS->>S: INVITE
+    S->>B: INVITE
+    Note over TAS: 无应答定时器到期（或收到 486 遇忙）
+    TAS->>S: CANCEL（撤回给原被叫的 INVITE）
+    S->>B: CANCEL
+    TAS-->>A: 181 Call Is Being Forwarded（可选）
+    TAS->>S: INVITE（Request-URI 改为前转目标，加 History-Info）
+    S->>C: INVITE（目标在电路域时经 BGCF / MGCF 出局）
+    C-->>A: 180 / 200 OK`,
         table: {
           head: ["类型", "触发条件", "TAS 如何判定"],
           rows: [
@@ -474,6 +512,21 @@ Object.assign(window.LESSONS["ims"], {
       ,
       {
         h: "主叫短信（MO）流程",
+        flow: `sequenceDiagram
+    participant UE
+    participant P as P-CSCF
+    participant S as S-CSCF
+    participant GW as IP-SM-GW
+    participant SC as 短信中心
+    UE->>P: MESSAGE（RP-DATA，内含 SMS-SUBMIT）
+    P->>S: MESSAGE
+    S->>GW: MESSAGE（按 iFC 转给 IP-SM-GW）
+    GW-->>UE: 202 Accepted（只表示收到）
+    GW->>SC: MO-ForwardSM（以电路域方式提交）
+    SC-->>GW: 提交结果
+    GW->>UE: MESSAGE（RP-ACK 或 RP-ERROR）
+    UE-->>GW: 200 OK
+    Note over UE,GW: SIP 层 202 / 200 只说明消息送达，提交成败看 RP 层`,
         steps: [
           "UE 发 MESSAGE（RP-DATA，内含 SMS-SUBMIT）→ P-CSCF → S-CSCF，S-CSCF 按 iFC 转给 IP-SM-GW。",
           "IP-SM-GW 回 **202 Accepted**（只表示收到，不代表已提交成功），并把短信以电路域方式（如 MAP 的 MO-ForwardSM）提交给短信中心。",

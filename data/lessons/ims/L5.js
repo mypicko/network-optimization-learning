@@ -121,6 +121,24 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "出局路由：ENUM 查不到就交给 BGCF",
+        flow: `sequenceDiagram
+    participant S as 主叫 S-CSCF
+    participant DNS as ENUM / DNS
+    participant BG as BGCF
+    participant MG as MGCF
+    participant MGW as IM-MGW
+    participant CS as 电路域交换机
+    Note over S: 收到 Request-URI 为 Tel URI 的 INVITE
+    S->>DNS: NAPTR 查询（号码倒序加 ENUM 域）
+    DNS-->>S: 无记录（号码不在 IMS）
+    S->>BG: INVITE
+    Note over BG: 号码分析，选本网 MGCF 出局
+    BG->>MG: INVITE（SDP offer）
+    MG->>MGW: H.248 Add（建立 RTP 端点和 TDM 端点）
+    MGW-->>MG: Reply
+    MG->>CS: ISUP IAM
+    CS-->>MG: ACM / ANM
+    MG-->>S: 18x / 200 OK（经 BGCF）`,
         steps: [
           "主叫 S-CSCF 收到 Request-URI 为 Tel URI 的 INVITE（如 tel:+8615500000003，示例虚构）。",
           "S-CSCF 把号码倒序加点、加 ENUM 域名后缀，做 DNS **NAPTR** 查询（ENUM，RFC 6116），例如 3.0.0.0.0.0.0.0.5.5.1.6.8 加运营商 ENUM 域。运营商一般使用私有 ENUM 树而非公共 e164.arpa。",

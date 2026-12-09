@@ -153,6 +153,34 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "HSS 交互与 401 挑战",
+        flow: `sequenceDiagram
+    participant UE
+    participant P as P-CSCF
+    participant I as I-CSCF
+    participant HSS
+    participant S as S-CSCF
+    UE->>P: REGISTER（未保护端口，带 Security-Client）
+    P->>I: REGISTER（加 Path）
+    I->>HSS: UAR
+    HSS-->>I: UAA（首次注册，返回 S-CSCF 能力集）
+    I->>S: REGISTER（按能力集选出 S-CSCF）
+    S->>HSS: MAR
+    HSS-->>S: MAA（鉴权向量 RAND、XRES、CK、IK、AUTN）
+    S-->>I: 401 Unauthorized（nonce，ck，ik）
+    I-->>P: 401
+    Note over P: 取下 ck、ik 保存，加入 Security-Server
+    P-->>UE: 401（不再带 ck、ik）
+    Note over UE: 校验 AUTN，算出 RES、CK、IK<br/>与 P-CSCF 建立 IPsec SA
+    UE->>P: REGISTER（经 IPsec SA，Authorization 带 response，Security-Verify）
+    P->>I: REGISTER
+    I->>HSS: UAR
+    HSS-->>I: UAA（后续注册，返回已分配的 S-CSCF）
+    I->>S: REGISTER
+    Note over S: 用 XRES 校验 response
+    S->>HSS: SAR（REGISTRATION）
+    HSS-->>S: SAA（业务配置：IMPU 列表、iFC）
+    S-->>P: 200 OK（Service-Route、P-Associated-URI）
+    P-->>UE: 200 OK`,
         steps: [
           "I-CSCF 向 HSS 发 **UAR**（携带 IMPI、IMPU、拜访网标识）。HSS 校验身份匹配、是否允许漫游，因用户首次注册尚未分配 S-CSCF，返回 DIAMETER_FIRST_REGISTRATION 和 S-CSCF 能力集。",
           "I-CSCF 根据能力集选出一个 S-CSCF，转发 REGISTER。",

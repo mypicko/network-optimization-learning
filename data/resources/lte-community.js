@@ -1,5 +1,5 @@
 // 社区精选资源 · 4G LTE（B 站，浏览器模式挖掘 + 字幕审核后精选，格式同 data/resources/5g-community.js）
-// 生成时间：2026-12-05，2026-12-06 补充一轮（按标题和分集目录选入，推荐理由注明未逐句核对）。系列课按分集链接（?p=N）放进对应模块；无字幕的视频在推荐理由中注明未逐句核对
+// 生成时间：2026-12-05，2026-12-06、2026-12-09 各补充一轮（按标题和分集目录选入，推荐理由注明未逐句核对）。系列课按分集链接（?p=N）放进对应模块；无字幕的视频在推荐理由中注明未逐句核对
 window.RESOURCES_COMMUNITY = window.RESOURCES_COMMUNITY || {};
 window.RESOURCES_COMMUNITY["lte"] = {
   "lte-evolution": [
@@ -407,6 +407,20 @@ window.RESOURCES_COMMUNITY["lte"] = {
       "url": "https://www.bilibili.com/video/BV1P3411F7XX?p=21",
       "meta": "B 站 · 24分钟 · 第 21 集",
       "note": "华为 HCIA-LTE 课第 21 集：LTE 连接管理，RRC 连接从建立到释放的整体流程，可作为学习重建前的铺垫"
+    },
+    {
+      "type": "video",
+      "title": "华为 LTE 网规网优课 · 第 61 集 定时器",
+      "url": "https://www.bilibili.com/video/BV1AC4y1D71a?p=61",
+      "meta": "B 站 · 7分钟 · 第 61 集",
+      "note": "信令课程收尾的一集，讲流程中用到的各类定时器，可对照本模块的 T310 / T311 / N310 理解失步判定和重建时限；按分集标题选入，未逐句核对是否覆盖全部 RLF 相关定时器。"
+    },
+    {
+      "type": "video",
+      "title": "华为 HCIA-LTE 课 · 第 74 集 保持类KPI",
+      "url": "https://www.bilibili.com/video/BV1P3411F7XX?p=74",
+      "meta": "B 站 · 10分钟 · 第 74 集",
+      "note": "保持类指标（掉线率等）的定义与统计口径。无线链路失败和重建失败是掉线的主要来源，适合学完原理后看指标怎么反映它们；按分集标题选入，未逐句核对。"
     }
   ],
   "lte-ca": [
@@ -772,6 +786,13 @@ window.RESOURCES_COMMUNITY["lte"] = {
       "url": "https://www.bilibili.com/video/BV1AC4y1D71a?p=105",
       "meta": "B 站 · 16分钟 · 第 105 集",
       "note": "华为网规网优课第 105 集：LTE-A Pro 演进及特性，16 分钟概览 Rel-13 以后的增强"
+    },
+    {
+      "type": "video",
+      "title": "NR V2X 和 LTE V2X 介绍及射频测试演示",
+      "url": "https://www.bilibili.com/video/BV14t421T77k",
+      "meta": "B 站 · 19分钟",
+      "note": "是德科技的技术讲解：C-V2X 从 LTE-V2X（R14 起，属于 LTE-A Pro 阶段）到 NR-V2X 的演进，以及 Sidelink 信号的生成和分析演示。偏测试视角，按标题和简介选入，未逐句核对。"
     }
   ],
   "lte-iot": [

@@ -286,6 +286,22 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "S-CSCF 如何执行 iFC",
+        flow: `sequenceDiagram
+    participant UE as 主叫 UE
+    participant S as S-CSCF
+    participant AS1 as AS 1（Priority 0）
+    participant AS2 as AS 2 / TAS（Priority 1）
+    participant N as 被叫方向
+    UE->>S: INVITE（初始请求，经 P-CSCF）
+    Note over S: 取主叫方向 iFC，按 Priority 排序<br/>第 1 条 TriggerPoint 匹配
+    S->>AS1: INVITE（Route：AS1，S-CSCF 带 ODI）
+    AS1->>S: INVITE（送回 S-CSCF）
+    Note over S: 凭 ODI 认出原请求，继续评估第 2 条
+    S->>AS2: INVITE（Route：AS2，S-CSCF 带 ODI）
+    AS2->>S: INVITE（送回）
+    Note over S: iFC 评估完毕
+    S->>N: INVITE（按正常路由发往被叫侧）
+    Note over S,AS2: AS 无应答或报错时按该条 DefaultHandling 继续或终止`,
         p: [
           "iFC 只对**初始请求**（建立对话的 INVITE、独立的 MESSAGE、SUBSCRIBE、REGISTER 等）评估，对话内请求（re-INVITE、BYE）沿已建立的路由走，不再评估。执行过程："
         ],

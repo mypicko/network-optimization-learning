@@ -91,6 +91,8 @@ test("周报：附上链接巡检结果，失效链接标红，过期结果不�
   assert.match(W.render({ ...sample, links: { ...links, broken: [], unknown: [] } }), /所有链接都能正常打开/);
   assert.doesNotMatch(W.render(sample), /链接巡检/, "没有巡检结果时不出现这一节");
 
+  assert.match(W.render({ ...sample, links, main: { summary: { pv: 0 } } }), /## 八、链接巡检/, "有主站一节时巡检顺延为第八节");
+
   const fs = require("fs");
   const os = require("os");
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "wr-")), "links.json");
@@ -99,4 +101,21 @@ test("周报：附上链接巡检结果，失效链接标红，过期结果不�
   assert.ok(W.loadLinks(f, t + 86400000));
   assert.equal(W.loadLinks(f, t + 4 * 86400000), null, "超过 3 天不用");
   assert.equal(W.loadLinks(f + ".missing", t), null);
+});
+
+test("周报：附上主站 promptso.top 的概览、页面和来源，没有数据时给出提示", () => {
+  const main = {
+    summary: { pv: 30, visitors: 12, visits: 15, prev_pv: 0, prev_visitors: 0, prev_visits: 0 },
+    daily: [{ day: "12-10", pv: 30, visitors: 12 }],
+    pages: [{ path: "/models/claude", pv: 9, visitors: 5 }],
+    referrers: [{ domain: "www.google.com", visits: 3 }]
+  };
+  const md = W.render({ ...sample, main });
+  assert.match(md, /## 七、主站 promptso\.top/);
+  assert.match(md, /\| 浏览量 \| 30 \| 0 \| 新增 \|/);
+  assert.match(md, /\| \/models\/claude \| 9 \| 5 \|/);
+  assert.match(md, /\| www\.google\.com \| 3 \|/);
+  assert.match(W.renderHtml({ ...sample, main }), /<h2>七、主站 promptso\.top<\/h2>/);
+  assert.match(W.render({ ...sample, main: { summary: { pv: 0 }, daily: [], pages: [], referrers: [] } }), /主站本周还没有访问数据/);
+  assert.doesNotMatch(W.render(sample), /主站 promptso/, "查询结果里没有主站数据时不出现这一节");
 });

@@ -1,6 +1,6 @@
 -- 访问统计周报的数据查询（自建 Umami 的 PostgreSQL，只读）
 -- 由 tools/weekly-report.sh 通过 SSH 送到服务器执行，输出一行 JSON，再由 tools/weekly-report.cjs 排版
--- 变量：site = 网站 ID，days = 统计天数，end_day = 截止日期（含当天，北京时间，YYYY-MM-DD）
+-- 变量：site = 学习站网站 ID，main_site = 主站 promptso.top 的网站 ID，days = 统计天数，end_day = 截止日期（含当天，北京时间，YYYY-MM-DD）
 -- 隐私：只做聚合统计，不输出 session_id、IP、城市等能定位到个人的字段
 \set ON_ERROR_STOP on
 \pset format unaligned
@@ -21,6 +21,17 @@ ev as (
 ),
 cur as (select * from ev where local_at >= (select cur_start from bounds)),
 prev as (select * from ev where local_at < (select cur_start from bounds)),
+-- 主站 promptso.top（AI API 价格榜）：只出概览、每日、热门页面和来源，不看学习行为事件
+mev as (
+  select e.session_id, e.visit_id, e.url_path, e.referrer_domain, e.event_type,
+         (e.created_at at time zone 'Asia/Shanghai') as local_at
+  from website_event e
+  where e.website_id = (:'main_site')::uuid and e.event_type = 1
+    and e.created_at >= ((select prev_start from bounds)::timestamp at time zone 'Asia/Shanghai')
+    and e.created_at <  ((select cur_end from bounds)::timestamp at time zone 'Asia/Shanghai')
+),
+mcur as (select * from mev where local_at >= (select cur_start from bounds)),
+mprev as (select * from mev where local_at < (select cur_start from bounds)),
 -- 自定义事件的属性：每个事件一行，常用键展开成列
 cur_events as (
   select c.event_id, c.event_name, c.url_path,
@@ -113,6 +124,23 @@ top_of as (
     'searches', (select coalesce(json_agg(json_build_object('name', term, 'n', n, 'zero', zero) order by n desc), '[]') from (select term, count(*) n, bool_or(hits = 0) zero from cur_events where event_name = '站内搜索' and term is not null group by 1 order by 2 desc limit 15) a),
     'search_stats', (select json_build_object('n', count(*), 'zero', count(*) filter (where hits = 0)) from cur_events where event_name = '站内搜索')
   ) as j
+),
+main_site as (
+  select json_build_object(
+    'summary', json_build_object(
+      'pv', (select count(*) from mcur), 'visitors', (select count(distinct session_id) from mcur),
+      'visits', (select count(distinct visit_id) from mcur),
+      'prev_pv', (select count(*) from mprev), 'prev_visitors', (select count(distinct session_id) from mprev),
+      'prev_visits', (select count(distinct visit_id) from mprev)),
+    'daily', (select coalesce(json_agg(json_build_object('day', day, 'pv', pv, 'visitors', uv) order by day), '[]') from (
+      select to_char(local_at::date, 'MM-DD') as day, count(*) pv, count(distinct session_id) uv from mcur group by local_at::date) a),
+    'pages', (select coalesce(json_agg(json_build_object('path', path, 'pv', pv, 'visitors', uv) order by pv desc), '[]') from (
+      select url_path as path, count(*) pv, count(distinct session_id) uv from mcur group by 1 order by 2 desc limit 10) a),
+    'referrers', (select coalesce(json_agg(json_build_object('domain', domain, 'visits', n) order by n desc), '[]') from (
+      select referrer_domain as domain, count(distinct visit_id) n from mcur
+      where coalesce(referrer_domain, '') <> '' and referrer_domain not like '%promptso.top'
+      group by 1 order by 2 desc limit 10) a)
+  ) as j
 )
 select json_build_object(
   'range', (select json_build_object('start', cur_start, 'end', cur_end - 1, 'days', (:'days')::int) from bounds),
@@ -123,5 +151,6 @@ select json_build_object(
   'devices', (select j from devices),
   'events', (select j from event_counts),
   'exams', (select j from exams),
-  'top', (select j from top_of)
+  'top', (select j from top_of),
+  'main', (select j from main_site)
 );

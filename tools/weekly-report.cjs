@@ -55,7 +55,7 @@ function buildReport(data, names = loadNames()) {
   const table = (head, rows) => b.push({ type: "table", head, rows });
 
   b.push({ type: "h1", text: `通途 · 访问统计周报（${range.start} 至 ${range.end}）` });
-  b.push({ type: "p", text: "数据来源：自建 Umami（stats.promptso.top），只统计 learn.promptso.top；时间按北京时间。只含聚合数字，不含任何个人信息。" });
+  b.push({ type: "p", text: `数据来源：自建 Umami（stats.promptso.top），${data.main ? "正文统计学习站 learn.promptso.top，第七节是主站 promptso.top 的概况" : "只统计 learn.promptso.top"}；时间按北京时间。只含聚合数字，不含任何个人信息。` });
   if (!s.pv) b.push({ type: "note", text: "本周还没有访问数据。统计脚本已在全站上线，等有访问后再生成。" });
 
   b.push({ type: "h2", text: "一、概览" });
@@ -116,17 +116,40 @@ function buildReport(data, names = loadNames()) {
   const zero = t.searches.filter((x) => x.zero).map((x) => x.name);
   if (zero.length) b.push({ type: "note", text: `搜不到结果的术语：${zero.join("、")}。可以检查讲解里是否漏了这些词。` });
 
-  if (data.links) linkSection(b, data.links);
+  if (data.main) mainSection(b, data.main, range);
+  if (data.links) linkSection(b, data.links, data.main ? "八" : "七");
   return b;
 }
 
+// 主站 promptso.top（AI API 价格榜）：同一个 Umami 里的另一个网站，只看访问量、页面和来源
+function mainSection(b, m, range) {
+  const s = m.summary || {};
+  b.push({ type: "h2", text: "七、主站 promptso.top" });
+  b.push({ type: "p", text: "主站（AI API 价格榜）的访问概况，和学习站分开统计；时间范围同上。" });
+  if (!s.pv) {
+    b.push({ type: "note", text: "主站本周还没有访问数据（2026-12-10 才接入 Umami）。" });
+    return;
+  }
+  b.push({ type: "kpis", prevLabel: `上周（前 ${range.days} 天）`, items: [
+    ["浏览量", s.pv, s.prev_pv], ["访客", s.visitors, s.prev_visitors], ["访问次数", s.visits, s.prev_visits]
+  ].map(([name, cur, prev]) => ({ label: name, cur, prev, change: change(cur, prev) })) });
+  const daily = m.daily || [];
+  const maxPv = Math.max(1, ...daily.map((d) => d.pv));
+  b.push({ type: "h3", text: "每日趋势" });
+  b.push({ type: "table", head: ["日期", "浏览量", "访客", ""], rows: daily.map((d) => [d.day, d.pv, d.visitors, { bar: d.pv / maxPv }]) });
+  b.push({ type: "h3", text: "热门页面" });
+  b.push({ type: "table", head: ["页面", "浏览量", "访客"], rows: (m.pages || []).map((p) => [p.path, p.pv, p.visitors]) });
+  b.push({ type: "h3", text: "来源网站（直接访问不计入）" });
+  b.push({ type: "table", head: ["来源", "访问次数"], rows: (m.referrers || []).map((r) => [r.domain, r.visits]) });
+}
+
 // 链接巡检结果（tools/check-links.cjs 生成的 links-latest.json）
-function linkSection(b, L) {
+function linkSection(b, L, no = "七") {
   const when = new Date(L.checked_at).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false });
   const broken = L.broken || [];
   const unknown = L.unknown || [];
   const rows = (list, bad) => list.map((x) => [x.url, bad ? { text: x.reason, bad: true } : x.reason, (x.where || []).join("；")]);
-  b.push({ type: "h2", text: "七、链接巡检" });
+  b.push({ type: "h2", text: `${no}、链接巡检` });
   b.push({ type: "p", text: `巡检时间 ${when}，共检查 ${L.total} 个外部链接：正常 ${L.ok}，失效 ${broken.length}，未能确认 ${unknown.length}。${L.skipped_bili ? "本次跳过了 B 站视频。" : ""}` });
   if (!broken.length && !unknown.length) {
     b.push({ type: "p", text: "所有链接都能正常打开。" });

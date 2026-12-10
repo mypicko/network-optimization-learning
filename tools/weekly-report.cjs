@@ -77,6 +77,7 @@ function buildReport(data, names = loadNames()) {
   b.push({ type: "h2", text: "四、访客从哪来、用什么看" });
   b.push({ type: "h3", text: "来源网站（直接访问不计入）" });
   table(["来源", "访问次数"], data.referrers.map((r) => [r.domain, r.visits]));
+  aiTable(b, data.ai_referrers);
   const dev = data.devices || {};
   const total = (dev.device || []).reduce((a, x) => a + x.n, 0);
   const share = (list, rename = {}) => (list || []).map((x) => `${rename[x.name] || x.name} ${pct(x.n, total)}%`).join("、") || "—";
@@ -141,6 +142,18 @@ function mainSection(b, m, range) {
   b.push({ type: "table", head: ["页面", "浏览量", "访客"], rows: (m.pages || []).map((p) => [p.path, p.pv, p.visitors]) });
   b.push({ type: "h3", text: "来源网站（直接访问不计入）" });
   b.push({ type: "table", head: ["来源", "访问次数"], rows: (m.referrers || []).map((r) => [r.domain, r.visits]) });
+  aiTable(b, m.ai_referrers);
+}
+
+// AI 助手（ChatGPT、Perplexity、豆包、Kimi 等）带来的访问，用来看 GEO 有没有效果
+function aiTable(b, list) {
+  if (!list) return;
+  b.push({ type: "h3", text: "AI 助手带来的访问（ChatGPT、Perplexity、豆包、Kimi、元宝等）" });
+  if (!list.length) {
+    b.push({ type: "p", text: "本周没有来自 AI 助手的访问。" });
+    return;
+  }
+  b.push({ type: "table", head: ["AI 来源", "访问次数"], rows: list.map((r) => [r.name, r.visits]) });
 }
 
 // 链接巡检结果（tools/check-links.cjs 生成的 links-latest.json）

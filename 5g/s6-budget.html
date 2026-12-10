@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>传播模型与链路预算 · 5G 移动通信 · 通途</title>
+  <meta name="description" content="5G 移动通信「传播模型与链路预算」：掌握链路预算的各项增益、损耗和余量，能独立算出 MAPL；会用 TR 38.901 传播模型由 MAPL 反推覆盖半径；理解阴影衰落余量、穿透损耗、干扰余量的取值依据；能比较不同频段、不同场景的覆盖能力">
+  <link rel="canonical" href="https://learn.promptso.top/5g/s6-budget.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <script src="../assets/theme.js?v=af7d24e7"></script>
+  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s6-budget.html#resource","name":"传播模型与链路预算","description":"5G 移动通信「传播模型与链路预算」：掌握链路预算的各项增益、损耗和余量，能独立算出 MAPL；会用 TR 38.901 传播模型由 MAPL 反推覆盖半径；理解阴影衰落余量、穿透损耗、干扰余量的取值依据；能比较不同频段、不同场景的覆盖能力","url":"https://learn.promptso.top/5g/s6-budget.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 6：网络规划","timeRequired":"PT5H","teaches":["掌握链路预算的各项增益、损耗和余量，能独立算出 MAPL","会用 TR 38.901 传播模型由 MAPL 反推覆盖半径","理解阴影衰落余量、穿透损耗、干扰余量的取值依据","能比较不同频段、不同场景的覆盖能力"],"keywords":"MAPL（最大允许路径损耗）, 接收灵敏度, 热噪声 −174 dBm/Hz, 噪声系数, 解调门限, 阴影衰落余量, 穿透损耗, UMa / UMi / RMa 模型, 上下行平衡","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TR 38.901","description":"§7.4 路径损耗模型与阴影衰落标准差","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.901/"},{"@type":"CreativeWork","name":"3GPP TS 38.104","description":"基站射频指标（噪声系数、灵敏度）","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.104/"},{"@type":"CreativeWork","name":"3GPP TS 38.101-1","description":"终端功率等级（PC2 26 dBm / PC3 23 dBm）","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.101-1/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"传播模型与链路预算","item":"https://learn.promptso.top/5g/s6-budget.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s6-budget.html#quiz","mainEntity":[{"@type":"Question","name":"接收灵敏度的公式是什么？带宽翻倍，灵敏度会怎样变化？","acceptedAnswer":{"@type":"Answer","text":"灵敏度（dBm）= −174 + 10·lg(B) + NF + SINR_req。带宽 B 翻倍，热噪声功率增加 10·lg2 ≈ 3 dB，灵敏度变差 3 dB（数值变大）。所以上行给边缘用户分配较少的 RB，可以提高灵敏度、扩大上行覆盖。"}},{"@type":"Question","name":"为什么规划覆盖半径时要上下行各算一遍？","acceptedAnswer":{"@type":"Answer","text":"上下行的发射功率、天线增益、噪声系数、干扰余量都不同。中高频 TDD 网络中终端功率小，通常上行允许的路径损耗更小。取两者中较小的半径，才能保证边缘用户上下行都能维持业务。"}}]}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
+      <span class="tagline">通信人的系统学习路线</span>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
+    </div>
+  </header>
+
+  <main class="wrap guide">
+    <nav class="crumbs" aria-label="位置"><a href="../index.html">首页</a> › <a href="../guide-5g.html">5G 移动通信 学习路线</a> › <a href="../guide-5g.html#s6">阶段 6　网络规划</a></nav>
+    <article class="guide-module guide-page" id="s6-budget">
+      <h1><span class="sec-no">6.2</span> 传播模型与链路预算</h1>
+      <p class="meta">5G 移动通信 · 阶段 6「网络规划」 · 建议学习 5 小时 · <a href="../pathway.html?t=5g#s6-budget">在交互版中学习（进度记录、时序图、视频）→</a></p>
+      <h2>学习目标</h2><ul><li>掌握链路预算的各项增益、损耗和余量，能独立算出 MAPL</li><li>会用 TR 38.901 传播模型由 MAPL 反推覆盖半径</li><li>理解阴影衰落余量、穿透损耗、干扰余量的取值依据</li><li>能比较不同频段、不同场景的覆盖能力</li></ul>
+      <h2>关键概念</h2><p><span class="chip">MAPL（最大允许路径损耗）</span> <span class="chip">接收灵敏度</span> <span class="chip">热噪声 −174 dBm/Hz</span> <span class="chip">噪声系数</span> <span class="chip">解调门限</span> <span class="chip">阴影衰落余量</span> <span class="chip">穿透损耗</span> <span class="chip">UMa / UMi / RMa 模型</span> <span class="chip">上下行平衡</span></p>
+      <h2>知识讲解</h2><div class="explain">
+      <nav class="explain-toc no-gloss"><span class="meta">本节目录</span><ul><li><a href="#s6-budget-x1"><span class="sec-no">6.2.1</span> 链路预算在算什么</a></li><li><a href="#s6-budget-x2"><span class="sec-no">6.2.2</span> 接收灵敏度：由噪声决定的“底线”</a></li><li><a href="#s6-budget-x3"><span class="sec-no">6.2.3</span> 余量和损耗怎么取</a></li><li><a href="#s6-budget-x4"><span class="sec-no">6.2.4</span> 传播模型：从 MAPL 到覆盖半径</a></li><li><a href="#s6-budget-x5"><span class="sec-no">6.2.5</span> 上下行平衡与不同频段的覆盖</a></li></ul></nav>
+      <div class="lesson-body"><h4 id="s6-budget-x1"><span class="sec-no">6.2.1</span> 链路预算在算什么</h4><p>信号从发射机出发，经过天线、空间传播、建筑物、人体，到达接收机时要不低于<strong>接收灵敏度</strong>，业务才能维持。链路预算就是把这一路上所有的增益和损耗记一本账，求出允许的<strong>最大路径损耗（MAPL）</strong>。</p><p>MAPL = 发射功率 + 发射天线增益 − 发射端损耗 + 接收天线增益 − 接收端损耗 − 接收灵敏度 − 阴影衰落余量 − 穿透损耗 − 干扰余量 − 人体 / 植被损耗</p><p>有了 MAPL，再代入传播模型，就能反推出信号能传多远，也就是<strong>覆盖半径</strong>。</p><h4 id="s6-budget-x2"><span class="sec-no">6.2.2</span> 接收灵敏度：由噪声决定的“底线”</h4><p>灵敏度（dBm）= <strong>−174 + 10·lg(B) + NF + SINR_req</strong></p><p>−174 dBm/Hz 是常温下的热噪声功率谱密度；B 是信号占用带宽（Hz）；NF 是接收机噪声系数，基站通常 2–4 dB、终端 7–9 dB；SINR_req 是满足目标速率所需的解调门限，目标速率越高门限越高。</p><div class="table-wrap"><table><thead><tr><th>改变什么</th><th>灵敏度变化</th><th>对覆盖的影响</th></tr></thead><tbody><tr><td>占用带宽翻倍</td><td>噪声多 3 dB，灵敏度差 3 dB</td><td>覆盖缩小。所以上行边缘用户只分少量 RB</td></tr><tr><td>目标边缘速率提高</td><td>解调门限升高</td><td>覆盖缩小</td></tr><tr><td>接收机噪声系数降低 1 dB</td><td>灵敏度好 1 dB</td><td>覆盖扩大</td></tr></tbody></table></div><h4 id="s6-budget-x3"><span class="sec-no">6.2.3</span> 余量和损耗怎么取</h4><div class="table-wrap"><table><thead><tr><th>项目</th><th>为什么要留</th><th>取值思路（示意）</th></tr></thead><tbody><tr><td><strong>阴影衰落余量</strong></td><td>同样距离上，因建筑遮挡不同，路损会在平均值上下波动（近似对数正态分布）</td><td>由阴影衰落标准差和覆盖概率要求决定，覆盖概率要求越高余量越大，常见 5–12 dB</td></tr><tr><td><strong>穿透损耗</strong></td><td>室外站覆盖室内要穿墙，频率越高损耗越大</td><td>普通建筑约 10–20 dB，镀膜玻璃、深度室内可达 25 dB 以上</td></tr><tr><td><strong>干扰余量</strong></td><td>网络加载后邻区干扰抬高了噪声底</td><td>与负荷相关，负荷越高越大，下行通常大于上行</td></tr><tr><td><strong>人体损耗</strong></td><td>手持终端时人体吸收和遮挡</td><td>约 3 dB 量级，数据业务有时不计</td></tr></tbody></table></div><div class="tip">💡 余量取得太保守，站点数暴增；取得太乐观，建成后到处弱覆盖。所以项目里要用本地路测数据校正这些取值。</div><h4 id="s6-budget-x4"><span class="sec-no">6.2.4</span> 传播模型：从 MAPL 到覆盖半径</h4><p>传播模型描述路径损耗随距离、频率、天线高度的变化。5G 规划常用 3GPP <strong>TR 38.901</strong> 的模型，按场景分为 UMa（城区宏站）、UMi（街道微站）、RMa（农村宏站）、InH（室内）等，每种又分视距（LOS）和非视距（NLOS）。</p><p>以 UMa NLOS 为例（终端高 1.5 m 时）：<strong>PL = 13.54 + 39.08·lg(d₃D) + 20·lg(fc)</strong>，d₃D 单位 m，fc 单位 GHz。令 PL = MAPL，就能解出 d₃D，再用勾股定理扣掉基站与终端的高度差，得到水平覆盖半径。</p><ul class="lesson-list"><li>39.08·lg(d) 意味着距离每增加 10 倍，路损增加约 39 dB；反过来，MAPL 每多 3.9 dB，覆盖半径约扩大 1.26 倍</li><li>20·lg(fc) 意味着频率从 0.7 GHz 升到 3.5 GHz，路损多约 14 dB，再加上穿透损耗随频率增大，中高频覆盖明显更小</li><li>标准模型反映的是大量统计下的平均规律，实际项目要用路测数据做<strong>模型校正</strong></li></ul><h4 id="s6-budget-x5"><span class="sec-no">6.2.5</span> 上下行平衡与不同频段的覆盖</h4><p>下行由基站发射，功率通常几十到上百瓦；上行由手机发射，只有 23 dBm（0.2 W）或 26 dBm（0.4 W）。即便基站接收天线增益高、噪声系数低，中高频 TDD 网络的<strong>上行允许路损通常更小</strong>，覆盖由上行决定。</p><div class="table-wrap"><table><thead><tr><th>频段</th><th>路损与穿透</th><th>典型定位</th></tr></thead><tbody><tr><td>700 MHz（n28）</td><td>路损小、穿透好</td><td>广覆盖、农村、深度覆盖打底</td></tr><tr><td>2.6 GHz（n41）</td><td>居中</td><td>城区连续覆盖与容量兼顾</td></tr><tr><td>3.5 GHz（n78）</td><td>路损和穿透损耗较大</td><td>城区容量层，带宽大</td></tr><tr><td>4.9 GHz（n79）</td><td>比 3.5 GHz 再差一些</td><td>热点容量、行业专网</td></tr></tbody></table></div><div class="tip">💡 在工具箱里用同一组参数分别算 3.5 GHz 和 700 MHz，对比覆盖半径的差别，比背表格印象深得多。</div></div>
+    </div>
+      <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.901/" target="_blank" rel="noopener"><code>TR 38.901</code></a> §7.4 路径损耗模型与阴影衰落标准差</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.104/" target="_blank" rel="noopener"><code>TS 38.104</code></a> 基站射频指标（噪声系数、灵敏度）</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.101-1/" target="_blank" rel="noopener"><code>TS 38.101-1</code></a> 终端功率等级（PC2 26 dBm / PC3 23 dBm）</li></ul>
+      <h2>自测题</h2><details class="quiz"><summary>接收灵敏度的公式是什么？带宽翻倍，灵敏度会怎样变化？</summary><p>灵敏度（dBm）= −174 + 10·lg(B) + NF + SINR_req。带宽 B 翻倍，热噪声功率增加 10·lg2 ≈ 3 dB，灵敏度变差 3 dB（数值变大）。所以上行给边缘用户分配较少的 RB，可以提高灵敏度、扩大上行覆盖。</p></details><details class="quiz"><summary>为什么规划覆盖半径时要上下行各算一遍？</summary><p>上下行的发射功率、天线增益、噪声系数、干扰余量都不同。中高频 TDD 网络中终端功率小，通常上行允许的路径损耗更小。取两者中较小的半径，才能保证边缘用户上下行都能维持业务。</p></details>
+      <h2>实操任务</h2><p>用工具箱的链路预算计算器，分别算 3.5 GHz 和 700 MHz 在“室外覆盖室内”场景下的上行覆盖半径，解释两者相差多少倍、主要差在哪几项。</p>
+    </article>
+    <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s6-plan.html">← 上一模块<br><span>6.1 规划流程、目标与站址勘察</span></a><a class="guide-next" href="s6-capacity.html">下一模块 →<br><span>6.3 容量规划与站点数估算</span></a></nav>
+  </main>
+
+  <footer class="site-footer wrap"><span>规范内容以 3GPP 官方文本为准</span><span class="icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">豫ICP备2026013506号-1</a></span></footer>
+
+  <script src="../assets/mirror-notice.js?v=f35e89a8"></script>
+</body>
+</html>

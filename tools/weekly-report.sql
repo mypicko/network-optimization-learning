@@ -23,7 +23,7 @@ cur as (select * from ev where local_at >= (select cur_start from bounds)),
 prev as (select * from ev where local_at < (select cur_start from bounds)),
 -- 主站 promptso.top（AI API 价格榜）：只出概览、每日、热门页面和来源，不看学习行为事件
 mev as (
-  select e.session_id, e.visit_id, e.url_path, e.referrer_domain, e.event_type,
+  select e.session_id, e.visit_id, e.url_path, e.url_query, e.referrer_domain, e.event_type,
          (e.created_at at time zone 'Asia/Shanghai') as local_at
   from website_event e
   where e.website_id = (:'main_site')::uuid and e.event_type = 1
@@ -50,6 +50,8 @@ cur_events as (
   where c.event_type = 2
   group by c.event_id, c.event_name, c.url_path
 ),
+-- AI 助手带来的访问：来源域名是常见 AI 产品，或网址带 utm_source=chatgpt.com 这类标记（ChatGPT、Perplexity 引用链接会带）；整域名匹配，避免误把相似域名算进来
+ai_pattern as (select '(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com|poe\.com|phind\.com|doubao\.com|kimi\.com|kimi\.moonshot\.cn|yuanbao\.tencent\.com|deepseek\.com|tongyi\.aliyun\.com|tongyi\.com|qianwen\.com|metaso\.cn|yiyan\.baidu\.com|chatglm\.cn|xinghuo\.xfyun\.cn|hailuoai\.com)$'::text as re),
 summary as (
   select json_build_object(
     'pv',       (select count(*) from cur where event_type = 1),
@@ -136,6 +138,13 @@ main_site as (
       select to_char(local_at::date, 'MM-DD') as day, count(*) pv, count(distinct session_id) uv from mcur group by local_at::date) a),
     'pages', (select coalesce(json_agg(json_build_object('path', path, 'pv', pv, 'visitors', uv) order by pv desc), '[]') from (
       select url_path as path, count(*) pv, count(distinct session_id) uv from mcur group by 1 order by 2 desc limit 10) a),
+    'ai_referrers', (select coalesce(json_agg(json_build_object('name', src, 'visits', n) order by n desc), '[]') from (
+      select case when utm ~ (select re from ai_pattern) then utm else ref end as src, count(distinct visit_id) n
+      from (select visit_id, lower(coalesce(referrer_domain, '')) as ref,
+                   lower(coalesce(substring(url_query from '(?:^|&)utm_source=([^&]+)'), '')) as utm
+            from mcur) x
+      where ref ~ (select re from ai_pattern) or utm ~ (select re from ai_pattern)
+      group by 1 order by 2 desc limit 10) a),
     'referrers', (select coalesce(json_agg(json_build_object('domain', domain, 'visits', n) order by n desc), '[]') from (
       select referrer_domain as domain, count(distinct visit_id) n from mcur
       where coalesce(referrer_domain, '') <> '' and referrer_domain not like '%promptso.top'
@@ -152,5 +161,12 @@ select json_build_object(
   'events', (select j from event_counts),
   'exams', (select j from exams),
   'top', (select j from top_of),
+  'ai_referrers', (select coalesce(json_agg(json_build_object('name', src, 'visits', n) order by n desc), '[]') from (
+      select case when utm ~ (select re from ai_pattern) then utm else ref end as src, count(distinct visit_id) n
+      from (select visit_id, lower(coalesce(referrer_domain, '')) as ref,
+                   lower(coalesce(substring(url_query from '(?:^|&)utm_source=([^&]+)'), '')) as utm
+            from cur where event_type = 1) x
+      where ref ~ (select re from ai_pattern) or utm ~ (select re from ai_pattern)
+      group by 1 order by 2 desc limit 10) a),
   'main', (select j from main_site)
 );

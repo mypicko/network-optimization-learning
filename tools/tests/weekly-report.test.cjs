@@ -119,3 +119,12 @@ test("周报：附上主站 promptso.top 的概览、页面和来源，没有数
   assert.match(W.render({ ...sample, main: { summary: { pv: 0 }, daily: [], pages: [], referrers: [] } }), /主站本周还没有访问数据/);
   assert.doesNotMatch(W.render(sample), /主站 promptso/, "查询结果里没有主站数据时不出现这一节");
 });
+
+test("周报：单列 AI 助手带来的访问，学习站和主站各一份", () => {
+  const md = W.render({ ...sample, ai_referrers: [{ name: "chatgpt.com", visits: 3 }],
+    main: { summary: { pv: 5, visitors: 2, visits: 2 }, daily: [], pages: [], referrers: [], ai_referrers: [] } });
+  assert.match(md, /AI 助手带来的访问/);
+  assert.match(md, /\| chatgpt\.com \| 3 \|/);
+  assert.match(md, /本周没有来自 AI 助手的访问/, "主站没有时给出提示");
+  assert.doesNotMatch(W.render(sample), /AI 助手/, "旧数据没有这一项时不显示");
+});

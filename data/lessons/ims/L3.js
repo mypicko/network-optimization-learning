@@ -9,6 +9,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "注册之前：先要有一条 IMS 的 IP 通道",
         p: [
+          "**IMS PDN 连接**（5G 中为 DNN 为 IMS 的 PDU 会话）是终端注册 IMS 前必须先建立的专用 IP 通道，用来获得 IP 地址和 P-CSCF 地址；VoLTE 按 GSMA IR.92 使用名为 IMS 的 APN，与上网 APN 分开。",
           "IMS 是跑在 IP 之上的应用层系统，终端要注册 IMS，首先得有一个能到达 IMS 网络的 IP 地址，以及知道“第一个 SIP 服务器（P-CSCF）在哪里”。在 LTE 里，这由一条专门的 **IMS PDN 连接**完成；在 5G 里，是一个 DNN 为 IMS 的 **PDU 会话**。",
           "GSMA IR.92 规定 VoLTE 使用公认的 IMS APN（名称为 IMS），与上网用的 APN 分开。分开的好处是：IMS 信令有独立的默认承载和 QoS、独立的 IP 地址，PGW 可以只对这个 APN 下发 P-CSCF 地址并对接 PCRF，安全和计费也与互联网业务隔离。"
         ],
@@ -25,8 +26,9 @@ Object.assign(window.LESSONS["ims"], {
         tip: "QCI 5 的优先级在标准 QCI 中最高（优先级数值为 1），因为 SIP 信令一旦丢失，整个呼叫就会失败。"
       },
       {
-        h: "IMS PDN 什么时候建立",
+        h: "IMS PDN 什么时候建立？",
         p: [
+          "**IMS PDN** 通常在附着（或 5G 注册）完成、网络指示支持 IMS VoPS 之后，由终端单独发起一次 APN 为 IMS 的 PDN 连接来建立，P-CSCF 地址随 PCO 一并下发。",
           "常见做法是终端开机附着时先建立上网的默认 PDN 连接，附着完成后终端发现自己支持 VoLTE、网络也指示了 IMS VoPS，就再发起一次 **UE 请求的 PDN 连接**，APN 填 IMS。也有运营商把 IMS 配置为附着时的默认 APN，具体因运营商而异。"
         ],
         steps: [
@@ -40,7 +42,10 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "P-CSCF 发现的三种方式",
-        p: ["TS 23.228 定义了几种 P-CSCF 发现方式，VoLTE 中 PCO 方式是绝对主流："],
+        p: [
+          "**P-CSCF 发现**是终端获知第一个 SIP 服务器地址的过程，TS 23.228 定义了 PCO、DHCP 和本地配置三种方式，VoLTE 中 PCO 方式是绝对主流。",
+          "三种方式的做法和适用场景对比如下："
+        ],
         table: {
           head: ["方式", "做法", "优点", "适用场景"],
           rows: [
@@ -56,6 +61,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "IMS VoPS 与终端的语音域选择",
         p: [
+          "**IMS VoPS 指示**由 MME（或 AMF）在附着 / TAU / 注册接受消息中下发，终端把它与自身的语音优先或数据优先设置结合，决定语音走 VoLTE / VoNR、CSFB，还是离开 LTE。",
           "网络是否支持在当前接入上做 IMS 语音，由 MME（或 AMF）在 Attach Accept / TAU Accept（5G 为 Registration Accept）的“网络特性支持”信元中告诉终端，这就是 **IMS VoPS（IMS Voice over PS Session）指示**。终端会结合自身设置决定语音走哪里："
         ],
         table: {
@@ -72,6 +78,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "P-CSCF 故障与恢复",
         p: [
+          "**P-CSCF 恢复**（TS 23.380）用于解决 P-CSCF 故障后终端迟迟不察觉、被叫长时间打不通的问题，主要做法是网络经网关向 UE 下发新的 P-CSCF 地址或重建 IMS PDN，促使 UE 重新注册。",
           "终端的 IPsec SA 和注册都绑定在某一台 P-CSCF 上。若这台 P-CSCF 故障，终端并不会立即发现（它可能要等到下一次重注册甚至呼叫失败才察觉），被叫就会长时间打不通。TS 23.380 定义了 **P-CSCF 恢复** 机制，常见思路有："
         ],
         list: [
@@ -98,7 +105,7 @@ Object.assign(window.LESSONS["ims"], {
             ["注册时好时坏", "多个 P-CSCF 中部分异常", "PCO 返回的地址列表与终端实际使用的地址"]
           ]
         },
-        p: ["把“PDN 层”和“SIP 层”分开查，是定位 IMS 注册问题的基本功：PDN 层的问题看 NAS 和 PCO，SIP 层的问题看 REGISTER 及其响应（见 3.2）。"]
+        p: ["IMS 注册前的常见问题包括 PDN 建立被拒、PDN 建立后不注册、注册无响应和注册时好时坏，原因多出在 APN 签约、IMS VoPS 指示和 P-CSCF 地址三处。", "把“PDN 层”和“SIP 层”分开查，是定位 IMS 注册问题的基本功：PDN 层的问题看 NAS 和 PCO，SIP 层的问题看 REGISTER 及其响应（见 3.2）。"]
       }
     ]
   },
@@ -109,7 +116,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "注册要完成的五件事",
         p: [
-          "IMS 注册看起来只是两次 REGISTER，实际上一次完成了好几件事。理解每件事由谁完成，才能看懂每条消息为什么要带那些头域："
+          "**IMS 注册**通过两次 REGISTER 一次完成五件事：绑定 IMPU 与终端地址、双向鉴权、建立 Gm 上的安全关联、分配 S-CSCF 并下载业务配置、建立后续路由。",
+          "理解每件事由谁完成，才能看懂每条消息为什么要带那些头域："
         ],
         table: {
           head: ["要完成的事", "由谁完成", "体现在哪里"],
@@ -125,7 +133,7 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "第一次 REGISTER：声明身份",
-        p: ["UE 拿到 P-CSCF 地址后发出第一条 REGISTER。下面是一个示例（号码、地址、参数值均为虚构示例，省略了部分头域）："],
+        p: ["**第一次 REGISTER** 由 UE 在拿到 P-CSCF 地址后发出，用来声明要注册的 IMPU 和用于鉴权的 IMPI，并经 Security-Client 带上终端的安全参数；此时 Authorization 中的 nonce、response 为空。", "下面是一个示例（号码、地址、参数值均为虚构示例，省略了部分头域）："],
         list: [
           "REGISTER sip:ims.mnc000.mcc460.3gppnetwork.org SIP/2.0",
           "Via: SIP/2.0/UDP [2001:db8:10::1]:5060;branch=z9hG4bK-reg1",
@@ -189,7 +197,7 @@ Object.assign(window.LESSONS["ims"], {
           "401 原路返回到 P-CSCF。P-CSCF **取下 ck、ik 保存**，从消息中删除，加入 Security-Server（自己的 SPI、端口和支持的算法），再把 401 发给 UE。",
           "UE 用 ISIM / USIM 校验 AUTN、算出 RES、CK、IK，与 P-CSCF 分别建立 IPsec SA（见 3.3）。"
         ],
-        p: ["401 示例中的关键头域（参数值为示例）："],
+        p: ["收到第一次 REGISTER 后，I-CSCF 经 UAR 向 HSS 查询并选出 S-CSCF，S-CSCF 经 MAR 取得鉴权向量后返回 **401 Unauthorized** 发起挑战，401 是注册正常流程的一部分。", "401 示例中的关键头域（参数值为示例）："],
         list: [
           "WWW-Authenticate: Digest realm=\"ims.mnc000.mcc460.3gppnetwork.org\", nonce=\"（RAND 与 AUTN 的 Base64）\", algorithm=AKAv1-MD5, qop=\"auth\"",
           "Security-Server: ipsec-3gpp;q=0.1;alg=hmac-sha-1-96;ealg=null;spi-c=3333;spi-s=4444;port-c=5066;port-s=5068"
@@ -222,7 +230,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "注册之后：第三方注册与 reg 事件订阅",
         p: [
-          "200 OK 发出后，注册流程还有两条“尾巴”，它们不影响 UE 是否注册成功，却决定业务是否正常："
+          "IMS 注册的 200 OK 之后还有两条“尾巴”：S-CSCF 按 iFC 向 AS 发**第三方 REGISTER**，UE 和 P-CSCF 分别向 S-CSCF **订阅 reg 事件**；它们不影响 UE 是否注册成功，却决定业务是否正常。",
+          "各动作的发起方、目的和依据如下："
         ],
         table: {
           head: ["动作", "发起方 → 接收方", "目的", "依据"],
@@ -238,6 +247,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "注销、隐式注册与常见失败码",
         p: [
+          "IMS 注销既可由 UE 发送 Expires 为 0 的 REGISTER 发起，也可由网络经 reg 事件的 NOTIFY 发起；注册失败的常见响应有 403、404、423、480 / 500 / 503 和 504。",
           "UE 主动注销时发送 Expires 为 0 的 REGISTER（同样经过 IPsec），S-CSCF 发 SAR（USER_DEREGISTRATION）并向 AS 发注销的第三方 REGISTER。网络发起注销则通过 reg 事件的 NOTIFY 告知 UE（见 3.4）。注册过程中常见的失败响应如下（具体原因需结合 Cx 结果码判断）："
         ],
         table: {
@@ -260,9 +270,10 @@ Object.assign(window.LESSONS["ims"], {
   "ims-aka": {
     sections: [
       {
-        h: "IMS-AKA 解决什么问题",
+        h: "IMS-AKA 解决什么问题？",
         p: [
-          "IMS 接入安全（TS 33.203）要回答两个问题：**网络如何确认用户是真的、用户如何确认网络是真的**（双向鉴权），以及 **鉴权之后 UE 与 P-CSCF 之间的 SIP 信令如何防篡改、防窃听**（安全关联）。IMS-AKA 复用了 3G 的 AKA 机制解决前者，用 IPsec 解决后者。",
+          "**IMS-AKA** 是 IMS 层的接入鉴权机制（TS 33.203），复用 3G 的 AKA 实现用户与网络的双向鉴权，并配合 IPsec 保护 UE 与 P-CSCF 之间的 SIP 信令。",
+          "IMS 接入安全（TS 33.203）要回答两个问题：**网络如何确认用户是真的、用户如何确认网络是真的**（双向鉴权），以及 **鉴权之后 UE 与 P-CSCF 之间的 SIP 信令如何防篡改、防窃听**（安全关联）。",
           "注意 IMS-AKA 与接入网的鉴权（LTE 的 EPS-AKA、5G 的 5G-AKA）是**两次独立的鉴权**：附着时鉴权的是 EPS / 5GS 签约，注册时鉴权的是 IMS 签约，密钥体系互不依赖。"
         ],
         table: {
@@ -279,6 +290,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "AKA 原理：一个共享密钥，五个参数",
         p: [
+          "**AKA** 建立在卡与 HSS 共享的长期密钥 K 和序列号 SQN 之上：HSS 生成含 RAND、AUTN、XRES、CK、IK 五个参数的鉴权向量，UE 用 AUTN 鉴权网络，网络用 XRES 比对 UE 的结果来鉴权用户。",
           "ISIM（或 USIM）与 HSS 中预先存有同一个长期密钥 **K** 和序列号 **SQN**。鉴权时 HSS 用 K、SQN 和一个随机数 RAND 通过算法族（如 MILENAGE）生成一个**鉴权向量**："
         ],
         table: {
@@ -339,7 +351,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "两对 SA 与受保护端口",
         p: [
-          "IPsec 使用 **ESP 传输模式**，密钥由 IK（以及 CK）派生。UE 与 P-CSCF 之间建立**两对**安全关联（每对含两个方向的 SA，共四个单向 SA），端口和 SPI 取自协商结果。以前面示例参数为例（UE：spi-c=1111、spi-s=2222、port-c=5062、port-s=5064；P-CSCF：spi-c=3333、spi-s=4444、port-c=5066、port-s=5068）："
+          "UE 与 P-CSCF 之间建立**两对** IPsec 安全关联（每对含两个方向的 SA，共四个单向 SA）：第一对承载 UE 发起的请求及其响应，第二对承载 P-CSCF 发起的请求及其响应。",
+          "IPsec 使用 **ESP 传输模式**，密钥由 IK（以及 CK）派生，端口和 SPI 取自协商结果。以前面示例参数为例（UE：spi-c=1111、spi-s=2222、port-c=5062、port-s=5064；P-CSCF：spi-c=3333、spi-s=4444、port-c=5066、port-s=5068）："
         ],
         table: {
           head: ["SA 对", "端口关系", "承载什么", "示例中的 SPI（接收方定义）"],
@@ -357,7 +370,10 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "其他 IMS 安全机制与 5G",
-        p: ["IMS-AKA + IPsec 是 3GPP 移动接入的标准方案，但 TS 33.203 及相关规范也允许其他机制，以适应不同终端和接入："],
+        p: [
+          "除 IMS-AKA + IPsec 外，IMS 还允许 SIP Digest（+ TLS）、GIBA、NBA 等安全机制，以适应无卡终端、早期终端和固网接入；5G 下 IMS 安全机制不变，VoNR 仍用 IMS-AKA 和 IPsec。",
+          "IMS-AKA + IPsec 是 3GPP 移动接入的标准方案，TS 33.203 及相关规范允许的各机制对比如下："
+        ],
         table: {
           head: ["机制", "要点", "典型场景"],
           rows: [
@@ -378,7 +394,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "SIP 事件框架",
         p: [
-          "SIP 的请求-响应模型适合“问一次答一次”，但很多场景需要“状态一变就告诉我”：注册状态、对方是否在线、语音信箱有没有新留言、会议里谁加入了。RFC 6665（替代早期的 RFC 3265）定义了通用的 **事件通知框架**，具体要通知什么由各个**事件包**定义。"
+          "**SIP 事件通知框架**（RFC 6665，替代早期的 RFC 3265）让订阅者用 SUBSCRIBE 订阅某个**事件包**，通知者在订阅建立时和状态变化时用 NOTIFY 告知，具体通知什么由各事件包定义。",
+          "SIP 的请求-响应模型适合“问一次答一次”，但很多场景需要“状态一变就告诉我”：注册状态、对方是否在线、语音信箱有没有新留言、会议里谁加入了。"
         ],
         table: {
           head: ["要素", "说明"],
@@ -458,7 +475,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "网络发起注销与重鉴权",
         p: [
-          "S-CSCF 改变用户状态时，通过 NOTIFY 告知 UE 和 P-CSCF。不同的 contact 事件对应不同的 UE 行为，这是终端开发和现网排障都必须掌握的："
+          "网络发起注销或重鉴权时，S-CSCF 通过 reg 事件的 NOTIFY 告知 UE 和 P-CSCF，UE 按 contact 事件采取不同行为，例如 deactivated 要立即重新注册，rejected 则不应立即自动重注册。",
+          "不同的 contact 事件对应不同的 UE 行为，这是终端开发和现网排障都必须掌握的："
         ],
         table: {
           head: ["contact 事件", "典型触发", "UE 预期行为"],
@@ -508,10 +526,13 @@ Object.assign(window.LESSONS["ims"], {
             ["refer", "RFC 3515", "REFER 隐式订阅，呼叫转接时报告进展"]
           ]
         },
-        p: ["这些事件包都遵循同一套 SUBSCRIBE / NOTIFY 框架，掌握了 reg 事件的读法，其余事件包只是消息体格式不同。"]
+        p: ["除 reg 外，IMS 中常用的事件包还有 message-summary（语音信箱提示）、dialog、conference、presence 和 refer。", "这些事件包都遵循同一套 SUBSCRIBE / NOTIFY 框架，掌握了 reg 事件的读法，其余事件包只是消息体格式不同。"]
       },
       {
         h: "订阅相关的常见问题",
+        p: [
+          "订阅问题最常表现为 SUBSCRIBE 被拒或无响应、终端收不到 NOTIFY、状态失步，根因多出在 Request-URI 身份、路由与 IPsec 端口、订阅刷新三处。"
+        ],
         table: {
           head: ["现象", "可能原因", "查看位置"],
           rows: [

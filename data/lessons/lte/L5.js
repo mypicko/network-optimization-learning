@@ -7,8 +7,9 @@ Object.assign(window.LESSONS["lte"], {
   "lte-csfb": {
     sections: [
       {
-        h: "为什么需要 CSFB",
+        h: "为什么需要 CSFB？",
         p: [
+          "**CSFB（Circuit Switched Fallback，电路域回落）** 是 LTE 早期的语音方案：终端平时驻留 LTE，打或接电话时回落到 2G/3G 电路域通话，只需在 EPC 与 MSC 之间增加 SGs 接口。",
           "EPS 是纯分组网络，没有电路域。LTE 商用初期，IMS 网络和 VoLTE 终端都不成熟，而运营商已有成熟的 2G/3G 电路域语音网。**CSFB（Circuit Switched Fallback）** 的思路很朴素：终端平时驻留 LTE 上网，要打或接电话时，**回落到 2G/3G 用电路域通话**，挂机后再回到 LTE。",
           "CSFB 只在 EPC 和 MSC 之间加一条 **SGs 接口**，对 MSC 和 2G/3G 无线网改动很小，所以成为 4G 早期最快可用的语音方案。代价是：通话期间数据业务降到 2G/3G（2G 下甚至可能被挂起），接续时延比原生呼叫长。"
         ],
@@ -38,6 +39,7 @@ Object.assign(window.LESSONS["lte"], {
     MME->>UE: Attach Accept（EPS 与非 EPS 附着结果）
     UE->>MME: Attach Complete`,
         p: [
+          "**联合附着**是终端在 LTE 附着的同时，由 MME 经 SGs 接口向 MSC/VLR 做位置更新；完成后 MME 与 MSC/VLR 互相知道对方，这种对应关系叫 **SGs 关联**，是 CSFB 的前提。",
           "要让 MSC 能找到一个驻留在 LTE 上的用户，终端开机时要做**联合附着（combined EPS/IMSI attach）**：在 LTE 附着的同时，由 MME 通过 SGs 接口代替终端向 MSC/VLR 做一次位置更新。此后 MSC/VLR 知道“这个用户在哪个 MME 下”，MME 也知道“这个用户对应哪个 MSC/VLR”，这叫 **SGs 关联**。"
         ],
         steps: [
@@ -51,6 +53,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "主叫 CSFB 流程",
+        p: [
+          "主叫 CSFB 中，UE 发 Extended Service Request，MME 用 CS Fallback Indicator 通知 eNB，eNB 释放 RRC 连接并把 UE 重定向到 2G/3G，UE 接入后发 CM Service Request 完成呼叫。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant eNB
@@ -100,11 +105,14 @@ Object.assign(window.LESSONS["lte"], {
           "后续与主叫类似：eNB 重定向或切换 UE 到 2G/3G。",
           "UE 在 2G/3G 侧发送 **Paging Response**，MSC 下发 Setup，完成呼叫。"
         ],
-        p: ["被叫有一个主叫没有的坑：如果 UE 回落到的 2G/3G 小区所属的位置区，是由**另一个 MSC** 服务的（TAI→LAI 映射与实际回落小区不匹配），原 MSC 就收不到 Paging Response。TS 23.272 为此定义了 **MT Roaming Retry** 和 **MTRF（Mobile Terminating Roaming Forwarding）** 等补救机制，但根本办法是让 TA 与 LA 边界、MSC 归属尽量一致。"],
+        p: ["被叫 CSFB 由 MSC/VLR 经 SGs 向 MME 发 **SGsAP-PAGING-REQUEST** 触发，UE 回 Extended Service Request 后被重定向或切换到 2G/3G，在那里发 Paging Response 接续呼叫。", "被叫有一个主叫没有的坑：如果 UE 回落到的 2G/3G 小区所属的位置区，是由**另一个 MSC** 服务的（TAI→LAI 映射与实际回落小区不匹配），原 MSC 就收不到 Paging Response。TS 23.272 为此定义了 **MT Roaming Retry** 和 **MTRF（Mobile Terminating Roaming Forwarding）** 等补救机制，但根本办法是让 TA 与 LA 边界、MSC 归属尽量一致。"],
         tip: "被叫接通率低时，先区分是“寻呼不到”（看 SGs 寻呼和 S1 寻呼）还是“回落后丢了”（看 2G/3G 侧是否有 LAU 和 Paging Response）。"
       },
       {
-        h: "三种回落方式对比",
+        h: "四种回落方式对比",
+        p: [
+          "CSFB 的回落方式包括 RRC 释放重定向、带系统信息的重定向（R9）、PS 切换和 CCO，现网最常用的是实现简单、终端兼容性好的 RRC 释放重定向，代价是时延较长。"
+        ],
         table: {
           head: ["方式", "做法", "优点", "缺点"],
           rows: [
@@ -120,6 +128,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "短信、通话后返回与现网关注点",
+        p: [
+          "CSFB 现网主要关注短信经 SGs 传送、通话后返回 LTE、接续时延、TA/LA 规划和终端语音设置，其中 TAI→LAI 映射与实际回落小区不一致会导致回落后做 LAU，被叫还可能失败。"
+        ],
         list: [
           "**SMS over SGs**：短信封装在 NAS 的 UPLINK / DOWNLINK NAS TRANSPORT 中，经 MME 和 SGs 与 MSC 交换，终端不需要回落。",
           "**通话后返回 LTE**：3GPP 只规定了基本的重选机制（2G/3G 广播 LTE 的重选优先级）。很多厂家在 3G 侧提供“通话结束后直接重定向回 LTE”的功能，名称和实现因厂家而异，对用户体验影响很大。",
@@ -151,7 +162,7 @@ Object.assign(window.LESSONS["lte"], {
   "lte-volte": {
     sections: [
       {
-        h: "VoLTE 是什么",
+        h: "VoLTE 是什么？",
         p: [
           "**VoLTE** 是在 LTE 上通过 **IMS** 提供的分组域语音。呼叫控制用 SIP，语音媒体用 RTP，承载在一条有保障带宽（GBR）的 EPS 专用承载上。与 CSFB 相比，VoLTE 不必离开 LTE，接续快、数据业务不受影响，并支持 AMR-WB、EVS 等高清编码。",
           "业界通常以 GSMA 的 IR.92 作为 VoLTE 终端和网络的功能基线。本模块只讲清整体架构和主线流程；SIP 消息字段、IMS 鉴权和补充业务等细节留给后续的 IMS 路线。"
@@ -168,6 +179,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "IMS 主要网元",
+        p: [
+          "VoLTE 依赖的 IMS 网元中，P-CSCF、I-CSCF、S-CSCF 分别负责 SIP 接入、入口查询和会话控制，TAS 与 SCC AS 提供业务逻辑和业务连续性，HSS 同时保存 EPS 与 IMS 签约。"
+        ],
         table: {
           head: ["网元", "作用", "与 EPC 的关系"],
           rows: [
@@ -210,11 +224,14 @@ Object.assign(window.LESSONS["lte"], {
           "S-CSCF 从 HSS 取鉴权向量，回 **401 Unauthorized** 携带挑战；UE 用 ISIM / USIM 计算响应，发第二次 REGISTER。",
           "鉴权通过后 S-CSCF 从 HSS 下载用户业务签约，回 **200 OK**；随后按 iFC 向 TAS 等应用服务器做第三方注册。"
         ],
-        p: ["注册成功后，手机上通常会出现 “HD” 或 “VoLTE” 标识。注册有有效期，UE 会周期性重注册；注册失败时终端会按语音域偏好回到 CSFB 或其他方案。"],
+        p: ["VoLTE 终端开机后先完成 LTE 附着，再建立到 IMS APN 的 QCI 5 默认承载并获得 P-CSCF 地址，最后经 401 鉴权挑战完成 SIP REGISTER，收到 200 OK 即注册成功。", "注册成功后，手机上通常会出现 “HD” 或 “VoLTE” 标识。注册有有效期，UE 会周期性重注册；注册失败时终端会按语音域偏好回到 CSFB 或其他方案。"],
         tip: "“VoLTE 开关打开但打电话仍回落”，第一步就是看 IMS APN 的 PDN 连接是否建立、SIP REGISTER 是否拿到 200 OK。"
       },
       {
-        h: "一次 VoLTE 呼叫的主线",
+        h: "一次 VoLTE 呼叫是怎么建立的？",
+        p: [
+          "VoLTE 呼叫用 SIP INVITE 建立会话，IMS 经 Rx、Gx 让 PCRF 和 PGW 由网络发起建立 **QCI 1 专用承载**，资源就绪后振铃、接通，RTP 语音在该承载上传输。"
+        ],
         flow: `sequenceDiagram
     participant UE as 主叫 UE
     participant ENB as eNB / MME / SGW
@@ -241,6 +258,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "QCI 1 / QCI 5 / QCI 2",
+        p: [
+          "VoLTE 用 **QCI 1**（GBR）承载语音媒体、**QCI 2**（GBR）承载视频通话媒体、**QCI 5**（Non-GBR）承载 SIP 信令，三者的特性在 TS 23.203 中标准化。"
+        ],
         table: {
           head: ["QCI", "资源类型", "优先级", "包时延预算", "丢包率", "VoLTE 中的用途"],
           rows: [
@@ -256,6 +276,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "空口为语音做的优化",
+        p: [
+          "LTE 空口针对语音小包、每 20 ms 一帧的特点，用 RLC UM、ROHC 头压缩、TTI Bundling、SPS 和 DRX 来降低时延、节省资源、改善上行边缘覆盖和省电。"
+        ],
         table: {
           head: ["技术", "作用", "说明"],
           rows: [
@@ -270,6 +293,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "关键指标",
+        p: [
+          "VoLTE 的关键指标包括接通率、QCI 1 E-RAB 建立成功率、掉话率、接续时延、eSRVCC 切换成功率，以及 MOS、RTP 丢包率和抖动等语音质量指标。"
+        ],
         table: {
           head: ["指标", "含义", "主要看哪一层"],
           rows: [
@@ -290,8 +316,9 @@ Object.assign(window.LESSONS["lte"], {
   "lte-srvcc": {
     sections: [
       {
-        h: "SRVCC 要解决什么问题",
+        h: "SRVCC 要解决什么问题？",
         p: [
+          "**SRVCC（Single Radio Voice Call Continuity）** 是用户在 VoLTE 通话中走出 LTE 覆盖时，把 IMS 分组语音会话转换为 2G/3G 电路域呼叫、让对端几乎无感的机制，规范在 TS 23.216。",
           "VoLTE 依赖 LTE 覆盖，而 LTE 建网初期覆盖不连续。用户正在 VoLTE 通话时走出 LTE 覆盖，如果目标只有 2G/3G，就需要把**分组域的 IMS 语音会话**转换成**电路域呼叫**，并让对端几乎无感。这就是 **SRVCC（Single Radio Voice Call Continuity）**，规范在 TS 23.216。",
           "“Single Radio” 指终端同一时间只在一种无线制式上收发，不需要同时连接 LTE 和 2G/3G。难点在于两边的核心网完全不同：一边是 EPC + IMS，一边是 MSC 电路域，必须由网络在切换前把电路域资源准备好。"
         ],
@@ -307,7 +334,10 @@ Object.assign(window.LESSONS["lte"], {
         }
       },
       {
-        h: "触发：eNB 如何决定做 SRVCC",
+        h: "触发：eNB 如何决定做 SRVCC？",
+        p: [
+          "eNB 对有 QCI 1 语音承载、且已收到 SRVCC Operation Possible 指示的 UE，在 A2 启动异系统测量后，依据 B2（或 B1）测量报告触发 SRVCC。"
+        ],
         list: [
           "UE 有 **QCI 1 语音承载**，且 eNB 已收到 SRVCC Operation Possible 指示。",
           "服务小区变差触发 **A2**，eNB 启动异系统测量（通常需要配置测量 GAP）。",
@@ -318,6 +348,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "SRVCC 主流程（到 UTRAN / GERAN）",
+        p: [
+          "SRVCC 主流程中，MME 收到 Handover Required 后拆出 QCI 1 语音承载，经 Sv 请求 MSC Server 准备电路域资源；MSC Server 用 STN-SR 向 IMS 发起会话转移，UE 再按切换命令接入目标小区。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant eNB
@@ -346,6 +379,7 @@ Object.assign(window.LESSONS["lte"], {
       {
         h: "eSRVCC：把锚点拉近",
         p: [
+          "**eSRVCC**（R10）在服务网 P-CSCF 附近部署 ATCF 和 ATGW 作为会话锚点，发生 SRVCC 时转移请求只到 ATCF、媒体在本地切换，对端不需要更新，语音中断明显缩短。",
           "基本 SRVCC 的会话转移要一路通知到 SCC AS 和对端（远端更新），如果用户在漫游或对端在很远的网络，信令往返时间长，语音中断明显。",
           "R10 引入 **eSRVCC**：在拜访网（服务网）P-CSCF 附近部署 **ATCF**（接入转移控制功能）和 **ATGW**（接入转移网关）。呼叫建立时，媒体就经过 ATGW 锚定；用户 IMS 注册时，ATCF 分配自己的 STN-SR 并更新到 HSS。发生 SRVCC 时，MSC Server 的转移请求只到 ATCF，ATGW 在本地把媒体从 LTE 侧切到 MSC 侧，**对端不需要更新**。"
         ],
@@ -362,6 +396,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "其他 SRVCC 增强",
+        p: [
+          "SRVCC 的后续增强覆盖振铃态（aSRVCC）、振铃前（bSRVCC）、多会话（mid-call）、视频（vSRVCC）、反向（rSRVCC）和 5G-SRVCC 等场景，现网支持程度取决于终端、无线和核心网是否都实现。"
+        ],
         table: {
           head: ["增强", "解决的问题"],
           rows: [
@@ -377,6 +414,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "常见问题与排查",
+        p: [
+          "SRVCC 问题主要分为不触发、Sv 准备失败、切换命令后失败、语音中断长或单通、振铃中失败几类，需要按从 B2 报告到目标侧接入的信令顺序逐段定位。"
+        ],
         table: {
           head: ["现象", "可能原因", "排查方向"],
           rows: [
@@ -401,7 +441,7 @@ Object.assign(window.LESSONS["lte"], {
     sections: [
       {
         h: "两类互操作场景",
-        p: ["5G 组网选项（NSA Option 3x、SA Option 2）的基本概念在 5G 路线 1.3「部署方式：NSA 与 SA」已经讲过，这里只从 **LTE 网络侧**看两类互操作：NSA 下 LTE 作为锚点“带着”NR 一起工作；SA 下 LTE 与 NR 是两个独立系统，用户在它们之间迁移。"],
+        p: ["从 LTE 网络侧看，4G/5G 互操作分两类：NSA（EN-DC）下 LTE 作为主节点锚点“带着”NR 工作；SA 下 LTE 与 NR 是两个独立系统，用户在两者之间迁移。", "5G 组网选项（NSA Option 3x、SA Option 2）的基本概念在 5G 路线 1.3「部署方式：NSA 与 SA」已经讲过，这里只从 **LTE 网络侧**看这两类互操作。"],
         table: {
           head: ["场景", "核心网", "LTE 的角色", "关注点"],
           rows: [
@@ -411,7 +451,10 @@ Object.assign(window.LESSONS["lte"], {
         }
       },
       {
-        h: "NSA：LTE 锚点要配什么",
+        h: "NSA：LTE 锚点要配什么？",
+        p: [
+          "NSA 的 LTE 锚点侧主要涉及四项配置：带 NR 邻区、B1-NR 测量和 X2 的锚点小区，SIB2 中的 upperLayerIndication，终端 EN-DC 能力与签约，以及 B1-NR 门限与 TTT。"
+        ],
         list: [
           "**锚点小区**：配置了 NR 邻区和 B1-NR 测量、与 gNB 之间有 X2 的 LTE 小区。并非所有 LTE 频点都做锚点，常见做法是选覆盖与 NR 匹配的频点作锚点，非锚点频点上的 EN-DC 终端通过切换或重定向引导到锚点频点。",
           "**upperLayerIndication**：LTE SIB2 中的一个指示（R15），告诉终端这里有 5G 可用，终端据此显示 5G 图标。它只影响显示，不代表 SCG 已经建立。",
@@ -422,6 +465,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "NSA：SgNB 添加流程（LTE 视角）",
+        p: [
+          "NSA 的 SgNB 添加由 LTE 锚点 eNB 主导：UE 上报 B1-NR 测量后，eNB 经 X2 向 gNB 请求添加 SgNB，再用 RRCConnectionReconfiguration 下发 NR 配置，UE 随后在 NR 小区随机接入。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant eNB as eNB（MeNB）
@@ -443,6 +489,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "SA 与 LTE：重选、重定向、切换",
+        p: [
+          "SA 下 4G/5G 之间的迁移，空闲态靠小区重选（NR SIB5、LTE SIB24），连接态靠重定向或切换：重定向实现简单但中断较长，切换中断短、IP 地址不变但依赖 N26。"
+        ],
         table: {
           head: ["方向 / 状态", "手段", "关键配置", "业务中断"],
           rows: [
@@ -480,6 +529,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "LTE 侧常见问题",
+        p: [
+          "4G/5G 互操作在 LTE 侧的常见问题有 NSA 不显示 5G、加不上 SgNB、SCG 频繁失败、SA 用户不回 5G 和 4G/5G 乒乓，多与锚点配置、测量门限和邻区有关。"
+        ],
         table: {
           head: ["问题", "常见原因", "LTE 侧查什么"],
           rows: [

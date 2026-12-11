@@ -7,7 +7,7 @@ Object.assign(window.LESSONS["ims"], {
   "ims-vowifi": {
     sections: [
       {
-        h: "VoWiFi 是什么、解决什么问题",
+        h: "VoWiFi 是什么、解决什么问题？",
         p: [
           "VoWiFi（WiFi Calling）是让终端经由 WiFi 接入运营商 IMS，用自己的手机号打电话、发短信。它与 VoLTE 共用同一套 IMS 核心和业务（TAS、补充业务、计费），区别只在接入方式——这正是 0.2 讲的 IMS“与接入无关”设计的直接体现。",
           "典型场景是蜂窝信号难以覆盖的室内深处、地下空间，以及在有 WiFi 的地方补充语音覆盖。是否开通、在哪些场景可用，因运营商和终端而异。"
@@ -23,6 +23,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "架构与接口",
+        p: [
+          "VoWiFi 不可信接入架构以 **ePDG** 为核心：UE 经 SWu IPsec 隧道连到 ePDG，ePDG 经 S2b 接到 PGW，鉴权由 3GPP AAA 经 SWm、SWx 与 HSS 配合完成，PGW、PCRF 和 IMS 核心与 VoLTE 共用。"
+        ],
         table: {
           head: ["网元 / 接口", "作用"],
           rows: [
@@ -40,6 +43,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "接入与注册流程",
+        p: [
+          "VoWiFi 接入依次经过：接入 WiFi、选择 ePDG、IKEv2 建立隧道、EAP-AKA 鉴权、经 S2b 建立到 IMS APN 的 PDN 连接，最后经隧道向 P-CSCF 完成 IMS 注册。"
+        ],
         steps: [
           "**接入 WiFi**：终端关联 AP，获得本地 IP（通常是私网地址，经 NAT 出公网）",
           "**ePDG 选择**：终端按配置或 DNS 查询找到 ePDG，常用 FQDN 格式为 epdg.epc.mncXXX.mccYYY.pub.3gppnetwork.org（XXX 为补足三位的 MNC、YYY 为 MCC，见 TS 23.003）",
@@ -75,6 +81,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "两层隧道与 NAT 穿越",
+        p: [
+          "VoWiFi 的 SIP 信令受两层 IPsec 保护：外层是 UE 与 ePDG 之间的 SWu 隧道，内层是 UE 与 P-CSCF 之间的 IMS IPsec；RTP 媒体只受外层保护，穿越 NAT 依靠 IKEv2 的 NAT-T。"
+        ],
         table: {
           head: ["层次", "端点", "建立方式", "保护对象"],
           rows: [
@@ -90,7 +99,7 @@ Object.assign(window.LESSONS["ims"], {
         ]
       },
       {
-        h: "WiFi 与蜂窝之间的切换和选择",
+        h: "WiFi 与蜂窝之间怎么切换和选择？",
         p: [
           "VoWiFi 与 VoLTE 之间能做到通话不断，关键是 **IP 地址保持**：WiFi 侧 ePDG 经 S2b 连到的 PGW，与 LTE 侧 IMS APN 的 PGW 是同一个锚点（借助 S6b 登记和 HSS 中保存的 PGW 标识）。终端切换时以“切换”方式请求原 PDN 连接，PGW 保持 IP 不变，IMS 会话因此延续，只需更新 P-Access-Network-Info 等信息。"
         ],
@@ -107,6 +116,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "位置、紧急呼叫与质量",
+        p: [
+          "VoWiFi 在位置、紧急呼叫和 QoS 上都不如蜂窝：WiFi 接入没有蜂窝小区标识，空口也没有 QCI / 5QI 机制，因此紧急呼叫通常要求优先在蜂窝上发起。"
+        ],
         table: {
           head: ["问题", "原因", "常见做法"],
           rows: [
@@ -143,6 +155,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "网络架构",
+        p: [
+          "RCS 网络由终端 RCS 客户端、自动配置服务器、IMS 核心、消息应用服务器、HTTP 内容服务器、MaaP / Chatbot 平台和互通网关组成，其中注册、鉴权和路由与 VoLTE 共用 IMS 核心。"
+        ],
         table: {
           head: ["组成", "作用"],
           rows: [
@@ -159,7 +174,10 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "能力发现：先知道对方能不能收",
-        p: ["发 RCS 消息前，终端需要知道对方是否支持 RCS 以及支持哪些功能，否则只能发短信。常见方式有两种："],
+        p: [
+          "**能力发现**是终端在发 RCS 消息前确认对方是否支持 RCS 及支持哪些功能的过程，常用 SIP OPTIONS 和 Presence 两种方式。",
+          "不做能力发现，终端只能发短信。两种方式对比如下："
+        ],
         table: {
           head: ["方式", "原理", "特点"],
           rows: [
@@ -170,7 +188,10 @@ Object.assign(window.LESSONS["ims"], {
         after: ["功能标签通过 IMS 通信服务标识（ICSI）和应用参考标识（IARI）表示具体业务，例如聊天、文件传输、Chatbot 等。终端会缓存能力发现结果并定期刷新，缓存策略影响“对方明明支持却发成了短信”这类问题。"]
       },
       {
-        h: "消息与文件怎么传",
+        h: "RCS 的消息与文件怎么传？",
+        p: [
+          "RCS 短消息用 SIP MESSAGE 的寻呼模式直接传；大消息和连续聊天先用 INVITE 建立会话再用 MSRP 传；文件经 HTTP 上传到内容服务器，消息里只带链接和文件信息。"
+        ],
         table: {
           head: ["方式", "协议", "适用"],
           rows: [
@@ -210,6 +231,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "回落与互通",
+        p: [
+          "RCS 消息无法正常送达时通常回落为短信，典型场景包括对方不支持 RCS、对方不在线超时、发送后未收到送达报告，以及终端 IMS 注册失败。"
+        ],
         table: {
           head: ["场景", "处理方式", "常见问题"],
           rows: [
@@ -238,10 +262,16 @@ Object.assign(window.LESSONS["ims"], {
             ["云原生", "容器化的微服务（CNF）", "按微服务自动伸缩", "灰度发布、滚动升级", "对运维体系和平台能力要求高"]
           ]
         },
-        p: ["IMS 是最早进行网络功能虚拟化的核心网之一：CSCF、TAS 等以信令处理为主的网元天然适合运行在通用硬件上。演进的目标是**资源池化、软硬解耦、快速上线新业务**。"]
+        p: [
+          "IMS 的部署形态经历了专用硬件、NFV 虚拟化和云原生三个阶段，部署单元从厂家专用单板变为虚拟机（VNF），再变为容器化的微服务（CNF）。",
+          "IMS 是最早进行网络功能虚拟化的核心网之一：CSCF、TAS 等以信令处理为主的网元天然适合运行在通用硬件上。演进的目标是**资源池化、软硬解耦、快速上线新业务**。"
+        ]
       },
       {
         h: "NFV 架构要点",
+        p: [
+          "ETSI NFV 定义的 **MANO**（管理与编排）框架由 VNF、NFVI、VIM、VNFM 和 NFVO 组成，云化 IMS 的 CSCF、TAS、SBC 等以 VNF 形式运行在这套框架上。"
+        ],
         table: {
           head: ["组件", "作用"],
           rows: [
@@ -257,6 +287,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "云原生 IMS 的设计考虑",
+        p: [
+          "云原生 IMS 的设计要点是微服务与状态外置、弹性伸缩和灰度升级，同时把对时延抖动敏感的媒体面与信令控制面分开对待。"
+        ],
         list: [
           "**微服务与状态外置**：把会话、注册等状态存放到独立的数据层，业务实例无状态化，任一实例故障时其他实例可接管。",
           "**弹性伸缩**：信令控制面按负荷（如注册风暴、节假日话务）自动增减实例。",
@@ -274,7 +307,7 @@ Object.assign(window.LESSONS["ims"], {
         }
       },
       {
-        h: "IMS 与 5GC 的交互变化",
+        h: "IMS 与 5GC 的交互有什么变化？",
         p: ["5G 时代 IMS 本身的会话控制逻辑基本不变，变化主要在它与分组核心网之间的接口。"],
         table: {
           head: ["交互", "EPC 时代", "5GC 时代"],
@@ -305,6 +338,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "数据通道的应用与挑战",
+        p: [
+          "IMS 数据通道可用于可视化交互、通话中共享、智能能力和行业应用，能否普及则取决于终端支持、互通、安全与隐私以及运维四个方面。"
+        ],
         table: {
           head: ["应用方向", "示例（示意）"],
           rows: [

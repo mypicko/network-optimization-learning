@@ -28,7 +28,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "R4 软交换：电路域内部先“IP 化”",
         p: [
-          "3GPP R4（约 2001 年）把 MSC 拆成 **MSC Server**（只管控制）和 **MGW**（只管媒体），两者之间用 H.248 控制协议，局间信令可以用 BICC 或 SIP-I 跑在 IP 上。这一步叫**软交换**，它第一次把“控制与承载分离”落到了核心网里。",
+          "**软交换**是 3GPP R4 对电路域核心网的改造：把 MSC 拆成只管控制的 MSC Server 和只管媒体的 MGW，第一次把“控制与承载分离”落到了核心网里。",
+          "R4（约 2001 年）中，**MSC Server** 与 **MGW** 之间用 H.248 控制协议，局间信令可以用 BICC 或 SIP-I 跑在 IP 上。",
           "但软交换只是电路域内部的改造：用户侧仍然是电路域接入，用户数据仍在 HLR，补充业务仍在 MSC Server 里。它为后来的 IMS 积累了经验——IMS 中的 MGCF 与 IM-MGW 本质上就是同样的分离思想，用于与电路域互通。"
         ],
         list: [
@@ -40,6 +41,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "IMS 的诞生与演进",
         p: [
+          "**IMS** 自 3GPP R5 确立基本架构后逐版演进：R8 随 LTE / EPC、SRVCC、MMTel 规范成型而具备 VoLTE 技术基础，R15 以后扩展到 5GS 接入与 VoNR 等 5G 语音。",
           "3GPP 在 **R5（约 2002 年）** 引入 **IMS（IP Multimedia Subsystem）**，把 IETF 的 SIP 作为会话控制协议，目标是建立一个“与接入无关、支持多媒体、业务可快速开发”的核心网子系统。最初 IMS 面向 3G 分组域，但由于当时 3G 分组承载的时延和 QoS 难以支撑语音，IMS 在很长时间里没有成为主流语音方案。"
         ],
         table: {
@@ -56,9 +58,10 @@ Object.assign(window.LESSONS["ims"], {
         after: ["各 Release 的具体特性很多，上表只列与语音主线相关的代表项，完整内容以 3GPP 各 Release 概述为准。"]
       },
       {
-        h: "LTE 时代：没有电路域怎么打电话",
+        h: "LTE 没有电路域，怎么打电话？",
         p: [
-          "LTE / EPC 是纯分组网络，不再有电路域。LTE 商用初期 IMS 和终端都不成熟，于是出现了几种过渡方案："
+          "LTE / EPC 是纯分组网络、没有电路域，语音方案有双待机、CSFB、VoLTE 以及 5G 的 VoNR / EPS Fallback，其中 IMS 语音是终局方案，CSFB、SRVCC 只是过渡补丁。",
+          "LTE 商用初期 IMS 和终端都不成熟，于是出现了几种过渡方案："
         ],
         table: {
           head: ["方案", "做法", "优点", "代价"],
@@ -76,7 +79,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "标准三方分工：3GPP、IETF、GSMA",
         p: [
-          "VoLTE 能够做到不同厂家终端和网络互通，靠的是三类标准组织的分工。初学者经常搞不清“这个头域是哪个规范定义的”，先把分工记住："
+          "VoLTE 的多厂家互通靠三类标准组织分工：**IETF** 定义 SIP、SDP、RTP 等基础协议，**3GPP** 定义 IMS 架构及对 SIP 的扩展用法，**GSMA** 从可选项中挑出必须支持的最小集合形成 Profile（如 IR.92）。",
+          "初学者经常搞不清“这个头域是哪个规范定义的”，先把分工记住："
         ],
         table: {
           head: ["组织", "负责什么", "代表文档"],
@@ -89,7 +93,7 @@ Object.assign(window.LESSONS["ims"], {
         tip: "GSMA 的 Profile 是理解“现网到底用哪些功能”的捷径：3GPP 规范里可选项很多，而 IR.92 把终端必须支持的编解码、precondition、补充业务、承载 QCI 等收敛成一份清单。"
       },
       {
-        h: "为什么运营商一定要做 IMS 语音",
+        h: "为什么运营商一定要做 IMS 语音？",
         list: [
           "**频谱与网络重耕**：2G/3G 退网后频谱可以重耕给 4G/5G，但前提是语音不再依赖电路域。",
           "**体验**：VoLTE 接续时延明显短于 CSFB，支持 AMR-WB / EVS 高清语音，通话中数据不降速。",
@@ -97,7 +101,7 @@ Object.assign(window.LESSONS["ims"], {
           "**业务延展**：同一套 IMS 可以承载视频通话、VoWiFi、RCS 消息、IMS 数据通道等新业务（见阶段 7）。",
           "**固移融合**：固网 IMS 与移动 IMS 架构统一，可共享 HSS、AS 等资源。"
         ],
-        p: ["反过来，IMS 语音也带来了新挑战：语音质量依赖无线覆盖和调度，信令流程比电路域复杂得多，需要 EPC/5GC、IMS、无线三方协同定位问题——这正是本路线后续阶段要解决的。"]
+        p: ["运营商做 IMS 语音的主要动因是：2G/3G 退网后频谱可重耕、VoLTE 接续更快且支持高清语音、核心网可简化为一张 IP 网，并能延展视频、VoWiFi、RCS 等新业务和固移融合。", "反过来，IMS 语音也带来了新挑战：语音质量依赖无线覆盖和调度，信令流程比电路域复杂得多，需要 EPC/5GC、IMS、无线三方协同定位问题——这正是本路线后续阶段要解决的。"]
       }
     ]
   },
@@ -107,7 +111,7 @@ Object.assign(window.LESSONS["ims"], {
     sections: [
       {
         h: "四个设计思想",
-        p: ["理解 IMS 的网元为什么这么多、为什么这样拆，关键是抓住四个设计思想："],
+        p: ["IMS 架构建立在四个设计思想之上：**接入无关**、**控制与承载分离**、**业务与控制分离**和**归属网络控制**。", "理解 IMS 的网元为什么这么多、为什么这样拆，关键就是抓住这四点："],
         table: {
           head: ["设计思想", "含义", "在架构上的体现"],
           rows: [
@@ -121,6 +125,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "分层架构与主要网元",
+        p: [
+          "IMS 网元可分为接入与承载、会话控制、业务、媒体与互通、边界五层：P-CSCF、I-CSCF、S-CSCF 和 HSS 负责会话控制，补充业务等逻辑放在 TAS 等应用服务器中实现。"
+        ],
         table: {
           head: ["层次", "网元", "一句话职责"],
           rows: [
@@ -139,7 +146,7 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "参考点地图",
-        p: ["IMS 规范里用字母组合给接口命名。下表列出最常用的参考点，排查问题时看到接口名就要能反应出两端是谁、跑什么协议："],
+        p: ["IMS 最常用的参考点是 UE 与 P-CSCF 之间的 **Gm**、CSCF 之间的 **Mw**、S-CSCF 与 AS 之间的 **ISC**（三者都跑 SIP），以及 CSCF 与 HSS 之间跑 Diameter 的 **Cx**。", "IMS 规范里用字母组合给接口命名。下表列出最常用的参考点，排查问题时看到接口名就要能反应出两端是谁、跑什么协议："],
         table: {
           head: ["参考点", "两端", "协议", "用途"],
           rows: [
@@ -160,7 +167,7 @@ Object.assign(window.LESSONS["ims"], {
         after: ["网络间互通还有 Mx（CSCF/BGCF – IBCF）、Ici / Izi（IMS 网间信令 / 媒体）等，阶段 2 和阶段 5 再细讲。"]
       },
       {
-        h: "信令路径与媒体路径",
+        h: "信令路径与媒体路径有什么区别？",
         p: [
           "同一通 VoLTE 电话，信令和媒体走的是两条完全不同的路：**信令**从主叫 UE 出发，依次经过主叫侧 P-CSCF、S-CSCF（及其触发的 TAS），再到被叫归属网络的 I-CSCF、S-CSCF、P-CSCF，最后到被叫 UE；**媒体（RTP）**则在两个 UE 之间经 IP 网络传输，通常还会经过 P-CSCF 所控制的接入侧 SBC 媒体面，以及 PGW/UPF。"
         ],
@@ -182,7 +189,7 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "IMS 与 EPC / 5GC 的协作",
-        p: ["IMS 本身不管无线承载，它依靠分组核心网提供 IP 连接和 QoS。二者的协作点主要有三处："],
+        p: ["IMS 本身不管无线承载，它依靠分组核心网提供 IP 连接和 QoS。二者的协作点主要有四处："],
         table: {
           head: ["协作点", "EPC（4G）", "5GC（5G SA）"],
           rows: [
@@ -196,6 +203,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "常见理解误区",
+        p: [
+          "关于 IMS 最常见的误区是把 IMS 等同于 VoLTE、以为媒体或补充业务经过 S-CSCF；实际上 S-CSCF 只处理信令并按 iFC 触发 AS，媒体从不经过任何 CSCF。"
+        ],
         table: {
           head: ["误区", "正确理解"],
           rows: [
@@ -214,9 +224,10 @@ Object.assign(window.LESSONS["ims"], {
   "ims-ids": {
     sections: [
       {
-        h: "为什么 IMS 需要两类用户标识",
+        h: "为什么 IMS 需要两类用户标识？",
         p: [
-          "电路域里，IMSI 用于鉴权和内部寻址，MSISDN 是对外号码。IMS 沿用了类似的“私有 / 公有”二分法，但更灵活：",
+          "IMS 沿用电路域 IMSI / MSISDN 的“私有 / 公有”二分法：用 **IMPI** 做鉴权、注册的账号，用 **IMPU** 做可被呼叫、用于 SIP 路由的地址，一个 IMPI 可关联多个 IMPU。",
+          "电路域里，IMSI 用于鉴权和内部寻址，MSISDN 是对外号码；IMS 的做法更灵活：",
           "**IMPI（IMS Private User Identity，私有用户标识）** 是用户在网络里的“账号”，用于注册时的鉴权、授权和计费关联，不用于路由；**IMPU（IMS Public User Identity，公有用户标识）** 是对外可见、可被呼叫的“地址”，用于 SIP 请求的路由。"
         ],
         table: {
@@ -235,7 +246,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "ISIM 与 USIM 推导",
         p: [
-          "理想情况下，IMS 标识存放在卡上的 **ISIM** 应用中。但大量终端只有 **USIM**，3GPP 规定此时由 IMSI 推导出**临时**标识（TS 23.003）："
+          "终端只有 USIM 时，IMS 标识由 IMSI 推导：先用 IMSI 中的 MCC、MNC 构造归属网络域名，再生成临时 IMPI 和临时 IMPU（TS 23.003）。",
+          "理想情况下，IMS 标识存放在卡上的 **ISIM** 应用中。但大量终端只有 **USIM**，此时按以下步骤推导出**临时**标识："
         ],
         steps: [
           "取 IMSI 的 MCC 和 MNC。MNC 若只有两位，前面补 0 成三位。示例 IMSI 460001234567890：MCC=460，MNC=00 → 000。",
@@ -251,7 +263,7 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "IMPI、IMPU 与 Service Profile 的关系",
-        p: ["HSS 中一个用户的 IMS 签约（IMS Subscription）结构如下："],
+        p: ["在 HSS 的 IMS 签约中，一个 IMPI 可关联多个 IMPU，每个 IMPU 只对应一个 **Service Profile**，其中的 iFC 决定该 IMPU 的请求要触发哪些 AS。", "HSS 中一个用户的 IMS 签约（IMS Subscription）结构如下："],
         list: [
           "一个 IMS Subscription 包含**一个或多个 IMPI**（例如一号多终端时可能每个设备一个 IMPI，具体看运营商方案）。",
           "每个 IMPI 关联**一个或多个 IMPU**；一个 IMPU 也可以被多个 IMPI 共享（**共享公有标识**），这样同一号码可以在多个设备上注册。",
@@ -269,8 +281,8 @@ Object.assign(window.LESSONS["ims"], {
         }
       },
       {
-        h: "SIP URI 与 Tel URI",
-        p: ["IMPU 有两种书写形式，现网两者都会出现："],
+        h: "SIP URI 与 Tel URI 有什么区别？",
+        p: ["**IMPU** 有 SIP URI 和 Tel URI 两种书写形式：Tel URI 只有号码、没有域名，无法直接用 DNS 路由，S-CSCF 通常先做 ENUM 查询把它转成 SIP URI。", "现网两者都会出现："],
         table: {
           head: ["形式", "示例（虚构号码）", "说明"],
           rows: [
@@ -289,6 +301,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "实例 ID 与 GRUU",
         p: [
+          "**GRUU（RFC 5627）** 是注册服务器为“IMPU + 设备实例 ID”分配的 URI，用来精确路由到同一号码下的某一台设备，分公共 GRUU 和临时 GRUU 两种。",
           "一个 IMPU 可以同时在多个设备（手机、手表、平板）上注册。AOR（Address of Record，即 IMPU）指向的是“这个用户”，而有时需要精确地指向“这个用户的某一台设备”，于是有了：",
           "**实例 ID（+sip.instance）**：UE 在注册的 Contact 中携带一个全局唯一、长期不变的设备标识。3GPP 终端常用基于 IMEI 的 URN（如 urn:gsma:imei:... 格式），没有 IMEI 时可用 UUID。",
           "**GRUU（Globally Routable UA URI，RFC 5627）**：注册服务器为“IMPU + 实例”分配的 URI，任何人用它都能路由到那一台设备。"
@@ -304,6 +317,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "其他标识：PSI、IMEI、Charging ID",
+        p: [
+          "除 IMPI、IMPU 外，IMS 还用 **PSI** 标识业务、用 IMEI / 实例 ID 标识设备、用 **ICID** 和 **IOI** 做会话级和网间的计费关联。"
+        ],
         table: {
           head: ["标识", "是什么", "例子 / 场景"],
           rows: [

@@ -8,6 +8,9 @@ Object.assign(window.LESSONS["5g"], {
     sections: [
       {
         h: "5GC 的设计原则",
+        p: [
+          "**5G 核心网（5GC）** 的设计围绕控制面与用户面分离、服务化、网元功能解耦、无状态化和接入无关展开，并原生支持网络切片和边缘计算。"
+        ],
         list: [
           "**控制面与用户面彻底分离**：SMF 管控制，UPF 管转发，UPF 可以灵活下沉。",
           "**服务化**：网元功能做成服务，通过统一的 API 互相调用。",
@@ -19,6 +22,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "网元功能",
+        p: [
+          "5GC 按功能拆成多个网元：**AMF** 管注册与移动性，**SMF** 管 PDU 会话，**UPF** 负责用户面转发，AUSF、UDM、PCF、NRF 等分别承担鉴权、签约数据、策略和服务发现。"
+        ],
         table: {
           head: ["网元", "主要功能"],
           rows: [
@@ -60,8 +66,9 @@ Object.assign(window.LESSONS["5g"], {
         }
       },
       {
-        h: "服务化接口是怎么工作的",
+        h: "服务化接口是怎么工作的？",
         p: [
+          "**服务化接口（SBI）** 是 5GC 控制面网元之间基于 HTTP/2 + JSON 的 RESTful 接口，网元以生产者 / 消费者身份，通过请求 / 响应或订阅 / 通知两种模式互相调用服务。",
           "每个网元对外提供若干**服务**，命名规则是“N + 网元名 + _ + 服务名”，例如 Namf_Communication、Nsmf_PDUSession、Nudm_SDM（签约数据管理）、Nudm_UECM（终端上下文管理）、Nausf_UEAuthentication、Npcf_SMPolicyControl、Nnrf_NFDiscovery。",
           "接口基于 **HTTP/2 + JSON**，用 RESTful 风格（资源 + GET/POST/PUT/PATCH/DELETE），接口定义用 OpenAPI 描述，见 TS 29.5xx 系列。网元之间用 TLS 保护，用 NRF 签发的 OAuth2 令牌鉴权。",
           "服务调用有两种模式：**请求 / 响应**（消费者发 HTTP 请求，生产者回结果，如 SMF 向 UDM 取签约数据）和**订阅 / 通知**（消费者先订阅某类事件，事件发生时生产者主动回调，如 AMF 订阅 UDM 的签约变更，签约一改 UDM 就推送通知）。提供服务的一方叫**生产者（Producer）**，调用方叫**消费者（Consumer）**，同一个网元在不同流程里可以兼任两种角色。"
@@ -84,8 +91,9 @@ Object.assign(window.LESSONS["5g"], {
         tip: "学核心网最好的方法是动手：用 Open5GS 或 free5GC 搭一套实验网，看每个网元的日志和 SBI 抓包，比读规范直观得多。"
       },
       {
-        h: "SBA 与传统点对点接口有什么不同",
+        h: "SBA 与传统点对点接口有什么不同？",
         p: [
+          "**服务化架构（SBA）** 与 4G 点对点接口的核心区别是：控制面统一用 HTTP/2 服务化接口、通过 NRF 动态发现对端，而 EPC 每个接口有各自的协议和状态机，需要逐一对接。",
           "4G EPC 的接口是“一对一定制”的：MME 和 HSS 之间用 Diameter（S6a），MME 和 SGW 之间用 GTPv2-C（S11），每个接口有自己的协议和状态机，新增一个网元往往要和多个老网元逐一对接、联调（EPC 网元与接口见 LTE 路线 4.1）。5GC 把控制面统一成服务化接口，网元只要“会说 HTTP/2”，按 OpenAPI 定义调用别人的服务即可。"
         ],
         table: {
@@ -103,6 +111,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "NRF：服务注册、发现与授权",
+        p: [
+          "**NRF** 是 5GC 的服务注册与发现中心：网元启动后向它注册 NFProfile 并定期发心跳，消费者通过它发现生产者实例，启用 OAuth2 时还由它颁发访问令牌。"
+        ],
         steps: [
           "**注册**：网元启动后调用 Nnrf_NFManagement_NFRegister，上报自己的 **NFProfile**——NF 类型、实例 ID、IP 地址或 FQDN、支持的服务列表、所服务的切片（S-NSSAI）和 DNN、容量与负荷、优先级等。",
           "**心跳**：注册后按 NRF 规定的周期发送心跳（NFUpdate），NRF 长时间收不到心跳就把该实例标记为不可用，之后的发现结果不再返回它。",
@@ -114,6 +125,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "现网怎么看：SBI 排障思路",
+        p: [
+          "SBI 排障主要看 HTTP 状态码和 ProblemDetails 中的 cause，抓包需先解密 TLS；常见问题是 NRF 发现失败和实例过载、网络抖动导致的偶发超时。"
+        ],
         list: [
           "**看 HTTP 状态码和 ProblemDetails**：SBI 用标准 HTTP 状态码表达结果，如 201 创建成功、204 成功无内容、400 参数错误、403 被拒绝、404 资源不存在（如上下文已被删除）、503 服务不可用、504 网关超时。出错时响应体里一般带 ProblemDetails，其中的 cause 字段给出具体原因，比状态码更有价值。",
           "**抓包要解密**：SBI 通常走 TLS，直接抓到的是密文；实验网可以关闭 TLS，或导出会话密钥后再用 Wireshark 解码。HTTP/2 的头部压缩依赖连接上下文，最好从连接建立时开始抓。",
@@ -131,6 +145,9 @@ Object.assign(window.LESSONS["5g"], {
     sections: [
       {
         h: "注册的类型",
+        p: [
+          "**5G 注册**有初始注册、移动性注册更新、周期性注册更新和紧急注册四种基本类型，由 Registration Request 中的 5GS registration type 字段区分。"
+        ],
         table: {
           head: ["类型", "什么时候发生"],
           rows: [
@@ -147,6 +164,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "终端的身份标识",
+        p: [
+          "5G 终端的身份标识主要有 **SUPI**（永久标识）、**SUCI**（加密后的 SUPI）、**5G-GUTI**（AMF 分配的临时身份）及其缩短形式 5G-S-TMSI，以及设备标识 PEI。"
+        ],
         table: {
           head: ["标识", "含义", "用途"],
           rows: [
@@ -165,6 +185,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "初始注册流程",
+        p: [
+          "**初始注册**依次经过 RRC 建立、基站选择 AMF、经 AUSF / UDM 鉴权、NAS 安全模式、向 UDM 登记并获取签约、建立接入和移动性策略，最后下发 Registration Accept。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant gNB
@@ -187,6 +210,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "流程中的关键点",
+        p: [
+          "注册流程的要点是先鉴权、再激活 NAS 安全，Registration Accept 下发 5G-GUTI、TAI 列表和允许 NSSAI；注册完成只代表入网，上网还要另建 PDU 会话。"
+        ],
         list: [
           "**Registration Request** 携带：注册类型、身份（SUCI 或 5G-GUTI）、请求的切片（Requested NSSAI）、终端核心网能力、是否有待发数据等。",
           "如果终端带的是旧 AMF 分配的 5G-GUTI，新 AMF 会先向旧 AMF 取上下文（Namf_Communication_UEContextTransfer），取不到再发 Identity Request 要 SUCI。",
@@ -197,6 +223,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "注册被拒：常见原因值",
+        p: [
+          "注册被拒时网络会给出 **5GMM 原因值**，如 #3 非法终端、#7 不允许使用 5GS 业务、#62 没有可用的网络切片，它是定界注册问题的第一线索。"
+        ],
         table: {
           head: ["5GMM 原因值", "含义", "常见场景"],
           rows: [
@@ -214,6 +243,7 @@ Object.assign(window.LESSONS["5g"], {
       {
         h: "AMF 选择与 UE 上下文",
         p: [
+          "**AMF 选择**由基站根据 5G-S-TMSI / GUAMI 或请求的切片完成；注册成功后 AMF 为终端维护 **UE 上下文**，并用 RM 和 CM 两组状态描述终端是否入网、是否有 N1 信令连接。",
           "基站收到 RRCSetupComplete 后，要决定把 NAS 消息交给哪个 AMF。如果终端在 RRC 中带了 5G-S-TMSI 或 GUAMI，基站据此找回原来的 AMF（同一 AMF Set 内的实例都能接管）；否则按终端请求的切片和本地配置选一个 AMF。AMF 收到后若发现自己不支持终端需要的切片，可以借助 NSSF 找到合适的 AMF，再做 **AMF 重定向**。",
           "注册成功后，AMF 为终端维护一份 **UE 上下文**：SUPI、5G-GUTI、安全上下文（KAMF、NAS 计数、选定算法）、TAI 列表、允许 NSSAI、签约摘要、接入和移动性策略、已建立的 PDU 会话及对应的 SMF 等。寻呼、服务请求、切换、会话建立都以它为基础。"
         ],
@@ -229,6 +259,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "注册更新与排障清单",
+        p: [
+          "**注册更新**分为终端移出 TAI 列表时的移动性注册更新和定时器到期的周期性注册更新；注册问题按 RRC 建立、鉴权、NAS 安全、Accept / Reject 的顺序逐段排查。"
+        ],
         list: [
           "**移动性注册更新**：终端移出 TAI 列表时发起，携带 5G-GUTI。如果新跟踪区由另一个 AMF 服务，新 AMF 要先从旧 AMF 取上下文，取到后可以不重新鉴权（是否重新鉴权由运营商策略决定），并通知相关 SMF 更新会话的用户面路径。",
           "**周期性注册更新**：只是告诉网络“我还在”，流程最短，一般不重新鉴权，也不重新取签约。",
@@ -245,7 +278,7 @@ Object.assign(window.LESSONS["5g"], {
   "s4-pdu": {
     sections: [
       {
-        h: "PDU 会话是什么",
+        h: "PDU 会话是什么？",
         p: [
           "**PDU 会话**是终端与某个数据网络之间的一条逻辑连接，由 DNN（数据网络名）和 S-NSSAI（切片）确定。每个会话有自己的 IP 地址、锚点 UPF 和 QoS 配置。一个终端可以同时有多个会话（会话 ID 1–15），例如一个上网、一个 IMS。",
           "和 4G 对比：4G 附着时就会建立一条 PDN 连接和默认承载，实现“永远在线”；5G 的注册和会话是分开的，终端按需建立 PDU 会话。另外 5G 新增了以太网类型的会话，方便工业以太网等二层业务直接承载（4G 的 PDN 连接见 LTE 路线 4.2）。"
@@ -262,6 +295,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "建立流程逐步解读",
+        p: [
+          "**PDU 会话建立**由终端发起：AMF 选择 SMF，SMF 获取签约和策略、选择 UPF 并下发 N4 规则，再经 AMF 让基站建立 DRB，最后把基站下行隧道地址告诉 UPF，打通上下行。"
+        ],
         steps: [
           "**终端发起**：NAS 消息 PDU Session Establishment Request（会话 ID、类型、DNN、S-NSSAI）。",
           "**AMF 选择 SMF**：按 DNN 和切片通过 NRF 发现合适的 SMF，调用 Nsmf_PDUSession_CreateSMContext。",
@@ -276,6 +312,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "PFCP 规则：SMF 如何指挥 UPF",
+        p: [
+          "**PFCP 规则**是 SMF 经 N4 下发给 UPF 的处理指令，包括 PDR（匹配报文）、FAR（转发动作）、QER（QoS 执行）、URR（用量上报）和 BAR（缓存动作）。"
+        ],
         table: {
           head: ["规则", "全称", "作用"],
           rows: [
@@ -297,6 +336,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "SSC 模式与 UPF 部署",
+        p: [
+          "**SSC 模式**决定终端移动时锚点 UPF 是否保持：模式 1 锚点和 IP 不变，模式 2 先断后连，模式 3 先连后断；UPF 还可经 N9 级联，并用 UL CL 实现本地分流。"
+        ],
         table: {
           head: ["SSC 模式", "移动时的行为", "适合"],
           rows: [
@@ -310,6 +352,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "会话类型与地址分配",
+        p: [
+          "PDU 会话的地址分配随会话类型而定：IPv4 由 SMF 分配地址，IPv6 由 SMF 分配 /64 前缀，IPv4v6 两者都分配，以太网和非结构化会话不分配 IP。"
+        ],
         table: {
           head: ["会话类型", "地址怎么来", "说明"],
           rows: [
@@ -324,6 +369,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "会话的修改、释放与空闲态",
+        p: [
+          "PDU 会话建立后可经 **PDU Session Modification** 增删 QoS 流、经 **PDU Session Release** 释放；终端进入空闲态时只释放用户面连接，会话本身和 IP 地址保留。"
+        ],
         list: [
           "**修改**：可由终端发起（如申请特定 QoS），也可由网络发起（PCF 下发新的策略、UPF 侧发生变化），走 PDU Session Modification 流程，最常见的用途是增加或删除 QoS 流，例如 VoNR 通话时加一条 5QI 1 的流（见 4.4）。",
           "**释放**：终端主动释放、签约变更、DNN 被禁用或网络侧故障时，走 PDU Session Release 流程，SMF 删除 N4 会话，基站释放对应的空口资源。",
@@ -332,7 +380,10 @@ Object.assign(window.LESSONS["5g"], {
         ]
       },
       {
-        h: "建立失败怎么定界",
+        h: "PDU 会话建立失败怎么定界？",
+        p: [
+          "PDU 会话建立失败可按流程位置定界：AMF 选择 SMF、SMF 取签约、SMF 取策略、N4 会话建立、基站资源建立和终端侧，每一段对应不同的常见原因。"
+        ],
         table: {
           head: ["失败位置", "现象", "常见原因"],
           rows: [
@@ -355,7 +406,8 @@ Object.assign(window.LESSONS["5g"], {
       {
         h: "QoS 流：5G QoS 的最小单位",
         p: [
-          "一个 PDU 会话里可以有多条 **QoS 流**，每条用 **QFI** 标识。同一条 QoS 流内的所有数据享受相同的转发待遇。会话建立时总会有一条**默认 QoS 流**，之后可以按需增加。",
+          "**QoS 流**是 5G QoS 的最小单位，用 **QFI** 标识，同一条 QoS 流内的数据享受相同的转发待遇，由终端、UPF 和基站三处共同执行。",
+          "一个 PDU 会话里可以有多条 QoS 流，会话建立时总会有一条**默认 QoS 流**，之后可以按需增加。",
           "QoS 在三个地方执行："
         ],
         table: {
@@ -369,6 +421,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "QoS 参数",
+        p: [
+          "5G QoS 流的主要参数包括 **5QI**（标准化 QoS 等级）、**ARP**（分配与保留优先级）、GBR 流的 GFBR / MFBR，以及限制 Non-GBR 总速率的会话 AMBR 和终端 AMBR。"
+        ],
         list: [
           "**5QI**：标准化的 QoS 等级编号，对应一组特性（资源类型、优先级、时延预算、误包率）。",
           "**ARP**：分配与保留优先级。优先级 1–15（数值越小越优先），加上能否抢占别人、能否被别人抢占两个标志。资源紧张时决定谁能接入。",
@@ -380,6 +435,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "常用标准 5QI",
+        p: [
+          "**5QI** 把资源类型、优先级、时延预算和误包率打包成标准编号，常用的有 5QI 1（语音）、5QI 5（IMS 信令）和 5QI 9（普通上网默认），完整定义见 TS 23.501 表 5.7.4-1。"
+        ],
         table: {
           head: ["5QI", "资源类型", "优先级", "时延预算", "误包率", "典型业务"],
           rows: [
@@ -395,7 +453,10 @@ Object.assign(window.LESSONS["5g"], {
         after: ["1–9 的定义与 4G 的 QCI 一致，便于 4G/5G 互操作。时延敏感 GBR 是 5G 新增的资源类型，面向 URLLC，还额外规定了最大数据突发量。完整表格见 TS 23.501 表 5.7.4-1。"]
       },
       {
-        h: "QoS 流是怎么建立的",
+        h: "QoS 流是怎么建立的？",
+        p: [
+          "5G QoS 流有三种建立方式：会话建立时按签约建立默认 QoS 流，按 PCF 下发的 PCC 规则经会话修改新增，或通过反射式 QoS 由终端自动生成上行规则。"
+        ],
         list: [
           "**默认 QoS 流**：PDU 会话建立时根据签约的默认 5QI 和 ARP 建立，通常 5QI 9。",
           "**按策略建立**：PCF 根据业务（例如收到 IMS 发起的通话请求）向 SMF 下发 PCC 规则，SMF 发起 PDU 会话修改，增加一条 5QI 1 的 QoS 流，基站为它建立专门的 DRB。",
@@ -403,7 +464,10 @@ Object.assign(window.LESSONS["5g"], {
         ]
       },
       {
-        h: "和 4G 的区别",
+        h: "5G QoS 流和 4G EPS 承载有什么区别？",
+        p: [
+          "5G **QoS 流**与 4G **EPS 承载**的主要区别是核心网与空口解耦：多个 QoS 流可由基站映射到同一个 DRB，新增业务还可用反射式 QoS 免去信令。"
+        ],
         table: {
           head: ["", "4G EPS 承载", "5G QoS 流"],
           rows: [
@@ -432,6 +496,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "反射式 QoS 详解",
+        p: [
+          "**反射式 QoS（RQoS）** 是终端根据带 RQI 标记的下行包自动派生上行 QoS 规则的机制，无需额外信令，适合流量多变、上行没有严格保障要求的 Non-GBR 业务。"
+        ],
         list: [
           "**两层“反射”不要混淆**：核心网的反射式 QoS（RQoS）作用在“业务流 → QoS 流”这一层，UPF 在 N3 的 GTP-U 扩展头中置 **RQI**，基站再通过下行 SDAP 头中的 RQI 位转告终端；基站自己的反射式映射作用在“QoS 流 → DRB”这一层，用 SDAP 头中的 RDI 位指示。",
           "**终端怎么做**：收到带 RQI 的下行包后，终端把源 / 目的地址和端口对调，派生一条上行 QoS 规则，映射到同一个 QFI，并启动定时器；定时器到期前没有再收到带 RQI 的同类包，就删除这条派生规则。",
@@ -440,6 +507,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "现网怎么看与常见坑",
+        p: [
+          "QoS 类问题常见于限速投诉、VoNR 语音差、ARP 抢占和 5QI 到 DSCP 映射不一致，排查时要对照签约、PCF 策略以及 NAS、NGAP、PFCP 三处的 QoS 配置。"
+        ],
         list: [
           "**限速投诉**：速率被稳定地限在某个整数值，先查签约和 PCF 下发的会话 AMBR / 终端 AMBR，再查空口。会话 AMBR 由 UPF（下行）和终端（上行）执行，终端 AMBR 由基站执行（4G 对应 APN-AMBR / UE-AMBR，见 LTE 路线 4.3）。",
           "**VoNR 语音差**：先确认 5QI 1 的 QoS 流是否真的建立（看 PDU 会话修改流程是否成功），再看包过滤器是否与 SDP 协商的地址和端口一致；过滤器错了，语音包会落进默认 QoS 流，表现为通话卡顿或单通。",
@@ -474,6 +544,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "几种 NSSAI",
+        p: [
+          "**NSSAI** 按来源和用途分为签约、配置、请求、允许和拒绝 NSSAI 五种，其中**允许 NSSAI** 是本次注册网络允许使用的切片，最多 8 个。"
+        ],
         table: {
           head: ["名称", "含义", "来源"],
           rows: [
@@ -490,7 +563,10 @@ Object.assign(window.LESSONS["5g"], {
         ]
       },
       {
-        h: "切片是怎么被选中的",
+        h: "切片是怎么被选中的？",
+        p: [
+          "切片选择贯穿注册和会话：终端注册时带请求 NSSAI，AMF 对照签约、必要时查询 NSSF 确定允许 NSSAI，建会话时按 S-NSSAI 选择 SMF 和 UPF，终端上的 URSP 决定应用走哪个切片。"
+        ],
         steps: [
           "终端在 Registration Request 中带上请求 NSSAI；基站也可以据此选择支持这些切片的 AMF。",
           "AMF 对照签约和本区域支持的切片，必要时向 NSSF 查询（Nnssf_NSSelection），得到允许 NSSAI；如果当前 AMF 不支持，还会重定向到合适的 AMF。",
@@ -501,6 +577,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "端到端切片：三个域都要配合",
+        p: [
+          "**端到端切片**需要无线、传输、核心网三个域同时提供隔离和保障手段，只做核心网侧的切片无法保证 SLA。"
+        ],
         table: {
           head: ["域", "隔离和保障手段"],
           rows: [
@@ -520,7 +599,7 @@ Object.assign(window.LESSONS["5g"], {
         tip: "评估切片方案时，问三个问题：无线侧怎么保障？传输侧怎么隔离？核心网哪些网元专用、部署在哪里？只回答了核心网的方案不完整。"
       },
       {
-        h: "NSSF 做什么",
+        h: "NSSF 做什么？",
         p: [
           "NSSF 是切片选择的“大脑”：它掌握各跟踪区支持哪些切片、哪些 AMF 集合服务哪些切片。AMF 主要在两种场景调用它：注册时确定允许 NSSAI 和合适的 AMF 集合；PDU 会话建立时（尤其是漫游场景）获取切片对应的 NRF 等选择信息。"
         ],
@@ -537,7 +616,8 @@ Object.assign(window.LESSONS["5g"], {
       {
         h: "切片、DNN 与 QoS 的关系",
         p: [
-          "初学者容易把切片、DNN 和 5QI 混在一起。可以这样区分：**切片**决定“用哪一套网络资源”（哪组 AMF / SMF / UPF、哪部分无线资源）；**DNN** 决定“连到哪个数据网络”；**5QI** 决定“在一条会话里，这类报文得到什么待遇”。一个 PDU 会话同时属于一个切片和一个 DNN，会话内部再用 QoS 流区分业务。"
+          "**切片**、**DNN** 和 **5QI** 是三个不同粒度的维度：一个 PDU 会话同时属于一个切片和一个 DNN，会话内部再用 5QI / QoS 流区分业务待遇。",
+          "初学者容易把切片、DNN 和 5QI 混在一起。可以这样区分：**切片**决定“用哪一套网络资源”（哪组 AMF / SMF / UPF、哪部分无线资源）；**DNN** 决定“连到哪个数据网络”；**5QI** 决定“在一条会话里，这类报文得到什么待遇”。"
         ],
         table: {
           head: ["维度", "作用粒度", "解决的问题"],
@@ -551,6 +631,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "常见坑与排查",
+        p: [
+          "切片问题常表现为注册被拒 #62、允许 NSSAI 缺少目标切片、会话建立失败或 SLA 不达标，根因多在终端不支持切片或 URSP、签约与 NSSF / NRF 配置不一致，以及无线和传输侧缺少保障。"
+        ],
         list: [
           "**终端不带请求 NSSAI**：很多手机只用默认切片，没有下发 URSP 时，应用不会自动走专用切片。先确认终端是否支持切片和 URSP。",
           "**注册被拒 #62 或允许 NSSAI 里缺目标切片**：查签约 NSSAI、当前跟踪区是否部署了该切片、NSSF 与 AMF 的配置是否一致。",
@@ -567,6 +650,9 @@ Object.assign(window.LESSONS["5g"], {
     sections: [
       {
         h: "安全架构中的角色",
+        p: [
+          "5G 安全架构中，**ARPF** 和 **SIDF** 位于 UDM，分别负责生成鉴权向量和解密 SUCI；**AUSF** 在归属网络执行鉴权，**SEAF** 位于 AMF 锚定鉴权结果，**SEPP** 保护运营商之间的漫游信令。"
+        ],
         table: {
           head: ["功能", "所在网元", "作用"],
           rows: [
@@ -581,13 +667,17 @@ Object.assign(window.LESSONS["5g"], {
       {
         h: "SUCI：保护永久身份",
         p: [
-          "4G 中，网络在某些情况下会要求终端明文发送 IMSI，可能被伪基站捕获，用于跟踪用户。5G 中终端用 USIM 中保存的**归属网络公钥**，以 ECIES 算法（Profile A 基于 Curve25519，Profile B 基于 secp256r1）加密 SUPI 中的用户部分，得到 **SUCI**。只有归属网络 UDM 中的 SIDF 能解密。",
+          "**SUCI** 是终端用 USIM 中的归属网络公钥、以 ECIES 算法加密 SUPI 用户部分后得到的隐藏标识，只有归属网络 UDM 中的 SIDF 能解密，用于抵御 IMSI 捕获。",
+          "4G 中，网络在某些情况下会要求终端明文发送 IMSI，可能被伪基站捕获，用于跟踪用户。5G 用 USIM 中保存的**归属网络公钥**加密，所用 ECIES 算法有两种方案：Profile A 基于 Curve25519，Profile B 基于 secp256r1。",
           "SUCI 每次生成都不同，窃听者无法关联。也有不加密的“空方案”，用于测试或未配置公钥的卡。",
           "SUCI 中的归属网络标识（MCC、MNC）和路由指示保持明文，拜访网络据此把鉴权请求送到正确的归属网络 AUSF；被加密的只是 SUPI 的用户部分（对 IMSI 来说就是 MSIN）。加密运算可以在 USIM 内完成，也可以由终端完成，取决于卡的配置。"
         ]
       },
       {
         h: "5G-AKA 鉴权流程",
+        p: [
+          "**5G-AKA** 是 3GPP 接入常用的鉴权方式：UDM 生成鉴权向量，AMF（SEAF）先比较 HRES* 与 HXRES*，最终由归属网络的 AUSF 比较 RES* 与 XRES* 确认鉴权结果。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant AMF as AMF（SEAF）
@@ -610,6 +700,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "密钥层次",
+        p: [
+          "5G 密钥从 USIM 与 ARPF 共享的长期密钥 **K** 逐层派生，经 KAUSF、KSEAF、KAMF 得到 NAS 密钥和 KgNB，再由 KgNB 派生 RRC 信令和用户面的加密与完整性密钥。"
+        ],
         table: {
           head: ["密钥", "持有者", "用途"],
           rows: [
@@ -628,6 +721,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "安全算法与安全激活",
+        p: [
+          "5G 加密算法 NEA0–NEA3 和完整性算法 NIA0–NIA3 分别基于空算法、SNOW 3G、AES 和祖冲之（ZUC），安全激活分 NAS 层和接入层两步进行。"
+        ],
         list: [
           "加密算法 NEA0–NEA3、完整性算法 NIA0–NIA3，分别基于空算法、SNOW 3G、AES、**祖冲之（ZUC）**。ZUC 是我国自主设计的算法。",
           "NAS 层：鉴权成功后，AMF 发 **NAS Security Mode Command** 选定算法，激活 NAS 安全。",
@@ -636,7 +732,10 @@ Object.assign(window.LESSONS["5g"], {
         ]
       },
       {
-        h: "5G 相比 4G 的安全增强",
+        h: "5G 相比 4G 在安全上增强了什么？",
+        p: [
+          "5G 相比 4G 的安全增强主要有五点：SUCI 加密永久身份、归属网络确认鉴权结果、用户面完整性保护、统一的鉴权框架，以及服务化接口和漫游信令的安全保护。"
+        ],
         list: [
           "SUCI 加密永久身份，抵御 IMSI 捕获。",
           "归属网络确认鉴权结果。",
@@ -647,7 +746,10 @@ Object.assign(window.LESSONS["5g"], {
         tip: "看注册抓包时，Authentication Request 中能看到 RAND 和 AUTN，Security Mode Command 中能看到选定的加密和完整性算法；安全激活之后的 NAS 消息就是密文了。"
       },
       {
-        h: "5G-AKA 与 EAP-AKA' 对比",
+        h: "5G-AKA 与 EAP-AKA' 有什么区别？",
+        p: [
+          "**5G-AKA** 是 3GPP 自定义的鉴权流程，**EAP-AKA'** 基于 IETF 的 EAP 框架，两者都由归属网络的 AUSF 掌握鉴权结果，使用哪种由 UDM 根据签约和本地策略选定。"
+        ],
         table: {
           head: ["对比项", "5G-AKA", "EAP-AKA'"],
           rows: [
@@ -663,6 +765,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "密钥派生的完整链路",
+        p: [
+          "5G 密钥派生链路依次为 CK / IK → KAUSF → KSEAF → KAMF → NAS 密钥与 KgNB → RRC 与用户面密钥，每一层只拿到自己需要的密钥。"
+        ],
         steps: [
           "USIM 与 ARPF 共享长期密钥 K，双方运行 AKA 算法，得到 CK、IK。",
           "5G-AKA 用 CK、IK 和服务网络名派生 **KAUSF**；EAP-AKA' 则从 EMSK 中取得 KAUSF。",
@@ -675,6 +780,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "现网怎么看：鉴权与安全排障",
+        p: [
+          "鉴权与安全类故障主要有 MAC 失败、同步失败、SUCI 解不开和安全模式失败，常见根因是卡与 UDM 中的密钥或公钥数据不一致，以及双方算法或安全上下文不匹配。"
+        ],
         list: [
           "**MAC 失败**：终端校验 AUTN 中的 MAC 不通过，回 Authentication Failure（原因为 MAC failure）。常见原因是卡与 UDM 中的 K / OPc 不一致，或者遇到伪基站。",
           "**同步失败**：AUTN 中的序列号 SQN 超出终端可接受范围，终端回 Authentication Failure（原因为 synch failure）并带上 AUTS，UDM 据此重新同步 SQN 后再发起鉴权。偶发属正常，频繁出现要查 UDM 的 SQN 管理。",

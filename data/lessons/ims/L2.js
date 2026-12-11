@@ -46,6 +46,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "I-CSCF：归属网的“前台”",
         p: [
+          "**I-CSCF** 是归属网对外的 SIP 入口：收到注册或被叫初始请求时经 Cx 查询 HSS（UAR / LIR），据此选择或定位服务该用户的 S-CSCF。",
           "I-CSCF 的作用可以用酒店前台类比：外面来的人（其他网络的请求、拜访网 P-CSCF 转来的注册）都先到前台，前台查登记簿（HSS），告诉你该去哪个房间（S-CSCF）。归属域名的 DNS 记录（NAPTR / SRV）通常解析到 I-CSCF。"
         ],
         table: {
@@ -80,8 +81,9 @@ Object.assign(window.LESSONS["ims"], {
         ]
       },
       {
-        h: "路由头：消息走过哪些 CSCF",
+        h: "怎么从路由头看出消息走过哪些 CSCF？",
         p: [
+          "判断消息经过哪些 CSCF 主要看 Path、Service-Route、Record-Route、Route、Via 五个头域：Path 和 Service-Route 在注册时建立被叫与主叫路由，Record-Route 决定对话内请求的路径。",
           "IMS 路由大量依赖 SIP 的路由头（基础见 1.2）。下面这几个头域是判断“消息经过了哪个 CSCF、为什么这样走”的依据："
         ],
         table: {
@@ -103,6 +105,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "容灾与 5G 下的变化",
         p: [
+          "CSCF 故障恢复（TS 23.380）的核心是让用户重新注册到可用节点：P-CSCF 故障需 UE 重新注册，S-CSCF 故障由 I-CSCF 重选；5G 下 IMS 基本不变，P-CSCF 改经 N5 接 PCF。",
           "CSCF 承载的是“有状态”的注册数据，故障后恢复速度直接影响用户能否被叫通。TS 23.380 定义了 IMS 恢复流程，现网常见做法组合如下："
         ],
         table: {
@@ -125,7 +128,7 @@ Object.assign(window.LESSONS["ims"], {
   "ims-hss": {
     sections: [
       {
-        h: "HSS 里存了什么",
+        h: "HSS 里存了什么？",
         p: [
           "HSS（Home Subscriber Server）是 IMS 用户数据的总库。对 IMS 来说，它的签约数据以 **IMS 签约（IMS Subscription）** 为单位组织，一个签约下有一个或多个私有身份 IMPI，每个 IMPI 关联若干公有身份 IMPU，IMPU 再挂到“业务配置（Service Profile）”上。身份的概念见 0.3。"
         ],
@@ -168,7 +171,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "SAR 的“类型”与结果码",
         p: [
-          "SAR 用 **Server-Assignment-Type** 说明这次登记的原因，HSS 据此更新用户状态。常见取值（名称以 TS 29.229 为准）："
+          "**Server-Assignment-Type** 是 SAR 中标明 S-CSCF 这次向 HSS 登记或注销原因的字段，HSS 据此更新用户状态；Cx 应答则多用 **Experimental-Result** 携带 3GPP 自定义结果码，是排查注册失败的关键。",
+          "Server-Assignment-Type 常见取值（名称以 TS 29.229 为准）："
         ],
         table: {
           head: ["Server-Assignment-Type", "含义", "典型场景"],
@@ -194,7 +198,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "Sh 接口：给应用服务器开的窗口",
         p: [
-          "应用服务器（TAS 等，见 2.3）不在注册路径上，却经常需要知道用户的状态、或保存自己的业务数据。Sh 接口就是 AS 访问 HSS 的通道，同样基于 Diameter："
+          "**Sh 接口**是应用服务器访问 HSS 的 Diameter 接口，共四组命令（UDR、PUR、SNR、PNR），用于读取用户数据、写入透明数据和订阅数据变化。",
+          "应用服务器（TAS 等，见 2.3）不在注册路径上，却经常需要知道用户的状态、或保存自己的业务数据，于是通过 Sh 访问 HSS："
         ],
         table: {
           head: ["命令", "方向", "Diameter 命令码", "用途"],
@@ -213,6 +218,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "多 HSS 与 SLF、与 5G 的关系",
         p: [
+          "HSS 分成多套时，CSCF 和 AS 先通过 **SLF**（或 DRA 按号段路由）找到用户所在的 HSS；5GC 时代用户数据中心演进为 UDM / UDR，但 IMS 侧仍保留 HSS 功能，IMS-AKA 鉴权不变。",
           "用户量大时 HSS 会分成多套。CSCF 怎么知道某用户在哪套 HSS？3GPP 定义了 **SLF（Subscription Locator Function）**：I-CSCF / S-CSCF 经 **Dx** 接口、AS 经 **Dh** 接口先问 SLF，得到对应 HSS 地址。现网也常用 Diameter 路由代理（DRA）按号段路由替代独立 SLF，属常见做法。"
         ],
         table: {
@@ -232,8 +238,9 @@ Object.assign(window.LESSONS["ims"], {
   "ims-as": {
     sections: [
       {
-        h: "为什么业务放在 AS 上",
+        h: "为什么业务放在 AS 上？",
         p: [
+          "**应用服务器（AS）** 是 IMS 中实现具体业务逻辑的网元，S-CSCF 通过 ISC 接口（基于 SIP）把请求交给它；这样新增业务只需增加 AS、修改 iFC，不必改动核心网。",
           "电路域时代，补充业务写在 MSC 里，新业务要改交换机软件。IMS 的设计思想是**会话控制与业务逻辑分离**：S-CSCF 只负责“把请求交给谁”，具体业务（前转、彩铃、会议、计费控制……）由应用服务器 AS 实现，S-CSCF 与 AS 之间用标准 SIP 接口 **ISC** 连接。新业务只需新增 AS 并修改用户签约中的 iFC，核心网不动。"
         ],
         table: {
@@ -249,7 +256,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "AS 在 SIP 中的五种工作方式",
         p: [
-          "AS 收到 S-CSCF 送来的请求后，可以扮演不同的 SIP 角色。TS 23.218 列出了以下几种，理解它们有助于在抓包里看懂 AS 前后消息为什么变了："
+          "AS 处理请求时可以扮演五种 SIP 角色：终结 UA、重定向服务器、SIP 代理、发起 UA 和 B2BUA（TS 23.218），VoLTE 的 TAS 通常以 B2BUA 方式工作。理解它们有助于在抓包里看懂 AS 前后消息为什么变了："
         ],
         table: {
           head: ["方式", "行为", "典型业务"],
@@ -303,6 +310,7 @@ Object.assign(window.LESSONS["ims"], {
     S->>N: INVITE（按正常路由发往被叫侧）
     Note over S,AS2: AS 无应答或报错时按该条 DefaultHandling 继续或终止`,
         p: [
+          "S-CSCF 对每个初始请求按 Priority 从小到大逐条匹配 iFC，匹配一条就把请求经 ISC 绕到对应的 AS，AS 送回后再继续下一条，全部评估完才发往被叫方向。",
           "iFC 只对**初始请求**（建立对话的 INVITE、独立的 MESSAGE、SUBSCRIBE、REGISTER 等）评估，对话内请求（re-INVITE、BYE）沿已建立的路由走，不再评估。执行过程："
         ],
         steps: [
@@ -319,7 +327,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "第三方注册与共享 iFC",
         p: [
-          "AS 怎么知道用户上线了？答案是 iFC 也可以匹配 **REGISTER**。用户注册成功后，S-CSCF 对匹配 Method 为 REGISTER 的 iFC，以自己的名义向 AS 发送一个 **第三方 REGISTER**（From 是 S-CSCF 或用户、To 是用户 IMPU，Contact 是 S-CSCF），AS 由此得知该用户已注册（流程见 3.2）。"
+          "**第三方注册**是用户注册成功后，S-CSCF 按 iFC 代为向 AS 发送的 REGISTER，用来让 AS 知道用户已在网；**共享 iFC** 是把大量用户共用的 iFC 预先配置在 S-CSCF、HSS 只下发编号的做法。",
+          "第三方注册依赖 iFC 也可以匹配 **REGISTER**：用户注册成功后，S-CSCF 对匹配 Method 为 REGISTER 的 iFC，以自己的名义向 AS 发送一个 **第三方 REGISTER**（From 是 S-CSCF 或用户、To 是用户 IMPU，Contact 是 S-CSCF），AS 由此得知该用户已注册（流程见 3.2）。"
         ],
         table: {
           head: ["机制", "作用", "备注"],
@@ -354,8 +363,9 @@ Object.assign(window.LESSONS["ims"], {
   "ims-mgw": {
     sections: [
       {
-        h: "为什么需要互通网元",
+        h: "为什么需要互通网元？",
         p: [
+          "**互通网元**（BGCF、MGCF、IM-MGW）让 IMS 能与电路域 / PSTN 通话，分别解决出局选路、信令翻译和媒体转换；放音、会议等媒体处理则由 **MRF** 承担。",
           "IMS 用户并不只打给 IMS 用户：固定电话、尚未迁移到 IMS 的 2G/3G 用户、其他运营商的电路域网络都还在。IMS 是 SIP + RTP 的世界，电路域是 ISUP / BICC 信令 + TDM 或分组化的电路承载，两边要能通话，就需要一组**互通网元**分别解决“往哪出局”“信令怎么翻译”“媒体怎么转换”三个问题。另外，放音、会议这类需要处理媒体流的功能，由 **MRF** 承担。"
         ],
         table: {
@@ -372,6 +382,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "BGCF：出局选路",
         p: [
+          "**BGCF（出局网关控制功能）** 决定 IMS 呼叫在哪里出局到电路域：S-CSCF 经 Mi 接口把需要出局的请求交给它，它选择本网的 MGCF，或转交其他网络的 BGCF。",
           "S-CSCF 对被叫做号码分析（Tel URI 常先查 ENUM），如果发现被叫不是 IMS 用户、需要出局到电路域，就把请求通过 **Mi** 接口交给 BGCF。BGCF 的决策只有两种："
         ],
         list: [
@@ -409,6 +420,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "入局与出局两个方向",
+        p: [
+          "IMS 与电路域互通分出局和入局两个方向：出局经 S-CSCF、BGCF 到 MGCF 向 CS 发 IAM，入局由 MGCF 把 IAM 转成 INVITE 送往 I-CSCF，且入局时 MGCF 要自行生成 SDP Offer。"
+        ],
         steps: [
           "出局（IMS → CS）：UE 发 INVITE → 主叫 S-CSCF 执行主叫业务后判定需出局 → BGCF 选择 MGCF → MGCF 经 H.248 在 IM-MGW 上分配资源，并向 CS 发 IAM → CS 回 ACM、ANM → MGCF 回 180、200 → 媒体经 IM-MGW 转换。",
           "入局（CS → IMS）：CS 交换机向 MGCF 发 IAM → MGCF 生成 INVITE，经 Mg 送给本网 I-CSCF（若被叫号码属本网 IMS 用户）→ I-CSCF 查 HSS（LIR）找到被叫 S-CSCF → 按正常被叫流程到达 UE。",
@@ -419,7 +433,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "MRF：放音、会议与收号",
         p: [
-          "MRF 分为 MRFC（控制）和 MRFP（媒体处理），两者之间是 **Mp** 接口（H.248）。上层通过 SIP 指挥 MRFC：S-CSCF 经 **Mr** 接口、AS 经 **Mr'** 接口（也可通过 MRB 间接分配，接口名因版本而异）。"
+          "**MRF（媒体资源功能）** 为 IMS 提供放音、多方会议混音、DTMF 收号等媒体处理，由负责控制的 MRFC 和负责媒体处理的 MRFP 组成。",
+          "MRFC 与 MRFP 之间是 **Mp** 接口（H.248）。上层通过 SIP 指挥 MRFC：S-CSCF 经 **Mr** 接口、AS 经 **Mr'** 接口（也可通过 MRB 间接分配，接口名因版本而异）。"
         ],
         table: {
           head: ["用途", "谁发起", "MRF 做什么"],
@@ -452,7 +467,7 @@ Object.assign(window.LESSONS["ims"], {
   "ims-sbc": {
     sections: [
       {
-        h: "“SBC”到底是什么",
+        h: "“SBC”到底是什么？",
         p: [
           "**SBC（Session Border Controller，会话边界控制器）** 是业界对“守在网络边界、同时处理信令和媒体”的一类设备的叫法，3GPP 规范里并没有一个叫 SBC 的网元。现网 SBC 通常是把几个标准功能合在一台设备上："
         ],
@@ -469,7 +484,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "接入 SBC 的核心功能",
         p: [
-          "接入 SBC 面对的是成千上万的终端和不可信的接入网，它要做的事情主要有："
+          "**接入 SBC** 面对成千上万的终端和不可信的接入网，核心功能是 NAT 穿越、媒体锚定、拓扑隐藏、安全防护、QoS 策略和信令规整。",
+          "各项功能的做法和解决的问题如下："
         ],
         table: {
           head: ["功能", "做法", "解决的问题"],
@@ -487,6 +503,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "IBCF / TrGW：网间的关口",
         p: [
+          "**IBCF + TrGW** 是部署在 IMS 网间边界的信令与媒体关口，负责拓扑隐藏、信令过滤与适配、IPv4 / IPv6 互通和可选的编解码转换（TS 29.165）。",
           "两个 IMS 网络（不同运营商之间，或同一运营商不同区域之间）互通，或者 IMS 与外部 SIP 网络对接时，边界上部署 **IBCF + TrGW**。网间互通规范见 TS 29.165（Inter-IMS NNI）。"
         ],
         list: [
@@ -509,6 +526,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "ATCF / ATGW：为 eSRVCC 而生",
         p: [
+          "**ATCF 与 ATGW** 是 R10 eSRVCC（TS 23.237）在服务网引入的信令锚点与媒体锚点，切换时在本地把媒体从 LTE 侧转到 CS 侧，不必绕回归属网。",
           "R8 SRVCC 的会话锚点在归属网的 SCC AS，切换时要把信令绕回归属网并更新远端的媒体地址，语音中断较长。R10 的 **eSRVCC**（TS 23.237）在服务网引入 **ATCF（Access Transfer Control Function）** 与 **ATGW（Access Transfer Gateway）**，把锚点挪到用户附近。SRVCC 流程本身见 5.1，这里只讲这两个网元。"
         ],
         table: {
@@ -525,7 +543,7 @@ Object.assign(window.LESSONS["ims"], {
         tip: "eSRVCC 切换后单通或无声，除无线侧原因外，要检查 ATGW 是否真的锚定了媒体（看注册与呼叫阶段 SDP 是否被 ATGW 地址替换），以及 STN-SR 配置是否指向正确的 ATCF。"
       },
       {
-        h: "从 SDP 看边界网元做了什么",
+        h: "怎么从 SDP 判断边界网元做了什么？",
         p: [
           "判断一个边界节点有没有做媒体锚定，最直接的办法是对比它两侧的 SDP。下面是一个示例（地址均为文档示例地址）："
         ],

@@ -60,6 +60,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "方法：IMS 里常用的请求",
+        p: [
+          "SIP 用**方法**区分请求类型：RFC 3261 定义了 REGISTER、INVITE、ACK、BYE、CANCEL、OPTIONS 六种基础方法，PRACK、UPDATE、SUBSCRIBE / NOTIFY、MESSAGE、REFER、INFO 等由后续 RFC 扩展。"
+        ],
         table: {
           head: ["方法", "定义规范", "用途", "IMS 典型场景"],
           rows: [
@@ -79,7 +82,7 @@ Object.assign(window.LESSONS["ims"], {
         }
       },
       {
-        h: "事务：请求与响应怎么配对、怎么重传",
+        h: "事务：请求与响应怎么配对、怎么重传？",
         p: [
           "**事务（Transaction）** 是 SIP 可靠性的基本单位：一个请求加上它引发的所有响应构成一个事务，由 Via 顶部的 **branch** 参数（RFC 3261 规定以魔术串 z9hG4bK 开头）和 CSeq 方法共同标识。UDP 不可靠，SIP 自己在事务层做重传。"
         ],
@@ -105,6 +108,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "响应码：六类与 IMS 中的常见码",
+        p: [
+          "**SIP 响应码**按首位数字分为六类：1xx 临时响应、2xx 成功、3xx 重定向、4xx 客户端错误、5xx 服务器错误、6xx 全局失败，其中只有 1xx 不是最终响应。"
+        ],
         table: {
           head: ["类别", "含义", "常见码与 IMS 中的典型场景"],
           rows: [
@@ -124,7 +130,7 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "一次完整呼叫中的事务划分",
-        p: ["把一次最简单的呼叫（不含 precondition）按事务拆开，有助于理解“为什么有些消息要 ACK、有些不要”："],
+        p: ["一次最简单的 SIP 呼叫包含 INVITE 事务、对 2xx 的独立 ACK 和 BYE 事务；CANCEL 自成事务，而 487 及其 ACK 仍属于原 INVITE 事务。", "把一次最简单的呼叫（不含 precondition）按事务拆开，有助于理解“为什么有些消息要 ACK、有些不要”："],
         table: {
           head: ["消息序列", "所属事务", "说明"],
           rows: [
@@ -145,7 +151,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "对话：两端之间的“持久关系”",
         p: [
-          "事务只管一问一答，而一通电话从建立到挂机要跨越很多事务。**对话（Dialog）** 就是两个 UA 之间持续存在的点对点关系，由三元组唯一标识：**Call-ID + 本端 tag + 对端 tag**（From tag 由 UAC 生成，To tag 由 UAS 在响应中生成）。",
+          "**对话（Dialog）** 是两个 SIP UA 之间持续存在的点对点关系，由 **Call-ID + 本端 tag + 对端 tag** 三元组唯一标识，一通电话中的对话内请求都依靠它保存的状态发送。",
+          "事务只管一问一答，而一通电话从建立到挂机要跨越很多事务，所以需要对话。三元组中 From tag 由 UAC 生成，To tag 由 UAS 在响应中生成。",
           "对话中保存了几样关键状态：双方的 CSeq 序号、对端目标地址（remote target，来自对端的 Contact）、**路由集（route set，来自 Record-Route）**。后续所有对话内请求都依靠这些状态发送。"
         ],
         table: {
@@ -160,7 +167,7 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "五个与“去哪里”有关的头域",
-        p: ["SIP 路由最容易混淆的就是下面五个头域，它们各管一段："],
+        p: ["SIP 中与路由有关的五个头域各管一段：Request-URI 是终点，Route 是必经节点，Record-Route 为对话建立路由集，Via 让响应原路返回，Contact 是 UA 自己的地址。", "这五个头域是 SIP 路由中最容易混淆的部分，下表逐一对比："],
         table: {
           head: ["头域", "谁写", "作用", "生命周期"],
           rows: [
@@ -176,7 +183,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "松散路由：Route 头怎么被消耗",
         p: [
-          "RFC 3261 采用**松散路由（loose routing）**：URI 带 lr 参数的节点表示支持松散路由。请求的 Request-URI 一直保持终点不变，路径上的节点按 Route 头依次转发："
+          "**松散路由（loose routing）** 是 RFC 3261 采用的路由方式：请求的 Request-URI 始终保持终点不变，路径上的节点按 Route 头逐条转发，并删掉指向自己的那一条。",
+          "URI 带 lr 参数的节点表示支持松散路由，各节点按以下步骤处理 Route 头："
         ],
         steps: [
           "代理收到请求，检查最上面的 Route 是否指向自己；若是，删掉这一条。",
@@ -187,8 +195,8 @@ Object.assign(window.LESSONS["ims"], {
         after: ["老的 RFC 2543 采用**严格路由**（把下一跳写进 Request-URI，终点挪到 Route 末尾），RFC 3261 为兼容定义了处理规则。IMS 网元都使用松散路由，现网极少遇到严格路由。"]
       },
       {
-        h: "初始请求与对话内请求",
-        p: ["同样是 SIP 请求，“开启新对话的”与“在已有对话里的”路由方式完全不同："],
+        h: "初始请求与对话内请求有什么区别？",
+        p: ["SIP 初始请求按预置路由由沿途节点逐跳决定下一跳，可能触发 AS；对话内请求以对端 Contact 为 Request-URI，只经过插入了 Record-Route 的节点。", "同样是 SIP 请求，“开启新对话的”与“在已有对话里的”路由方式完全不同："],
         table: {
           head: ["对比项", "初始请求（如首个 INVITE、SUBSCRIBE）", "对话内请求（ACK、BYE、re-INVITE、UPDATE、PRACK）"],
           rows: [
@@ -208,6 +216,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "IMS 的路径固定：Path 与 Service-Route",
         p: [
+          "IMS 用注册时记录的 **Path**（RFC 3327）和 **Service-Route**（RFC 3608）固定初始请求的路径：被叫请求按 Path 经 P-CSCF 到达 UE，主叫请求以 Service-Route 为预置 Route 经过 S-CSCF。",
           "IMS 要求：主叫请求必须经过主叫的 P-CSCF 和 S-CSCF（执行主叫业务），被叫请求必须经过被叫的 S-CSCF 和 P-CSCF（执行被叫业务、到达 UE）。光靠 Record-Route 只能管对话内请求，初始请求要靠注册时记录下来的两个头域："
         ],
         table: {
@@ -235,7 +244,7 @@ Object.assign(window.LESSONS["ims"], {
             ["481", "对话或事务不存在", "网元重启、对话已被一侧清除后再收到 BYE / re-INVITE"]
           ]
         },
-        p: ["会话定时器的取值（如 Session-Expires 常见配置为数百秒到 1800 秒）因运营商而异。刷新由协商出的 refresher（uac 或 uas）负责，到期未刷新则双方可发 BYE 释放会话。"],
+        p: ["SIP 对话建立后还要靠几种机制维护：分叉可能形成多个早期对话，re-INVITE / UPDATE 刷新目标和媒体参数，会话定时器（RFC 4028）防止一方异常掉线后资源一直被占用。", "会话定时器的取值（如 Session-Expires 常见配置为数百秒到 1800 秒）因运营商而异。刷新由协商出的 refresher（uac 或 uas）负责，到期未刷新则双方可发 BYE 释放会话。"],
         tip: "通话固定在某个时长左右断开，是会话定时器刷新失败的典型现象：重点看刷新用的 re-INVITE / UPDATE 是否发出、是否得到 2xx、是否因路由集错误而 481。"
       }
     ]
@@ -266,7 +275,7 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "逐行读一份 VoLTE 语音 Offer",
-        p: ["下面是一份示意的语音 Offer（数值为示例，地址为文档保留地址），主叫同时提供 AMR-WB（两种封装格式）、AMR-NB 和 DTMF 事件："],
+        p: ["VoLTE 语音 Offer 的核心是 m=audio 行及其下的 a=rtpmap / a=fmtp：前者给出接收端口和按优先级排列的负载类型，后者把动态负载类型绑定到 AMR-WB、AMR、telephone-event 等具体编码和参数。", "下面是一份示意的语音 Offer（数值为示例，地址为文档保留地址），主叫同时提供 AMR-WB（两种封装格式）、AMR-NB 和 DTMF 事件："],
         list: [
           "v=0",
           "o=- 1186 1186 IN IP6 2001:db8::10",
@@ -329,7 +338,7 @@ Object.assign(window.LESSONS["ims"], {
         after: ["Answer 里如果编码列表仍有多个，说明 Answer 方都能接受，此时双方实际上可以在这些编码之间切换。为避免歧义，IMS 中常见做法是 Answer 只保留一个语音编码（外加 telephone-event）。"]
       },
       {
-        h: "Offer/Answer 承载在哪些 SIP 消息里",
+        h: "Offer/Answer 承载在哪些 SIP 消息里？",
         table: {
           head: ["场景", "Offer 在", "Answer 在", "说明"],
           rows: [
@@ -341,12 +350,16 @@ Object.assign(window.LESSONS["ims"], {
           ]
         },
         p: [
+          "VoLTE 最常见的是早期 Offer：INVITE 携带 SDP Offer，可靠的 183（或 180、200 OK）携带 Answer；INVITE 不带 SDP 时为延迟 Offer，由 200 OK 带 Offer、ACK 带 Answer。",
           "关键约束：**同一对话中同一时刻只能有一个未完成的 Offer**。若双方几乎同时发出 re-INVITE / UPDATE（称为 glare），收到对方请求的一方回 **491 Request Pending**，双方随机退避后重试（RFC 3261 给出了退避时长规则）。",
           "**不可靠的 1xx 中的 SDP** 不算正式的 Answer（只能视为预览），这也是 IMS 要求 183 用 100rel 可靠传输的原因之一（见 1.4）。"
         ]
       },
       {
         h: "保持、加视频与编解码变更",
+        p: [
+          "SIP 呼叫保持、语音升级视频、视频降回语音和媒体地址变化，都是通过 re-INVITE（或 UPDATE）重新进行一轮 SDP Offer/Answer 来完成的。"
+        ],
         steps: [
           "**呼叫保持**：保持方发 re-INVITE，SDP 中 a=sendonly（只发不收，以便播放保持音乐）或 a=inactive；对端 Answer 为 a=recvonly 或 a=inactive。恢复时再协商为 a=sendrecv（MMTel 中的保持详见 4.4）。",
           "**语音升级视频**：发 re-INVITE，在原 m=audio 之后新增 m=video 行；对方不同意则把 m=video 端口置 0。网络侧还要为视频建立 QCI 2（5G 为 5QI 2）专用承载。",
@@ -357,6 +370,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "常见协商失败与排查",
+        p: [
+          "SDP 协商失败最常表现为 488 / 606、接通无声或单通、首选编码未被选中，根因多出在编码或 fmtp 参数无交集、c= 地址端口或方向属性错误，以及 SBC 等网元改写 SDP。"
+        ],
         table: {
           head: ["现象", "常见原因", "排查方向"],
           rows: [
@@ -378,7 +394,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "扩展协商：Supported、Require 与 option tag",
         p: [
-          "标准 SIP 之上有大量扩展，双方怎么知道对方支持什么？RFC 3261 用 **option tag** 机制：在头域里列出扩展的名字。"
+          "SIP 用 **option tag** 机制（RFC 3261）协商扩展：Supported 声明自己支持哪些扩展，Require 要求对方必须支持，对方不支持时回 420 Bad Extension。",
+          "标准 SIP 之上有大量扩展，option tag 就是写在这些头域里的扩展名字。"
         ],
         table: {
           head: ["头域", "含义", "对方不支持时"],
@@ -404,6 +421,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "身份类头域：P-Preferred-Identity 与 P-Asserted-Identity",
         p: [
+          "**P-Asserted-Identity（PAI）** 是 IMS 网络认证过的用户身份，由主叫侧 P-CSCF 校验后插入；UE 只能用 P-Preferred-Identity 表达希望使用的 IMPU（RFC 3325）。",
           "From 头由用户自填，不可信。IMS 采用 **RFC 3325** 的可信域身份机制："
         ],
         table: {
@@ -421,7 +439,7 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "网络信息与计费类 P- 头",
-        p: ["3GPP 为 IMS 定义了一批 P- 头，原载于 RFC 3455，后被 **RFC 7315** 取代。最常用的几个："],
+        p: ["IMS 网络信息与计费类 P- 头中最常用的是 **P-Access-Network-Info（PANI）** 和 **P-Charging-Vector**：前者携带接入类型和小区信息，后者携带本次会话的计费关联 ID icid-value。", "3GPP 为 IMS 定义了一批 P- 头，原载于 RFC 3455，后被 **RFC 7315** 取代。最常用的几个："],
         table: {
           head: ["头域", "谁添加 / 谁用", "作用"],
           rows: [
@@ -443,7 +461,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "100rel：让临时响应可靠",
         p: [
-          "普通 1xx 不需要确认，在 UDP 上丢了就丢了。但 IMS 的 183 Session Progress 常携带 SDP Answer 和 precondition 状态，丢不起。**RFC 3262（100rel）** 让临时响应可靠传输："
+          "**100rel（RFC 3262）** 让 SIP 临时响应可靠传输：UAS 发带 RSeq 的可靠 1xx 并重传，UAC 用携带 RAck 的 PRACK 确认，IMS 靠它保证携带 SDP 的 183 不丢失。",
+          "普通 1xx 不需要确认，在 UDP 上丢了就丢了，但 IMS 的 183 Session Progress 常携带 SDP Answer 和 precondition 状态，丢不起。具体过程："
         ],
         steps: [
           "UAC 在 INVITE 中带 Supported: 100rel（或 Require: 100rel）。",
@@ -456,9 +475,10 @@ Object.assign(window.LESSONS["ims"], {
         after: ["IR.92 等 Profile 要求 VoLTE 终端支持 100rel。现网中 180 Ringing 是否也可靠发送因网络和终端而异。"]
       },
       {
-        h: "UPDATE 与 precondition：先预留资源、再振铃",
+        h: "UPDATE 与 precondition：为什么要先预留资源、再振铃？",
         p: [
-          "VoLTE 的语音媒体需要 QCI 1（5G 为 5QI 1）专用承载。如果被叫先振铃、用户摘机后才发现某一侧承载没建好，就会出现“接起来没声音”或“振铃后呼叫失败”。**precondition（RFC 3312，RFC 4032 更新）** 解决的就是这个问题：**在双方资源都就绪之前，被叫不提醒用户。**",
+          "**precondition（RFC 3312，RFC 4032 更新）** 是在双方资源都就绪之前被叫不提醒用户的机制，VoLTE 用它保证专用承载建好之后才振铃，避免“接起来没声音”。",
+          "VoLTE 的语音媒体需要 QCI 1（5G 为 5QI 1）专用承载。如果被叫先振铃、用户摘机后才发现某一侧承载没建好，就会出现“接起来没声音”或“振铃后呼叫失败”，precondition 解决的就是这个问题。",
           "precondition 用 SDP 属性表达资源状态。IMS 使用 **segmented（分段）** 模型，每一侧只关心自己的接入段（local）和对方的接入段（remote）："
         ],
         table: {
@@ -504,7 +524,7 @@ Object.assign(window.LESSONS["ims"], {
             ["Feature-Caps（RFC 6809）", "网元声明自身能力，如 ATCF 在 eSRVCC 场景中使用", "5.1"]
           ]
         },
-        p: ["IMS 在 SIP 上叠加了大量规则，全部集中在 **TS 24.229**。初学时不必记住每个头域，但要养成习惯：看到不认识的头，先判断它是 IETF 通用扩展还是 3GPP 专用 P- 头，再查对应 RFC 或 24.229。"]
+        p: ["IMS 在 SIP 上叠加了大量扩展和规则，除前文几类外还有 Security-Client 等安全协商头域、特性标签、P-Asserted-Service、Reason、Feature-Caps 等，全部集中在 **TS 24.229**。", "初学时不必记住每个头域，但要养成习惯：看到不认识的头，先判断它是 IETF 通用扩展还是 3GPP 专用 P- 头，再查对应 RFC 或 24.229。"]
       }
     ]
   }

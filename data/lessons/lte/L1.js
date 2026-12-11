@@ -19,9 +19,10 @@ Object.assign(window.LESSONS["lte"], {
         tip: "记忆窍门：MME 只管信令，从不转发用户数据；S-GW 和 P-GW 只转发数据，承载怎么建由 MME 通过 S11 指挥。这就是 EPC 的控制面与用户面分离。"
       },
       {
-        h: "eNB 做什么",
+        h: "eNB 做什么？",
         p: [
-          "eNB 吸收了 3G 中 NodeB 和大部分 RNC 的功能，是 LTE 里最“忙”的节点。TS 36.300 列出的主要功能包括："
+          "**eNB** 是 E-UTRAN 中唯一的网元，吸收了 3G 中 NodeB 和大部分 RNC 的功能，负责无线资源管理、空口安全、MME 选择、用户面路由、寻呼广播和测量配置。",
+          "eNB 是 LTE 里最“忙”的节点，TS 36.300 列出的主要功能包括："
         ],
         list: [
           "**无线资源管理**：无线承载控制、准入控制、连接态移动性控制（切换决策）、上下行动态调度。",
@@ -35,6 +36,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "EPC 网元速览",
+        p: [
+          "**EPC** 的核心网元包括负责信令控制的 MME、负责用户面转发的 S-GW 和 P-GW，以及存放签约数据的 HSS 和生成策略规则的 PCRF；MME 对应 3G SGSN 的控制面，P-GW 对应 GGSN。"
+        ],
         table: {
           head: ["网元", "主要功能", "类比 3G"],
           rows: [
@@ -49,6 +53,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "接口与协议栈",
+        p: [
+          "LTE 各接口中，需要可靠传输的控制面接口（S1-MME、X2-C、S6a）基于 SCTP，GTP 类接口跑在 UDP 上，用户面接口一律使用 GTP-U 隧道并以 TEID 区分承载。"
+        ],
         table: {
           head: ["接口", "连接", "平面", "协议栈（自上而下）"],
           rows: [
@@ -69,6 +76,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "与 2G/3G 和电路域的互通接口",
+        p: [
+          "EPS 通过 S3、S4、S12 与 2G/3G 分组域互通，通过 SGs 与 MSC/VLR 配合实现 CSFB 和短信，通过 Sv 实现 SRVCC，另用 S13 连接 EIR 校验终端 IMEI。"
+        ],
         table: {
           head: ["接口", "连接", "用途"],
           rows: [
@@ -85,7 +95,8 @@ Object.assign(window.LESSONS["lte"], {
       {
         h: "S1-Flex 与池化组网",
         p: [
-          "R8 允许一个 eNB 同时连接多个 MME 和多个 S-GW，称为 **S1-Flex**。由一组 MME 共同服务的区域叫 **MME Pool Area**，由一组 S-GW 服务的区域叫 **S-GW Service Area**。"
+          "**S1-Flex** 指一个 eNB 同时连接多个 MME 和多个 S-GW 的池化组网方式（R8 引入），带来负荷分担、减少 MME 间重定位、容灾和用户粘连等好处。",
+          "由一组 MME 共同服务的区域叫 **MME Pool Area**，由一组 S-GW 服务的区域叫 **S-GW Service Area**。"
         ],
         list: [
           "**负荷分担**：eNB 按各 MME 声明的相对容量（Relative MME Capacity）为新接入用户选择 MME。",
@@ -95,7 +106,10 @@ Object.assign(window.LESSONS["lte"], {
         ]
       },
       {
-        h: "X2 与 S1：什么时候走哪条",
+        h: "X2 与 S1：什么时候走哪条？",
+        p: [
+          "同一 MME 下的 eNB 间切换在 X2 可用时走 X2，无 X2、X2 不可用、跨 MME 或异系统切换时走 S1；负荷信息、干扰协调和 ANR 邻区信息交互也走 X2。"
+        ],
         table: {
           head: ["场景", "常走接口", "说明"],
           rows: [
@@ -116,6 +130,9 @@ Object.assign(window.LESSONS["lte"], {
     sections: [
       {
         h: "Uu 口协议栈全貌",
+        p: [
+          "**Uu 口协议栈**由 PHY、MAC、RLC、PDCP、RRC 和 NAS 组成，控制面比用户面多 RRC 和 NAS 两层；NAS 在网络侧终结于 MME，其余各层都终结于 eNB。"
+        ],
         table: {
           head: ["层", "控制面", "用户面", "终结点（网络侧）"],
           rows: [
@@ -134,6 +151,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "层 2 三兄弟：PDCP、RLC、MAC",
+        p: [
+          "**层 2** 由 PDCP、RLC、MAC 三个子层组成：PDCP 负责头压缩、加密和完整性保护，RLC 负责分段重组和 AM 模式下的 ARQ 重传，MAC 负责复用、HARQ 和调度。"
+        ],
         table: {
           head: ["子层", "主要功能", "关键点"],
           rows: [
@@ -146,6 +166,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "RLC 三种模式",
+        p: [
+          "**RLC** 有透明（TM）、非确认（UM）、确认（AM）三种模式，只有 AM 通过 ARQ 重传；TM 用于 BCCH、PCCH 和 SRB0，UM 用于 VoLTE 等实时业务，AM 用于 SRB1、SRB2 和普通数据业务。"
+        ],
         table: {
           head: ["模式", "加 RLC 头", "分段 / 级联", "重传", "典型用途"],
           rows: [
@@ -178,6 +201,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "信令无线承载与数据无线承载",
+        p: [
+          "**信令无线承载（SRB）** 承载 RRC 信令及 NAS 消息，分为 SRB0、SRB1、SRB2 三条；**数据无线承载（DRB）** 承载用户数据，由 RRC 重配建立，每个 DRB 对应一个 EPS 承载。"
+        ],
         table: {
           head: ["承载", "逻辑信道", "RLC 模式", "何时建立", "承载内容"],
           rows: [
@@ -190,7 +216,7 @@ Object.assign(window.LESSONS["lte"], {
         tip: "看 RRCConnectionReconfiguration 时重点关注 radioResourceConfigDedicated：srb-ToAddModList、drb-ToAddModList 里的 drb-Identity、eps-BearerIdentity、logicalChannelIdentity 以及 RLC 配置，它们决定了承载怎么建。"
       },
       {
-        h: "端到端承载：EPS 承载是怎么串起来的",
+        h: "端到端承载：EPS 承载是怎么串起来的？",
         p: [
           "LTE 中 QoS 控制的基本粒度是 **EPS 承载**。它不是一根“线”，而是三段一一对应的承载拼接而成："
         ],
@@ -209,6 +235,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "一次下行数据的旅程",
+        p: [
+          "下行 IP 包从 P-GW 经 S5 和 S1-U 两段 GTP-U 隧道到达 eNB，eNB 按 TEID 找到对应的 E-RAB 与 DRB，经 PDCP、RLC、MAC 处理后在 PDSCH 上发给 UE。"
+        ],
         flow: `sequenceDiagram
     participant PGW
     participant SGW
@@ -255,7 +284,8 @@ Object.assign(window.LESSONS["lte"], {
       {
         h: "EARFCN：用一个整数表示频点",
         p: [
-          "LTE 的信道栅格是 **100 kHz**，即载波中心频率必须是 100 kHz 的整数倍。于是用一个整数 **EARFCN**（E-UTRA 绝对无线频率信道号）来表示中心频率，系统消息、测量配置、切换命令中传的都是 EARFCN 而不是频率。"
+          "**EARFCN（E-UTRA 绝对无线频率信道号）** 是用一个整数表示 LTE 载波中心频率的编号，结合 100 kHz 信道栅格和 TS 36.101 中各频段的常数即可换算出实际频率。",
+          "LTE 的信道栅格是 **100 kHz**，即载波中心频率必须是 100 kHz 的整数倍，因此可以用 EARFCN 表示中心频率；系统消息、测量配置、切换命令中传的都是 EARFCN 而不是频率。"
         ],
         list: [
           "下行：**F_DL = F_DL_low + 0.1 × (N_DL − N_Offs-DL)**",
@@ -280,6 +310,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "换算练习",
+        p: [
+          "EARFCN 换算的方法是：下行中心频率 = F_DL_low + 0.1 ×（EARFCN − N_Offs-DL），反算时除了中心频率，整个信道带宽也必须落在频段边界之内。"
+        ],
         table: {
           head: ["已知", "计算过程", "结果（示例）"],
           rows: [
@@ -294,7 +327,10 @@ Object.assign(window.LESSONS["lte"], {
         after: ["反算时注意中心频率要落在频段内，并且整个信道带宽（中心频率 ± 带宽 / 2）也要在频段边界之内，否则这个 EARFCN 对该带宽无效。"]
       },
       {
-        h: "FDD 与 TDD 的对比",
+        h: "FDD 与 TDD 有什么区别？",
+        p: [
+          "**LTE FDD** 使用成对频谱、上下行资源固定对称；**TD-LTE** 使用一段非成对频谱、上下行按配置灵活分配，具备信道互易性，但要求全网严格时间同步。"
+        ],
         table: {
           head: ["对比项", "LTE FDD", "TD-LTE"],
           rows: [
@@ -310,6 +346,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "TDD 特有的同步与干扰问题",
+        p: [
+          "TD-LTE 特有的同步与干扰问题包括基站失步、相邻区域配比不一致、大气波导引起的远端干扰以及与相邻系统共存，前三者都会造成上下行交叉干扰。"
+        ],
         list: [
           "**全网同步**：基站通常靠 GNSS（GPS / 北斗）或 1588v2 获取时间。某站失步后，其下行会落到邻站的上行时段，造成强干扰，这类问题往往表现为一片区域上行底噪抬升。",
           "**配比统一**：同频相邻区域应使用相同的上下行配置和特殊子帧配置，否则同样会发生上下行交叉干扰。",
@@ -356,6 +395,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "用户类标识：IMSI、GUTI、S-TMSI",
+        p: [
+          "**IMSI** 是用户的永久身份，**GUTI** 是 MME 分配的全球唯一临时标识，**S-TMSI** 是由 MMEC 和 M-TMSI 组成的 40 比特短标识；空口上优先使用临时标识，以保护隐私、提高效率。"
+        ],
         table: {
           head: ["标识", "结构", "用途"],
           rows: [
@@ -374,6 +416,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "位置类标识：TAI、ECGI、eNB ID",
+        p: [
+          "**TAI**（MCC + MNC + TAC）标识跟踪区，**ECGI**（MCC + MNC + ECI）全球唯一标识小区，宏站的 28 比特 ECI 由 20 比特 eNB ID 和 8 比特 Cell ID 组成。"
+        ],
         table: {
           head: ["标识", "结构", "说明"],
           rows: [
@@ -415,6 +460,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "空口连接标识：RNTI",
+        p: [
+          "**RNTI** 是 eNB 在空口分配或使用的临时标识，用于对 PDCCH 中 DCI 的 CRC 加扰；连接态 UE 用 C-RNTI 调度，寻呼和系统信息分别用固定的 P-RNTI 和 SI-RNTI。"
+        ],
         table: {
           head: ["RNTI", "用途", "说明"],
           rows: [
@@ -431,6 +479,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "接口上的 UE 标识",
+        p: [
+          "S1 接口用 eNB UE S1AP ID 与 MME UE S1AP ID 这一对标识唯一确定一个 UE 的信令连接，X2 用 X2AP ID，GTP 接口用 TEID 区分隧道，承载用 EBI（取值 5–15）标识。"
+        ],
         table: {
           head: ["标识", "接口", "分配者", "长度"],
           rows: [

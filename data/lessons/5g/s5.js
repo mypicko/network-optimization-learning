@@ -8,6 +8,9 @@ Object.assign(window.LESSONS["5g"], {
     sections: [
       {
         h: "全流程总览",
+        p: [
+          "5G SA 终端从开机到上网要经过小区搜索、系统消息、随机接入、RRC 建立、注册、接入层安全与能力、PDU 会话、上网八个阶段；其中注册只代表入网，PDU 会话建立后才有 IP 地址。"
+        ],
         table: {
           head: ["阶段", "关键消息", "协议 / 接口", "涉及网元", "这一步拿到了什么"],
           rows: [
@@ -28,6 +31,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "完整信令时序",
+        p: [
+          "5G SA 开机信令分两段：随机接入和 RRC 建立后完成注册（含鉴权、NAS 与 RRC 安全模式、能力查询），随后发起 PDU 会话建立，SMF 完成 N4 会话建立和修改后用户面打通。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant gNB
@@ -57,7 +63,10 @@ Object.assign(window.LESSONS["5g"], {
     Note over UE,UPF: 用户面打通，开始上网`
       },
       {
-        h: "在日志里怎么找到每一步",
+        h: "在日志里怎么找到每一步？",
+        p: [
+          "开机流程的每一步可在终端侧日志、基站侧信令跟踪和核心网侧抓包中找到，建议以 RRCSetupRequest 为起点、第一个用户面数据包为终点记录时间戳，形成端到端时间线。"
+        ],
         list: [
           "**终端侧日志**（路测或终端抓取工具）：能看到空口的 RRC 消息和解密后的 NAS 消息，以及物理层测量（RSRP、SINR）和调度信息。",
           "**基站侧信令跟踪**：能看到 RRC、NGAP、XnAP 消息，适合多用户问题。",
@@ -79,6 +88,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "常见卡点与对应的排查方向",
+        p: [
+          "“上不了网”通常卡在五处：搜不到 5G 小区、随机接入失败、注册被拒、注册成功但没有 IP、有 IP 但打不开网页，定界时按从下往上、从近到远的顺序逐层确认。"
+        ],
         table: {
           head: ["卡在哪一步", "常见原因", "排查方向"],
           rows: [
@@ -113,7 +125,10 @@ Object.assign(window.LESSONS["5g"], {
         tip: "跨接口关联最常用的“钥匙”：空口到 N2 用 RRC 与 NGAP 消息的时间和 RAN UE NGAP ID；N2 到 SBI 用 SUPI 或 GUTI；N2 到 N4 用 TEID 和 PDU Session ID。"
       },
       {
-        h: "和 LTE 开机流程的差异",
+        h: "和 LTE 开机流程有什么差异？",
+        p: [
+          "5G SA 与 LTE 开机流程最大的区别是注册和 PDU 会话分离、需要两步才能上网，此外还有 SUCI 身份保护、归属网络参与鉴权、按需系统消息和 HTTP/2 服务化调用等差异。"
+        ],
         table: {
           head: ["方面", "LTE（见 LTE 路线 4.2）", "5G SA"],
           rows: [
@@ -134,15 +149,19 @@ Object.assign(window.LESSONS["5g"], {
   "s5-paging": {
     sections: [
       {
-        h: "为什么需要寻呼",
+        h: "为什么需要寻呼？",
         p: [
-          "终端进入空闲态（CM-IDLE）后，核心网只知道它在 **TAI 列表**中的某个跟踪区内，不知道具体在哪个小区。有下行数据或来电时，必须在整个 TAI 列表范围内“喊一声”，这就是**寻呼**。终端听到后发起**服务请求**，重新建立连接。",
+          "**寻呼**是网络在 TAI 列表范围内通知空闲态终端有下行数据或来电的过程，终端听到后发起**服务请求**重新建立连接。",
+          "终端进入空闲态（CM-IDLE）后，核心网只知道它在 **TAI 列表**中的某个跟踪区内，不知道具体在哪个小区。有下行数据或来电时，必须在整个 TAI 列表范围内“喊一声”。",
           "要分清两套状态：**CM 状态**（CM-IDLE / CM-CONNECTED）是终端与 AMF 之间的 NAS 信令连接状态，**RRC 状态**是空口状态。RRC_IDLE 对应 CM-IDLE，由核心网寻呼；RRC_INACTIVE 时终端在 AMF 看来仍是 CM-CONNECTED，由基站做 RAN 寻呼。",
           "核心网寻呼在空口上用 **5G-S-TMSI** 标识终端，不用永久身份 SUPI，避免在广播信道上暴露用户身份。这一点和 LTE 用 S-TMSI 寻呼是一样的，LTE 的 TAU、寻呼与服务请求详见 LTE 路线 4.4。"
         ]
       },
       {
         h: "网络发起的服务请求",
+        p: [
+          "**网络发起的服务请求**由下行数据触发：UPF 缓存数据并通知 SMF，AMF 在 TAI 列表内寻呼，终端响应后发 Service Request，网络恢复 DRB 和用户面隧道后转发缓存数据。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant gNB
@@ -166,6 +185,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "寻呼时机：终端什么时候醒来听",
+        p: [
+          "空闲态终端按 DRX 周期醒来，只在由 5G-S-TMSI、DRX 周期和小区配置算出的寻呼帧（PF）中的寻呼时机（PO）监听寻呼（TS 38.304）。"
+        ],
         list: [
           "空闲态终端按 **DRX 周期**（如 32、64、128、256 个无线帧）周期性醒来，只在自己的**寻呼帧（PF）**中的**寻呼时机（PO）**监听 PDCCH。",
           "PF 和 PO 由终端标识（5G-S-TMSI 取模）、DRX 周期和小区配置算出，网络和终端算出来一致，所以网络知道什么时候发寻呼终端能听到。",
@@ -181,13 +203,17 @@ Object.assign(window.LESSONS["5g"], {
       {
         h: "INACTIVE 态的 RAN 寻呼",
         p: [
-          "INACTIVE 态终端在核心网看来是“连接”的，下行数据直接送到保存其上下文的**锚点基站**。锚点基站在 **RAN 通知区（RNA）**内发起 RAN 寻呼（经 Xn 通知区内其他基站），用 I-RNTI 识别终端。终端听到后发 RRCResumeRequest 恢复连接，全程不需要核心网参与。",
+          "**RAN 寻呼**是 INACTIVE 态终端的寻呼方式：由保存终端上下文的锚点基站在 RAN 通知区（RNA）内发起，用 I-RNTI 识别终端，全程不需要核心网参与。",
+          "INACTIVE 态终端在核心网看来是“连接”的，下行数据直接送到保存其上下文的**锚点基站**。锚点基站经 Xn 通知 **RAN 通知区（RNA）**内其他基站一起寻呼，终端听到后发 RRCResumeRequest 恢复连接。",
           "INACTIVE 终端也要做位置更新：移出 RNA 时，或周期性 RNA 更新定时器（T380）到期时，发起 RNA 更新（RRCResumeRequest 中原因值为 rna-Update）。如果 RAN 寻呼一直没有响应，常见处理是锚点基站释放终端上下文并通知 AMF，终端转为 CM-IDLE，之后由核心网寻呼兜底。",
           "RAN 寻呼的好处是快且省核心网信令，代价是锚点基站要保存大量终端上下文，RNA 配得太大又会让 RAN 寻呼覆盖过多基站，所以 RNA 规划和跟踪区规划一样需要权衡。"
         ]
       },
       {
         h: "跟踪区规划的权衡",
+        p: [
+          "跟踪区（TAI 列表）规划是在注册更新信令、终端耗电和寻呼负荷之间权衡：范围大则更新少、耗电低但寻呼负荷高，范围小则相反。"
+        ],
         table: {
           head: ["", "TAI 列表 / 跟踪区大", "TAI 列表 / 跟踪区小"],
           rows: [
@@ -202,6 +228,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "和 LTE 寻呼的差异",
+        p: [
+          "5G SA 寻呼与 LTE 的主要差异是：INACTIVE 态由锚点 gNB 做 RAN 寻呼、空口寻呼按 SSB 波束逐个发送，并新增了 MICO 模式等省电手段。"
+        ],
         table: {
           head: ["方面", "LTE", "5G SA"],
           rows: [
@@ -215,7 +244,10 @@ Object.assign(window.LESSONS["5g"], {
         after: ["**MICO 模式**（仅终端发起连接）是 5G 新增的省电手段：终端在注册时申请，网络同意后不再对它寻呼，终端只在自己有数据要发或周期注册时才连网，适合只上报不接收的物联网设备。排查“被叫找不到”时要确认终端是否处于 MICO 模式。"]
       },
       {
-        h: "寻呼问题怎么排查",
+        h: "寻呼问题怎么排查？",
+        p: [
+          "寻呼问题按现象定界：整体成功率低多与 TAI 列表过大、寻呼拥塞和弱覆盖有关，跟踪区边界失败集中多因注册更新未完成，个别终端长期找不到要查 MICO 模式和注册状态。"
+        ],
         table: {
           head: ["现象", "可能原因", "看什么"],
           rows: [
@@ -236,6 +268,9 @@ Object.assign(window.LESSONS["5g"], {
     sections: [
       {
         h: "5G 语音的几种方案",
+        p: [
+          "5G 语音有三种方案：NSA 下直接用 VoLTE，SA 下用 EPS Fallback 回落 4G 走 VoLTE，或用 VoNR 直接在 5G 上通话；三者的语音都由 IMS 处理。"
+        ],
         table: {
           head: ["方案", "组网", "过程", "现状"],
           rows: [
@@ -249,6 +284,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "IMS 架构",
+        p: [
+          "**IMS** 是处理 5G 语音的业务网络，主要网元有 P-CSCF、I-CSCF、S-CSCF、HSS / UDM、TAS 和 SBC，其中 S-CSCF 是注册和会话控制核心。"
+        ],
         table: {
           head: ["网元", "作用"],
           rows: [
@@ -264,6 +302,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "VoNR 呼叫流程",
+        p: [
+          "**VoNR** 呼叫由 SIP INVITE 发起，IMS 经 PCF 触发建立 5QI 1 语音 QoS 流，主被叫资源都建好后被叫才振铃，接听后 RTP 语音在 5QI 1 上传输。"
+        ],
         flow: `sequenceDiagram
     participant UE as 主叫终端
     participant NG as gNB / 5GC
@@ -285,7 +326,10 @@ Object.assign(window.LESSONS["5g"], {
         ]
       },
       {
-        h: "EPS Fallback 怎么回落",
+        h: "EPS Fallback 怎么回落？",
+        p: [
+          "**EPS Fallback** 是 SA 终端通话时，基站拒绝 5QI 1 语音 QoS 流并把终端切换或重定向到 LTE，在 4G 上建立 QCI 1 专用承载、用 VoLTE 完成呼叫的方案。"
+        ],
         steps: [
           "呼叫建立时，IMS 触发网络为终端建立 5QI 1 的语音 QoS 流。",
           "基站收到这个请求后，如果配置为 EPS Fallback，就拒绝该 QoS 流（原因是“IMS 语音触发了 EPS 回落”），并发起到 LTE 的切换或重定向。",
@@ -296,7 +340,10 @@ Object.assign(window.LESSONS["5g"], {
         tip: "EPS Fallback 的接续时延比 VoLTE 多出“5G 测量 4G + 跨系统切换或重定向 + 4G 跟踪区更新 + 建 QCI 1 承载”这几段。现网优化常从三处入手：基站提前配好 4G 测量或直接盲切到合适的 4G 频点；保证 N26 可用以走切换；确保回落目标 4G 小区 VoLTE 正常。回落失败或回落后掉话，往往是 4G 侧问题。"
       },
       {
-        h: "两种方案对比",
+        h: "EPS Fallback 和 VoNR 有什么区别？",
+        p: [
+          "与 EPS Fallback 相比，VoNR 接续时延更短、通话中数据业务保持在 5G，但要求 5G 连续覆盖、语音优化和终端支持 VoNR。"
+        ],
         table: {
           head: ["", "EPS Fallback", "VoNR"],
           rows: [
@@ -309,6 +356,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "语音质量指标",
+        p: [
+          "衡量 5G 语音质量的常用指标是接通率、接续时延、掉话率和 MOS，另外要关注单通、吞字等现象。"
+        ],
         list: [
           "**接通率**：呼叫成功建立的比例。",
           "**接续时延**：从拨号到听到回铃音的时间。",
@@ -320,6 +370,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "VoNR 的网络侧关键配置",
+        p: [
+          "VoNR 网络侧的关键配置是：语音用 5QI 1 GBR 流、IMS 信令用 5QI 5 高优先级流，语音 DRB 采用 RLC UM 和 ROHC 头压缩，并做上行覆盖增强。"
+        ],
         table: {
           head: ["配置项", "常见做法", "为什么"],
           rows: [
@@ -335,6 +388,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "语音问题排查思路",
+        p: [
+          "语音问题的定界思路是按现象把失败归到 IMS 注册、SIP 会话、5QI 1 建立、EPS Fallback、被叫寻呼或 RTP 传输中的某一段，再查对应信息。"
+        ],
         table: {
           head: ["现象", "先定界到哪一段", "常看的信息"],
           rows: [

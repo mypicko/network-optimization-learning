@@ -20,6 +20,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "核心网元职责",
+        p: [
+          "EPC 核心网元分工明确：**MME** 只管信令、鉴权和移动性，**SGW** 是用户面移动锚点，**PGW** 负责 IP 分配、策略执行和计费并连接外部网络，**HSS** 存签约，**PCRF** 做策略决策。"
+        ],
         table: {
           head: ["网元", "主要职责", "不负责 / 易混点"],
           rows: [
@@ -34,6 +37,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "主要接口与协议",
+        p: [
+          "EPC 接口上主要跑三类协议：用户面隧道用 **GTP-U**，会话与承载管理用 **GTPv2-C**，与 HSS、PCRF、EIR 交互用 **Diameter**；此外 S1-MME 用 S1AP、SGs 用 SGsAP，均承载在 SCTP 上。"
+        ],
         table: {
           head: ["接口", "两端", "协议（传输）", "作用"],
           rows: [
@@ -70,6 +76,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "MME 池与网元选择",
+        p: [
+          "**MME 池（S1-flex）** 让一个 eNB 同时连接池内多台 MME，实现负荷分担和容灾；SGW、PGW 则由 MME 通过 DNS 选择：按 TAI 查 SGW，按 APN-FQDN 查 PGW（TS 29.303）。"
+        ],
         list: [
           "**MME 池（S1-flex）**：一个 eNB 可同时连接池内多台 MME，实现负荷分担和容灾。池由 MMEGI 标识，池内每台 MME 由 MMEC 标识。",
           "**GUTI = GUMMEI + M-TMSI**，GUMMEI = MCC + MNC + MMEGI + MMEC（标识详解见 1.4）。终端在 RRC 建立时带上 S-TMSI（MMEC + M-TMSI）或 GUMMEI，eNB 的 **NNSF** 据此把 NAS 消息路由回原 MME。",
@@ -105,7 +114,8 @@ Object.assign(window.LESSONS["lte"], {
       {
         h: "三层状态：EMM、ECM、RRC",
         p: [
-          "理解附着前先分清三组状态。它们分别在不同层次描述终端，组合起来才能完整描述终端“在网上的样子”。"
+          "LTE 终端的状态由三组状态机共同描述：**EMM** 表示是否已在网络注册，**ECM** 表示 UE 与 MME 之间是否有 NAS 信令连接，**RRC** 表示 UE 与 eNB 之间是否有 RRC 连接。",
+          "理解附着前先分清这三组状态，它们组合起来才能完整描述终端“在网上的样子”。"
         ],
         table: {
           head: ["状态机", "取值", "含义", "维护者"],
@@ -123,6 +133,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "附着的类型与触发",
+        p: [
+          "LTE 附着分三种：**EPS attach** 只注册 EPS 业务，**联合 EPS/IMSI 附着**同时在 CS 域登记以支持 CSFB 和 SMS over SGs，**紧急附着**仅用于紧急业务接入。"
+        ],
         table: {
           head: ["附着类型（Attach type）", "用途"],
           rows: [
@@ -137,6 +150,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "附着全流程逐步解读",
+        p: [
+          "**附着（Attach）** 是终端在 EPC 注册的过程，依次完成 RRC 建立、身份获取、鉴权与 NAS 安全、HSS 位置更新、创建会话和建立无线侧承载，最后以 Modify Bearer 打通下行用户面。"
+        ],
         steps: [
           "**RRC 建立**：随机接入和 RRC 连接建立（见 3.2），建立原因通常为 mo-Signalling；Attach Request 放在 RRCConnectionSetupComplete 中。",
           "**eNB 选择 MME**：通过 NNSF 选择 MME，发送 S1AP Initial UE Message，并附上 TAI、ECGI。",
@@ -155,6 +171,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "附着时序图",
+        p: [
+          "附着时序涉及 UE、eNB、MME、HSS、SGW、PGW、PCRF 七个节点，主干是鉴权与安全、位置更新、创建会话、初始上下文建立四段，最后由 Modify Bearer 打通下行。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant eNB
@@ -186,7 +205,10 @@ Object.assign(window.LESSONS["lte"], {
         after: ["图中省略了身份获取、旧 MME 交互、ESM 信息请求、AS 安全模式等可选或嵌套步骤，以文字步骤为准。"]
       },
       {
-        h: "Attach Accept 下发了什么",
+        h: "Attach Accept 下发了什么？",
+        p: [
+          "**Attach Accept** 是 MME 接受附着的应答，下发新 GUTI、TAI 列表、周期 TAU 定时器 T3412、网络能力指示（如 IMS VoPS），并在 ESM 容器中捎带默认承载激活请求。"
+        ],
         table: {
           head: ["信元", "作用"],
           rows: [
@@ -247,7 +269,10 @@ Object.assign(window.LESSONS["lte"], {
         ]
       },
       {
-        h: "默认承载与专用承载",
+        h: "默认承载和专用承载有什么区别？",
+        p: [
+          "**默认承载**在建立 PDN 连接时建立，一定是 Non-GBR，可以不带 TFT，与 PDN 连接同生共死；**专用承载**按需建立，可为 GBR 或 Non-GBR，必须带 TFT，可单独修改和释放。"
+        ],
         table: {
           head: ["对比项", "默认承载", "专用承载"],
           rows: [
@@ -262,6 +287,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "QoS 参数及执行位置",
+        p: [
+          "EPS 承载级 QoS 由 **QCI、ARP、GBR / MBR** 描述，聚合级速率由 **APN-AMBR** 和 **UE-AMBR** 限制；其中 ARP 只用于准入和拥塞抢占，不影响调度。"
+        ],
         table: {
           head: ["参数", "粒度", "含义", "执行者"],
           rows: [
@@ -276,6 +304,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "标准 QCI 表（TS 23.203 Table 6.1.7）",
+        p: [
+          "**QCI** 是指向一组标准化转发特性的标量索引，TS 23.203 Table 6.1.7 为每个 QCI 规定资源类型、优先级、包时延预算和丢包率，如 QCI 1 用于 VoLTE 语音、QCI 5 用于 IMS 信令。"
+        ],
         table: {
           head: ["QCI", "资源类型", "优先级", "包时延预算", "丢包率", "典型业务"],
           rows: [
@@ -312,6 +343,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "专用承载建立流程（网络发起）",
+        p: [
+          "网络发起的专用承载建立由 PCRF 经 Gx RAR 下发 PCC 规则触发，Create Bearer Request 经 PGW → SGW → MME 逐跳传递，MME 分配 EBI、eNB 准入并新建 DRB，终端确认后逐跳回 Create Bearer Response。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant ENB as eNB
@@ -366,6 +400,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "TAU 的触发与类型",
+        p: [
+          "**TAU（跟踪区更新）** 最常见的触发是终端进入不在 TAI 列表中的跟踪区，其次是周期 TAU 定时器 T3412 到期；从 2G/3G 返回、终端能力或参数变化等也会触发。"
+        ],
         list: [
           "进入一个不在 TAI 列表中的 TA（最常见）。",
           "周期 TAU 定时器 **T3412** 到期（默认 54 分钟，网络在 Attach / TAU Accept 中下发实际值）。",
@@ -412,6 +449,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "可达性管理：定时器链",
+        p: [
+          "MME 用一条定时器链管理空闲终端的可达性：终端按 **T3412** 做周期 TAU，MME 的移动可达定时器超时后停止寻呼该终端，隐式分离定时器再超时则隐式分离终端。"
+        ],
         table: {
           head: ["定时器", "位置", "作用"],
           rows: [
@@ -425,6 +465,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "寻呼与网络触发的服务请求",
+        p: [
+          "空闲态终端有下行数据时，SGW 缓存数据并发 **DDN** 通知 MME，MME 在 TAI 列表内寻呼，终端以 NAS **Service Request** 响应，承载恢复后 SGW 下发缓存数据。"
+        ],
         steps: [
           "**下行数据到达**：终端处于 ECM-IDLE，SGW 上没有 S1-U 下行隧道，SGW 缓存数据并向 MME 发 Downlink Data Notification（DDN）。",
           "**MME 确认并寻呼**：MME 回 DDN Ack，向 TAI 列表内的 eNB 发 S1AP Paging，携带终端的 S-TMSI（异常恢复时用 IMSI）、TAI 列表、UE 寻呼标识等。寻呼范围与重发策略（先最近 eNB 再扩大范围等）是常见的厂家优化，因厂家而异。",
@@ -458,6 +501,7 @@ Object.assign(window.LESSONS["lte"], {
     ENB-->>MME: Initial Context Setup Response（eNB 下行 TEID）
     MME->>SGW: Modify Bearer Request（下行路径恢复）`,
         p: [
+          "**S1 释放**由 eNB 在用户不活动定时器超时后发起，释放 S1 连接、RRC 连接和 SGW 中的 eNB 下行 TEID，终端进入 ECM-IDLE；之后有上行数据时由终端发起 Service Request 恢复连接。",
           "终端在空闲态有上行数据时，发起 Service Request（RRC 建立原因 mo-Data），后续流程与上面第 5–6 步相同。Service Request 是一条很短的 NAS 消息，只包含 KSI、序列号和短 MAC，用于让 MME 确认身份。"
         ],
         steps: [
@@ -481,7 +525,10 @@ Object.assign(window.LESSONS["lte"], {
   "lte-security": {
     sections: [
       {
-        h: "EPS 安全要解决什么",
+        h: "EPS 安全要解决什么？",
+        p: [
+          "EPS 安全要实现五个目标：双向鉴权、密钥协商、NAS 与 RRC 信令保护、空口用户面加密，以及通过 SN id 把密钥绑定到服务网络。"
+        ],
         list: [
           "**双向鉴权**：网络确认终端是合法用户，终端也确认网络持有归属网络授权（防伪基站冒充核心网）。",
           "**密钥协商**：鉴权的同时推导出会话密钥，根密钥 K 永不离开 USIM 和 AuC。",
@@ -492,6 +539,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "EPS-AKA 流程",
+        p: [
+          "**EPS-AKA** 是 LTE 的双向鉴权与密钥协商流程：MME 从 HSS 取鉴权向量（RAND、XRES、AUTN、KASME），终端用 AUTN 验证网络并回 RES 供 MME 比对，双方同时得到 KASME。"
+        ],
         steps: [
           "**取鉴权向量**：MME 向 HSS 发 Authentication Information Request（IMSI、服务网络标识）。HSS / AuC 用 K 和 SQN 生成 EPS 鉴权向量：**RAND、XRES、AUTN、KASME**，在 Authentication Information Answer 中返回（可一次返回多组）。",
           "**下发挑战**：MME 选一组向量，发 Authentication Request（RAND、AUTN、KSIASME）。KSIASME 是 3 比特的密钥集标识，后续用来指代这个 KASME。",
@@ -515,6 +565,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "鉴权失败的几种情况",
+        p: [
+          "EPS 鉴权失败分两个方向：终端不认可网络时回 **Authentication Failure**（#20 MAC 失败、#21 同步失败、#26 非 EPS 向量），网络不认可终端时发 **Authentication Reject**。"
+        ],
         table: {
           head: ["消息 / 原因值", "含义", "后续处理"],
           rows: [
@@ -528,6 +581,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "密钥层次",
+        p: [
+          "EPS 密钥自上而下分层推导：根密钥 **K** → CK / IK → **KASME** → NAS 密钥与 **KeNB** → RRC 和用户面密钥，K 始终不离开 USIM 和 AuC。"
+        ],
         table: {
           head: ["密钥", "从哪来", "用途"],
           rows: [
@@ -546,7 +602,10 @@ Object.assign(window.LESSONS["lte"], {
         ]
       },
       {
-        h: "NAS 与 AS 两层安全模式",
+        h: "NAS 与 AS 两层安全模式有什么区别？",
+        p: [
+          "**NAS 安全模式**由 MME 发起，保护 UE 与 MME 之间的 NAS 信令；**AS 安全模式**由 eNB 发起，保护 RRC 信令和用户面；前者在 Attach Accept 之前，后者在建立 DRB 之前。"
+        ],
         table: {
           head: ["对比", "NAS Security Mode Command", "AS Security Mode Command"],
           rows: [
@@ -564,6 +623,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "加密与完整性算法",
+        p: [
+          "LTE 定义了基于 **SNOW 3G、AES、ZUC** 的三组加密（EEA1–3）与完整性（EIA1–3）算法，另有空算法 EEA0 / EIA0，其中 EIA0 只允许用于未鉴权的紧急呼叫。"
+        ],
         table: {
           head: ["加密", "完整性", "底层算法"],
           rows: [
@@ -583,13 +645,17 @@ Object.assign(window.LESSONS["lte"], {
   "lte-pcc": {
     sections: [
       {
-        h: "为什么需要 PCC",
+        h: "为什么需要 PCC？",
         p: [
-          "签约只能描述“这个用户默认能用什么”，而现实中需要按业务、时段、用量、网络状态动态调整：VoLTE 通话时临时给语音建 GBR 承载；流量包用完后限速；定向流量免费。**PCC（Policy and Charging Control）**把“策略决策”和“策略执行”分开，并把 QoS 与计费统一起来。"
+          "**PCC（策略与计费控制）** 用于按业务、时段、用量和网络状态动态调整 QoS 与计费，核心是把策略决策和策略执行分开。",
+          "签约只能描述“这个用户默认能用什么”，而现实中需要按业务、时段、用量、网络状态动态调整：VoLTE 通话时临时给语音建 GBR 承载；流量包用完后限速；定向流量免费。**PCC（Policy and Charging Control）**在分离决策与执行的同时，还把 QoS 与计费统一起来。"
         ]
       },
       {
         h: "PCC 功能实体",
+        p: [
+          "PCC 架构以 **PCRF** 为策略决策中心、PGW 内的 **PCEF** 为执行点，AF 提供业务会话信息，SPR / UDR 存策略签约，OCS 和 OFCS 分别负责在线和离线计费。"
+        ],
         table: {
           head: ["实体", "部署位置", "职责"],
           rows: [
@@ -606,6 +672,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "接口与主要消息",
+        p: [
+          "PCC 的主要接口是 **Gx**（PCEF–PCRF，取策略与推送规则）、**Rx**（AF–PCRF，提供业务信息）、**Gy**（PCEF–OCS，在线计费）和 **Gz**（PCEF–OFCS，离线计费），其中 Gx、Rx、Gy 均基于 Diameter。"
+        ],
         table: {
           head: ["接口", "两端", "主要消息", "作用"],
           rows: [
@@ -620,6 +689,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "PCC 规则的组成",
+        p: [
+          "**PCC 规则**由规则名、SDF 模板、优先级、QoS 参数、门控状态、计费参数和用量监控键组成，按下发方式分为动态、预定义和静态三种。"
+        ],
         table: {
           head: ["组成", "说明"],
           rows: [
@@ -641,6 +713,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "VoLTE 呼叫中的 PCC 链路",
+        p: [
+          "VoLTE 呼叫中，P-CSCF 作为 AF 经 **Rx** 把媒体信息交给 PCRF，PCRF 经 **Gx** 向 PGW 安装 QCI 1 动态规则，PGW 再发起语音专用承载建立。"
+        ],
         steps: [
           "主被叫经 IMS 完成 SIP / SDP 协商，P-CSCF 得到媒体类型、带宽、IP 和端口。",
           "P-CSCF 作为 AF 向 PCRF 发 **Rx AAR**，携带媒体组件描述。",
@@ -669,7 +744,10 @@ Object.assign(window.LESSONS["lte"], {
         tip: "VoLTE 呼叫建立失败而 SIP 一切正常时，顺着 Rx AAR → Gx RAR → Create Bearer 往下查，看是哪一跳回了错误。"
       },
       {
-        h: "在线与离线计费",
+        h: "在线计费和离线计费有什么区别？",
+        p: [
+          "**在线计费**在业务使用前申请配额、使用中实时扣减，配额不足可实时阻断、限速或重定向；**离线计费**在业务使用后生成话单、事后出账，不影响业务进行。"
+        ],
         table: {
           head: ["对比", "在线计费（Gy / OCS）", "离线计费（Gz / OFCS）"],
           rows: [

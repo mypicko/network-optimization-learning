@@ -8,6 +8,9 @@ Object.assign(window.LESSONS["5g"], {
     sections: [
       {
         h: "协议栈全景",
+        p: [
+          "**NR 协议栈**分为用户面和控制面：用户面自下而上为 PHY、MAC、RLC、PDCP、SDAP，控制面在 PDCP 之上是 RRC 和 NAS；CU 与 DU 的分界在 PDCP 和 RLC 之间。"
+        ],
         table: {
           head: ["层", "用户面", "控制面", "终结点"],
           rows: [
@@ -24,6 +27,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "SDAP：5G 新增的一层",
+        p: [
+          "**SDAP** 是 5G 用户面新增的一层，负责把核心网的 QoS 流（以 QFI 标识）映射到空口 DRB，只在接入 5GC 时存在。"
+        ],
         list: [
           "把核心网下来的 **QoS 流**（以 QFI 标识）映射到空口的 **DRB**，映射关系由基站决定，可以多个 QoS 流共用一个 DRB。",
           "在空口数据包头中标记 QFI，支持**反射式 QoS**：终端根据下行包的 QFI 自动推导上行该怎么映射，减少信令。",
@@ -32,6 +38,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "PDCP：安全和可靠性",
+        p: [
+          "**PDCP** 负责空口的安全和可靠性：加密与完整性保护、ROHC 头压缩、重排序与去重、包复制，以及双连接时的分离承载路由。"
+        ],
         list: [
           "**加密与完整性保护**：信令（SRB）必须做完整性保护；用户面（DRB）的完整性保护是 5G 新增的可选能力，防止数据被篡改。",
           "**头压缩（ROHC）**：VoNR 这类小包业务中，IP/UDP/RTP 头比语音负载还大，压缩后大幅节省空口资源。",
@@ -42,6 +51,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "RLC：三种模式",
+        p: [
+          "**RLC** 有三种模式：透明模式（TM）和非确认模式（UM）不重传，确认模式（AM）通过 ARQ 重传，分别用于广播寻呼等、时延敏感业务，以及信令和大多数数据业务。"
+        ],
         table: {
           head: ["模式", "是否重传", "用于"],
           rows: [
@@ -54,6 +66,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "MAC：调度和复用",
+        p: [
+          "**MAC** 层负责把多个逻辑信道的数据复用到传输块、做调度和 HARQ 重传，承载 BSR、PHR 等 MAC CE，并完成调度请求、随机接入和 DRX 等过程。"
+        ],
         list: [
           "把多个逻辑信道的数据**复用**到一个传输块，按逻辑信道优先级（LCP）分配资源。",
           "**HARQ** 重传（见 2.4）。",
@@ -63,6 +78,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "三类信道与无线承载",
+        p: [
+          "NR 的数据从**逻辑信道**映射到**传输信道**，再映射到**物理信道**发出；信令走信令无线承载 SRB0–SRB3，用户数据走 DRB。"
+        ],
         table: {
           head: ["逻辑信道", "传输信道", "物理信道", "内容"],
           rows: [
@@ -77,6 +95,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "一个下行 IP 包在基站内的旅程",
+        p: [
+          "下行 IP 包在基站内依次经过 SDAP、PDCP、RLC、MAC 和物理层处理，最终在 PDSCH 上发给终端，终端侧按逆序处理。"
+        ],
         steps: [
           "UPF 经 N3 隧道送来带 QFI 标记的 IP 包。",
           "SDAP 根据 QFI 选择 DRB，加 SDAP 头。",
@@ -87,7 +108,10 @@ Object.assign(window.LESSONS["5g"], {
         ]
       },
       {
-        h: "与 LTE 层二的对比",
+        h: "NR 层二和 LTE 有什么区别？",
+        p: [
+          "NR 层二相比 LTE 的主要变化是：新增 SDAP、重排序从 RLC 移到 PDCP、取消 RLC 串接、MAC 子头与数据交织，后几项共同构成 NR 层二低时延的基础。"
+        ],
         table: {
           head: ["对比项", "LTE", "NR"],
           rows: [
@@ -106,7 +130,10 @@ Object.assign(window.LESSONS["5g"], {
         ]
       },
       {
-        h: "现网怎么看：RRCReconfiguration 中的层二参数",
+        h: "现网怎么在 RRCReconfiguration 中查看层二参数？",
+        p: [
+          "SDAP 映射、PDCP 序号长度与 t-Reordering、RLC AM 重传参数、MAC 逻辑信道优先级等层二参数，都可以在 RRCReconfiguration 的对应字段中查到。"
+        ],
         table: {
           head: ["参数（示例字段）", "所在层", "含义与调整影响"],
           rows: [
@@ -122,6 +149,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "层二常见坑与排查思路",
+        p: [
+          "层二问题常出在 RLC 最大重传、t-Reordering 设置、上行调度和 VoNR 承载配置几处，排查时应先对照 RRCReconfiguration 确认每个承载的模式和参数。"
+        ],
         list: [
           "**RLC 达到最大重传次数**：会触发无线链路失败，终端随后发起 RRC 重建。若重建原因集中为此类，说明上行或下行覆盖存在长时间的“半通不通”，应从覆盖和干扰入手，而不只是调大 maxRetxThreshold。",
           "**t-Reordering 设置不当**：设置过短时，迟到的包被当作丢失，TCP 会误判拥塞而降速，表现为空口很好但下载速率上不去。",
@@ -138,6 +168,9 @@ Object.assign(window.LESSONS["5g"], {
     sections: [
       {
         h: "三种 RRC 状态",
+        p: [
+          "NR 定义了三种 RRC 状态：**RRC_IDLE**、**RRC_INACTIVE** 和 **RRC_CONNECTED**，区别在于基站是否保留终端上下文、位置管理粒度、移动方式和功耗。"
+        ],
         flow: `stateDiagram-v2
     IDLE: RRC_IDLE 空闲态
     CONN: RRC_CONNECTED 连接态
@@ -160,8 +193,9 @@ Object.assign(window.LESSONS["5g"], {
         }
       },
       {
-        h: "为什么要有 INACTIVE 态",
+        h: "为什么要有 INACTIVE 态？",
         p: [
+          "**RRC_INACTIVE** 态是为智能手机“一阵一阵”的小包业务设计的，用来同时避免每次从 IDLE 重新建立连接的信令开销和时延，以及一直保持连接态的耗电。",
           "智能手机的数据往往是“一阵一阵”的：微信消息、心跳包。如果每次都从 IDLE 重新走 RRC 建立 + 核心网服务请求，信令开销和时延都很大；一直保持 CONNECTED 又太耗电。",
           "INACTIVE 是折中：基站释放空口资源，让终端像空闲态一样省电，但保留终端上下文和 N2 连接。有数据时用 **RRCResume** 三条消息即可恢复，不需要和核心网交互。",
           "终端在 INACTIVE 态下移动，只要不离开 **RAN 通知区（RNA）** 就不用通知网络；离开 RNA 或周期定时器到期时做一次 RNA 更新。R17 还引入了**小数据传输（SDT）**：少量数据在 INACTIVE 态直接发，连恢复都省了。"
@@ -171,12 +205,16 @@ Object.assign(window.LESSONS["5g"], {
       {
         h: "RRC 状态与核心网状态的对应",
         p: [
+          "RRC_IDLE 对应核心网的 CM-IDLE，RRC_INACTIVE 和 RRC_CONNECTED 都对应 CM-CONNECTED，因此 INACTIVE 态的终端在核心网看来仍是连接的。",
           "核心网有两套状态：**RM（注册管理）** 状态表示终端是否已注册（RM-REGISTERED / RM-DEREGISTERED）；**CM（连接管理）** 状态表示终端与 AMF 之间是否有 NAS 信令连接（CM-IDLE / CM-CONNECTED）。",
           "对应关系：RRC_IDLE ↔ CM-IDLE；RRC_INACTIVE 和 RRC_CONNECTED ↔ CM-CONNECTED。所以 INACTIVE 态的终端，在核心网看来仍是“连接”的，来了下行数据核心网直接发给基站，由基站负责在 RNA 内寻呼。"
         ]
       },
       {
         h: "主要 RRC 过程",
+        p: [
+          "NR 的主要 RRC 过程包括连接建立、连接恢复、重配置、连接释放、连接重建、安全激活和能力查询，分别对应不同的消息组合。"
+        ],
         table: {
           head: ["过程", "消息", "用途"],
           rows: [
@@ -192,6 +230,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "系统消息",
+        p: [
+          "NR **系统消息**由 MIB 和 SIB1–SIB9 等组成：MIB 和 SIB1 提供接入小区所需的基本参数，SIB2–SIB5 承载重选参数，SIB1 以外的系统消息可以按需提供。"
+        ],
         table: {
           head: ["消息", "内容"],
           rows: [
@@ -209,6 +250,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "与 LTE 的对比",
+        p: [
+          "NR RRC 与 LTE 的最大区别是增加了 **RRC_INACTIVE** 态及配套的 RAN 寻呼，必需的系统消息精简为 MIB 和 SIB1，其他系统消息可按需请求。"
+        ],
         table: {
           head: ["对比项", "LTE", "NR"],
           rows: [
@@ -224,7 +268,10 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "INACTIVE 态的关键参数与恢复流程",
-        p: ["基站用带 **suspendConfig** 的 RRCRelease 把终端送入 INACTIVE 态，其中的关键字段如下："],
+        p: [
+          "基站用带 **suspendConfig** 的 RRCRelease 把终端送入 INACTIVE 态；终端恢复时在新小区发送 RRCResumeRequest，新小区不在锚点基站时经 Xn 取回终端上下文。",
+          "suspendConfig 中的关键字段如下："
+        ],
         list: [
           "**fullI-RNTI / shortI-RNTI**：终端在 INACTIVE 态下的标识，内含锚点基站的信息，新基站据此找到保存上下文的基站。",
           "**ran-PagingCycle**：RAN 寻呼周期。",
@@ -242,6 +289,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "现网常见问题与按需系统消息",
+        p: [
+          "INACTIVE 态在现网的常见问题是恢复变成建立（上下文获取失败）和 RAN 寻呼不到，常看 RRC 恢复成功率、RAN 寻呼成功率等指标。"
+        ],
         list: [
           "**恢复变成建立**：大量 RRCResumeRequest 收到的却是 RRCSetup，通常意味着上下文获取失败，例如锚点基站之间没有 Xn、上下文保存时间过短或已被释放。",
           "**寻呼不到**：RAN 通知区配得过大，RAN 寻呼开销大；配得过小，RNA 更新频繁。还要确认 RAN 寻呼失败后是否有回退到核心网寻呼的机制，做法因厂家而异。",
@@ -256,7 +306,10 @@ Object.assign(window.LESSONS["5g"], {
   "s3-access": {
     sections: [
       {
-        h: "什么时候需要随机接入",
+        h: "什么时候需要随机接入？",
+        p: [
+          "**随机接入**用于终端取得上行同步并获得身份与上行资源，在初始接入、INACTIVE 恢复、RRC 重建、切换、失步、波束失败恢复等场景都会触发。"
+        ],
         list: [
           "从 RRC_IDLE 初始接入，或从 RRC_INACTIVE 恢复。",
           "RRC 连接重建。",
@@ -268,6 +321,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "竞争随机接入：四步",
+        p: [
+          "**竞争随机接入**分四步：Msg1 发送前导、Msg2 随机接入响应、Msg3 发送 RRCSetupRequest、Msg4 竞争解决，多个终端选中同一前导时以 Msg4 回显内容判定谁成功。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant gNB
@@ -289,6 +345,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "前导与 PRACH 配置",
+        p: [
+          "NR **随机接入前导**基于 Zadoff-Chu 序列，PRACH 配置主要涉及 prach-ConfigurationIndex、零相关区配置（Ncs）、根序列规划和功率攀升参数。"
+        ],
         list: [
           "前导基于 Zadoff-Chu 序列，分长序列（839，适合大覆盖）和短序列（139，适合高频段和小覆盖）两类，以及多种格式。",
           "**prach-ConfigurationIndex** 决定 PRACH 在哪些帧、时隙、符号上出现；**零相关区配置（Ncs）** 与小区半径相关，半径越大需要的 Ncs 越大，能生成的前导越少，需要更多根序列。",
@@ -298,13 +357,19 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "非竞争随机接入与两步随机接入",
+        p: [
+          "**非竞争随机接入**使用基站预先分配的专用前导，只需 Msg1 和 Msg2；**两步随机接入**（R16）把四步合并为 MsgA 和 MsgB，时延减半。"
+        ],
         list: [
           "**非竞争**：基站预先给终端分配专用前导（如切换命令中、波束失败恢复中），不会冲突，只需 Msg1 和 Msg2，速度快、成功率高。",
           "**两步随机接入（R16）**：MsgA = 前导 + PUSCH 负载（相当于把 Msg1 和 Msg3 合并），MsgB = 响应 + 竞争解决（相当于合并 Msg2 和 Msg4）。时延减半，适合小覆盖、低负载场景；失败时可回退到四步。"
         ]
       },
       {
-        h: "接入失败的分段排查",
+        h: "随机接入失败怎么分段排查？",
+        p: [
+          "随机接入失败要按 Msg1、Msg2、Msg3、Msg4 直到注册逐段定位，卡在哪一步，原因就集中在对应的覆盖、干扰、前导冲突、拥塞或核心网环节。"
+        ],
         table: {
           head: ["现象", "可能原因", "先查什么"],
           rows: [
@@ -319,6 +384,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "与 LTE 随机接入的差异",
+        p: [
+          "NR 随机接入与 LTE 的主要差异是 PRACH 时机与 SSB 波束关联、增加短序列 139、Msg3 只携带 5G-S-TMSI 的一部分，以及 R16 引入两步随机接入。"
+        ],
         table: {
           head: ["对比项", "LTE", "NR"],
           rows: [
@@ -333,6 +401,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "关键参数：前导、SSB 与时机",
+        p: [
+          "NR 随机接入的关键参数决定 SSB 与 PRACH 时机及前导的对应关系、前导首发功率，以及等待 Msg2 和 Msg4 的时间窗。"
+        ],
         table: {
           head: ["参数（示例字段）", "作用"],
           rows: [
@@ -351,6 +422,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "PRACH 规划的常见坑",
+        p: [
+          "PRACH 规划的常见问题集中在 PRACH 时机与 TDD 上行不匹配、Ncs 与覆盖半径不匹配、上下行不平衡、前导虚警和高速场景频偏几类。"
+        ],
         list: [
           "**PRACH 时机必须落在上行**：TDD 小区中，prach-ConfigurationIndex 选择的时隙和符号要与 TDD 图样中的上行资源对得上，否则有效的 PRACH 时机会很少甚至没有，导致接入慢或失败。",
           "**Ncs 与覆盖半径不匹配**：Ncs 偏小，远端终端的前导时延超出零相关区，会被误检为别的前导或检测不到；Ncs 偏大则每个根序列能生成的前导少，相邻小区更容易复用到相同根序列。",
@@ -367,6 +441,9 @@ Object.assign(window.LESSONS["5g"], {
     sections: [
       {
         h: "空闲态与连接态的移动性",
+        p: [
+          "NR 空闲态 / 非激活态的移动性由终端按网络广播的规则自主做小区重选，连接态则由网络根据终端的测量上报决定切换。"
+        ],
         table: {
           head: ["", "空闲态 / 非激活态", "连接态"],
           rows: [
@@ -379,6 +456,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "小区选择与重选",
+        p: [
+          "终端驻留小区须满足 **S 准则**（Srxlev > 0 且 Squal > 0）；异频 / 异系统重选按频点优先级进行，同频及同优先级重选按 **R 准则**排序进行。"
+        ],
         list: [
           "**小区选择（S 准则）**：小区的接收电平和质量要高于最低门限（Srxlev > 0 且 Squal > 0），才能驻留。",
           "**异频 / 异系统重选按优先级**：高优先级频点信号高于门限（threshX-High）就重选过去；服务小区低于门限（threshServingLow）且低优先级频点高于门限（threshX-Low）时，才重选到低优先级。",
@@ -388,7 +468,10 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "连接态测量配置",
-        p: ["基站通过 RRC 重配置下发测量配置，由几部分组成："],
+        p: [
+          "**连接态测量配置**由测量对象、报告配置和测量标识组成，并配合层 3 滤波和测量间隙，由基站通过 RRC 重配置下发。",
+          "各部分含义如下："
+        ],
         list: [
           "**测量对象（measObject）**：测哪个频点、基于 SSB 还是 CSI-RS、SMTC 时间窗、邻区列表和偏置。",
           "**报告配置（reportConfig）**：事件触发还是周期上报、哪个事件、门限、迟滞、触发时间（TTT）、上报 RSRP 还是 SINR。",
@@ -399,6 +482,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "测量事件",
+        p: [
+          "NR 定义了 A1–A6 和 B1、B2 等测量事件，其中 **A3**（邻区比服务小区好一个偏置）最常用于同频切换，B1、B2 用于异系统。"
+        ],
         table: {
           head: ["事件", "触发条件", "常见用途"],
           rows: [
@@ -416,6 +502,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "基于 Xn 的切换流程",
+        p: [
+          "**基于 Xn 的切换**由源 gNB 根据测量报告向目标 gNB 发起切换准备，终端随机接入目标小区后，目标 gNB 再向 AMF 发起路径切换，把下行路径切到自己。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant S as 源 gNB
@@ -439,7 +528,10 @@ Object.assign(window.LESSONS["5g"], {
         ]
       },
       {
-        h: "切换问题与优化",
+        h: "常见切换问题怎么优化？",
+        p: [
+          "常见切换问题有切换过晚、过早、切到错误小区、乒乓切换和漏配邻区五类，主要通过调整偏置、迟滞、TTT 和邻区关系来优化。"
+        ],
         table: {
           head: ["问题", "表现", "调整方向"],
           rows: [
@@ -472,8 +564,9 @@ Object.assign(window.LESSONS["5g"], {
         }
       },
       {
-        h: "为什么要拆分，在哪里拆",
+        h: "为什么要拆分，在哪里拆？",
         p: [
+          "3GPP 选在 PDCP 与 RLC 之间切分 CU 和 DU（Option 2，即 F1）：切分点越靠下协同越好、但对传输要求越苛刻，在这里切分只需与用户流量相当的带宽，毫秒级时延即可接受。",
           "3GPP 在研究阶段（TR 38.801）比较了 8 种切分点。切分点越靠下（越接近射频），集中处理的功能越多、协同越好，但对前传带宽和时延要求越苛刻。"
         ],
         table: {
@@ -489,6 +582,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "部署形态",
+        p: [
+          "5G 接入网有 D-RAN、C-RAN 和 CU 云化等部署形态，国内现网多数是 **AAU + BBU** 形态，CU 和 DU 功能集成在同一 BBU 中。"
+        ],
         list: [
           "**D-RAN（分布式）**：BBU 放在每个站点机房，前传短，最常见。",
           "**C-RAN（集中式）**：多个站点的 BBU 集中到一个机房（BBU 池），便于协同和维护，需要大量前传光纤或波分设备。",
@@ -498,6 +594,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "前传、中传、回传",
+        p: [
+          "**前传**连接 AAU / RRU 与 DU（BBU），**中传**连接 DU 与 CU，**回传**连接 CU（BBU）与核心网；CU / DU 合设时不存在中传。"
+        ],
         table: {
           head: ["段落", "连接", "国内常见承载方式"],
           rows: [
@@ -545,6 +644,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "与 LTE 架构的对比",
+        p: [
+          "NR 接入网与 LTE 的主要区别是 gNB 可拆为 CU 和 DU，F1、E1 成为 3GPP 标准接口，基站间和基站与核心网的接口也由 X2、S1 换成 Xn、NG。"
+        ],
         table: {
           head: ["对比项", "LTE", "NR"],
           rows: [
@@ -559,6 +661,9 @@ Object.assign(window.LESSONS["5g"], {
       },
       {
         h: "现网常见问题与排查思路",
+        p: [
+          "CU / DU 架构的现网问题多出在 F1 链路、CU-UP 容量、前传、时间同步和 NG / Xn 配置几处，排查时先判断故障点在 CU、DU 还是两者之间的接口。"
+        ],
         list: [
           "**F1 链路中断**：CU 与 DU 分设时，F1 的 SCTP 偶联断开会导致该 DU 下所有小区不可用。告警中先看 SCTP 偶联状态和中传链路。",
           "**CU-UP 资源不足**：承载建立失败、E1 承载上下文建立失败增多，用户面容量需要扩容或负载分担。",

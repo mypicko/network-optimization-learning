@@ -28,6 +28,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "资源网格：RE、RB 与带宽",
+        p: [
+          "**RB（资源块）** 是 LTE 调度资源的基本单位，频域 12 个子载波（180 kHz）× 时域 1 个时隙；PRB 数随信道带宽从 6 到 100 不等，带宽利用率约 90%（1.4 MHz 约 77%）。"
+        ],
         list: [
           "**RE（资源单元）**：1 个子载波 × 1 个 OFDM 符号，是最小的资源颗粒。",
           "**RB（资源块）**：频域 12 个连续子载波（180 kHz）× 时域 1 个时隙。常规 CP 下 1 个 RB 含 12 × 7 = 84 个 RE。",
@@ -49,6 +52,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "两种帧结构：FDD 与 TDD",
+        p: [
+          "LTE 定义了两种帧结构：**帧结构类型 1（FDD）** 上下行用不同频率同时收发，**帧结构类型 2（TDD）** 在同一频率上按 D / S / U 子帧分时收发，并要求全网严格时间同步。"
+        ],
         table: {
           head: ["", "帧结构类型 1（FDD）", "帧结构类型 2（TDD）"],
           rows: [
@@ -112,6 +118,7 @@ Object.assign(window.LESSONS["lte"], {
       {
         h: "GP 与覆盖距离、远端干扰",
         p: [
+          "**GP（保护间隔）** 越长，TDD 小区可支持的覆盖距离越远，也越能抵御远端干扰，代价是 DwPTS 下行容量减少。",
           "GP 必须大于终端到基站的往返传播时延，否则远处终端的上行信号会与本小区的下行重叠。粗略估算：一个常规 CP 符号约 71.4 μs，电磁波往返每公里约 6.67 μs，所以 **1 个符号的 GP 大约对应 10 km 量级的覆盖距离**（未扣除收发转换时间，仅作示例估算）。"
         ],
         table: {
@@ -151,10 +158,15 @@ Object.assign(window.LESSONS["lte"], {
     Note over UE: PLMN、TAC、小区准入、SI 调度
     eNB-->>UE: SI 消息（SIB2 …）
     Note over UE: 公共无线配置，满足 S 准则则驻留`,
-        p: ["每一步都在为下一步提供前提：没有 PSS/SSS 就不知道 PCI，就无法解出与 PCI 相关的 CRS 和加扰；没有 MIB 就不知道带宽和 PHICH 配置，就无法正确解 PDCCH；没有 SIB1 就不知道其他 SI 消息何时发送。"]
+        p: [
+          "LTE 小区搜索按 PSS → SSS → CRS → PBCH / MIB → SIB1 → 其他 SI 消息的顺序进行，终端依次拿到同步与 PCI、带宽与 SFN、接入与调度信息，满足 S 准则后驻留。",
+          "每一步都在为下一步提供前提：没有 PSS/SSS 就不知道 PCI，就无法解出与 PCI 相关的 CRS 和加扰；没有 MIB 就不知道带宽和 PHICH 配置，就无法正确解 PDCCH；没有 SIB1 就不知道其他 SI 消息何时发送。"]
       },
       {
         h: "PSS 与 SSS：拿到 PCI 和帧定时",
+        p: [
+          "**PSS** 给出 N_ID(2)（0–2），**SSS** 给出 N_ID(1)（0–167）并让终端区分前后半帧，两者合成 **PCI = 3 × N_ID(1) + N_ID(2)**，共 504 个；二者都位于中心 72 个子载波。"
+        ],
         list: [
           "**位置**：占中心 72 个子载波（62 个承载序列，两侧各 5 个空置），与系统带宽无关，所以终端不必事先知道带宽。",
           "**PSS**：长度 63 的 Zadoff-Chu 序列（中间去掉 DC 后映射 62 个），3 个根（25、29、34）对应 **N_ID(2) = 0、1、2**；每 5 ms 一次且内容相同。",
@@ -172,7 +184,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "PBCH 与 MIB",
-        p: ["PBCH 位于子帧 0 第二个时隙的前 4 个 OFDM 符号、中心 72 个子载波。MIB 只有 24 bit，内容极少，但每一项都是解后续信道的钥匙："],
+        p: [
+          "**MIB（主信息块）** 只有 24 bit，在 PBCH 上以 40 ms TTI 发送，告诉终端下行带宽、PHICH 配置和 SFN 高 8 位；CRS 端口数则通过 CRC 掩码盲检得到。",
+          "PBCH 位于子帧 0 第二个时隙的前 4 个 OFDM 符号、中心 72 个子载波。MIB 内容极少，但每一项都是解后续信道的钥匙："],
         table: {
           head: ["字段", "含义", "用途"],
           rows: [
@@ -204,6 +218,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "常用 SIB 速查",
+        p: [
+          "**SIB1** 承载 PLMN、TAC、小区准入和 SI 调度信息，**SIB2** 承载接入限制和各上行信道的公共配置，SIB3–SIB8 主要用于同频、异频和异系统小区重选。"
+        ],
         table: {
           head: ["SIB", "主要内容", "关联模块"],
           rows: [
@@ -221,6 +238,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "系统消息变更与常见问题",
+        p: [
+          "LTE 系统消息只能在**修改周期**边界变更，eNB 提前一个修改周期用寻呼中的 systemInfoModification 通知终端；终端扫到小区却不驻留，多因 PLMN 不匹配、cellBarred 或 S 准则不满足。"
+        ],
         list: [
           "**修改周期**：系统消息（MIB、SIB1、SI 消息，预警类除外）只能在修改周期边界变更，修改周期 = modificationPeriodCoeff × defaultPagingCycle（以无线帧计）。",
           "**变更通知**：eNB 在变更前的一个修改周期内，通过寻呼消息中的 **systemInfoModification** 通知终端；SIB1 中的 **systemInfoValueTag** 同步改变，终端从离开覆盖回来时可以比较 value tag 判断是否需要重读。",
@@ -256,10 +276,15 @@ Object.assign(window.LESSONS["lte"], {
             ["EPDCCH（R11）", "在数据区发送的增强控制信道", "数据区指定 PRB 对"]
           ]
         },
-        p: ["一个下行子帧可以看成前几个符号是 **控制区**、其余是 **数据区**。控制区多一个符号，数据区就少一个，因此 CFI 的取值直接影响下行速率和可调度用户数。"]
+        p: [
+          "LTE 下行物理信道包括同步与广播（PSS / SSS、PBCH）、控制（PCFICH、PHICH、PDCCH、EPDCCH）和数据（PDSCH、PMCH）几类，每个下行子帧前几个符号是控制区，其余是数据区。",
+          "一个下行子帧可以看成前几个符号是 **控制区**、其余是 **数据区**。控制区多一个符号，数据区就少一个，因此 CFI 的取值直接影响下行速率和可调度用户数。"]
       },
       {
         h: "PCFICH 与 PHICH",
+        p: [
+          "**PCFICH** 用 CFI（1–3）告诉终端控制区占几个符号，**PHICH** 对 PUSCH 回 ACK/NACK，两者都位于下行子帧的控制区。"
+        ],
         list: [
           "**PCFICH**：携带 CFI（1、2、3），编码为 32 bit，QPSK 调制后占第 1 个符号的 4 个 REG（16 个 RE），在频域分散、位置随 PCI 偏移。系统带宽不超过 10 个 PRB（如 1.4 MHz）时，控制区为 2–4 个符号。",
           "**PHICH**：对 PUSCH 回 ACK/NACK。1 bit 经 3 倍重复、BPSK 调制、正交码扩频后，多个用户复用在一个 **PHICH 组** 中（常规 CP 下每组 8 个正交序列）。",
@@ -269,6 +294,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "PDCCH：CCE、聚合等级与搜索空间",
+        p: [
+          "**PDCCH** 以 CCE（36 个 RE）为单位、按聚合等级 1 / 2 / 4 / 8 承载 DCI，终端在公共和 UE 专用搜索空间内用自己的 RNTI 盲检，CRC 校验通过才算收到调度。"
+        ],
         list: [
           "**REG**：4 个可用 RE；**CCE** = 9 个 REG = 36 个 RE，QPSK 下承载 72 个编码比特。",
           "**聚合等级** 1、2、4、8：DCI 占用的 CCE 数。覆盖越差需要越高的聚合等级（码率越低），也越占资源。",
@@ -289,6 +317,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "DCI 格式速查",
+        p: [
+          "**DCI 格式**决定 PDCCH 携带的是上行授权（格式 0、4）、下行调度（格式 1 / 2 系列）还是群组功控命令（格式 3 / 3A），UE 应盲检哪些格式取决于它被配置的传输模式。"
+        ],
         table: {
           head: ["DCI 格式", "用途"],
           rows: [
@@ -324,6 +355,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "其他下行参考信号与 PDSCH",
+        p: [
+          "除 CRS 外，LTE 下行还有 MBSFN RS、UE 专用参考信号（DM-RS）、PRS 和 CSI-RS 四类参考信号；PDSCH 采用 Turbo 编码，调制方式从 QPSK 到 64QAM，R12 起支持 256QAM。"
+        ],
         table: {
           head: ["参考信号", "端口", "用途"],
           rows: [
@@ -358,10 +392,15 @@ Object.assign(window.LESSONS["lte"], {
             ["SRS", "上行信道探测", "通常是子帧最后一个符号"]
           ]
         },
-        p: ["上行采用 SC-FDMA（DFT 扩展 OFDM，原理见 0.2），核心目标是降低终端的峰均比，因此上行资源分配有很多“连续”“边缘”的约束，与下行差别很大。"]
+        p: [
+          "LTE 上行物理信道包括承载数据的 PUSCH、承载 UCI 的 PUCCH 和用于随机接入的 PRACH，另有 DMRS 和 SRS 两种参考信号。",
+          "上行采用 SC-FDMA（DFT 扩展 OFDM，原理见 0.2），核心目标是降低终端的峰均比，因此上行资源分配有很多“连续”“边缘”的约束，与下行差别很大。"]
       },
       {
         h: "PUSCH：连续分配与 UCI 复用",
+        p: [
+          "**PUSCH** 必须占用连续 RB（R10 起允许最多 2 簇），PRB 数只能是 2、3、5 的幂次乘积；同一子帧有 UCI 时，传统上把 UCI 复用到 PUSCH 上发送以保持单载波。"
+        ],
         list: [
           "**连续 RB**：单载波特性要求 PUSCH 占用连续 RB（R10 引入最多 2 簇的非连续分配）。",
           "**PRB 数约束**：分配的 PRB 数必须是 2^a × 3^b × 5^c，例如 7、11、13 个 PRB 不允许。",
@@ -373,6 +412,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "PUCCH 格式",
+        p: [
+          "**PUCCH** 位于上行带宽两侧边缘，承载 SR、HARQ-ACK 和 CSI 等 UCI：格式 1 系列传 SR / ACK，格式 2 系列传 CSI，格式 3–5 用于载波聚合等大容量反馈。"
+        ],
         table: {
           head: ["格式", "承载内容", "调制 / 说明"],
           rows: [
@@ -392,6 +434,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "PRACH：格式与参数",
+        p: [
+          "**PRACH** 在频域占 6 个 PRB，共有 5 种前导格式（格式 4 仅用于 TDD），CP 和序列越长覆盖越远；时频位置由 prach-ConfigIndex 和 prach-FreqOffset 配置，每小区 64 个前导。"
+        ],
         table: {
           head: ["格式", "CP（Ts）", "序列（Ts）", "占用时长", "适用场景（约）"],
           rows: [
@@ -411,8 +456,10 @@ Object.assign(window.LESSONS["lte"], {
         after: ["表中“适用场景”的距离由 CP 和保护时间粗略推算，仅作量级参考，具体以设备能力和规划工具为准。随机接入的 Msg1–Msg4 过程见 3.2，PRACH 规划方法见 6.2。"]
       },
       {
-        h: "Ncs、根序列与小区半径",
-        p: ["同一根序列的不同循环移位之间，需要留出足够宽的“零相关区” Ncs，使最远处终端的往返时延加上多径扩展不会让一个前导的相关峰落到相邻移位的窗口里。zeroCorrelationZoneConfig（0–15）选取 Ncs，非受限集取值如下："],
+        h: "如何按小区半径选 Ncs 和根序列？",
+        p: [
+          "**Ncs（零相关区）** 要按小区半径选取：Ncs 越大，每个根序列生成的前导越少，每小区占用的根序列越多；相邻小区的根序列区间不能重叠。",
+          "同一根序列的不同循环移位之间，需要留出足够宽的“零相关区” Ncs，使最远处终端的往返时延加上多径扩展不会让一个前导的相关峰落到相邻移位的窗口里。zeroCorrelationZoneConfig（0–15）选取 Ncs，非受限集取值如下："],
         table: {
           head: ["zeroCorrelationZoneConfig", "0", "1", "2", "3", "4", "5", "6", "7"],
           rows: [
@@ -432,6 +479,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "上行 DMRS、SRS 与时间提前",
+        p: [
+          "上行 **DMRS** 用于 PUSCH / PUCCH 解调，**SRS** 用于上行信道探测，**TA** 用于调整终端的上行发送定时；PCI 的模 3、模 6、模 30 规则都来自参考信号和同步信号的序列或频域位置。"
+        ],
         list: [
           "**上行 DMRS**：基于 ZC 类序列，分为 30 个序列组；PUSCH 的序列组由 PCI mod 30（加上 Δss 偏移）决定，这是 **PCI 模 30 规则** 的来源。同一小区 MU-MIMO 用户通过不同循环移位区分。可开启组跳变 / 序列跳变随机化小区间干扰。",
           "**SRS**：一般在子帧最后一个 SC-FDMA 符号发送（TDD 中也可在 UpPTS）。小区级 srs-SubframeConfig 决定哪些子帧有 SRS，UE 级 srs-ConfigIndex 决定周期与偏移，srs-BandwidthConfig / srs-Bandwidth 决定带宽，梳状结构（transmissionComb）允许两个用户交错复用。",
@@ -475,6 +525,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "CSI 反馈：CQI、PMI、RI",
+        p: [
+          "**CSI 反馈**包括 CQI、PMI、RI 三项，可在 PUCCH 上周期上报（比特少、精度低），也可由 DCI 0 触发在 PUSCH 上非周期上报（可含子带信息）。"
+        ],
         list: [
           "**CQI**：4 bit（0–15），表示终端在当前信道下能以误块率不超过 10% 接收的最高调制编码组合，可以是宽带或子带。",
           "**PMI**：推荐的预编码矩阵（闭环 MIMO 用）。",
@@ -485,7 +538,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "CQI 表与 MCS 表",
-        p: ["TS 36.213 中的 CQI 表 1（最高 64QAM），码率以 ×1024 表示，效率单位为 bit / RE："],
+        p: [
+          "**CQI 表**把每个 CQI 值映射为调制方式和码率，**MCS 表**把 5 bit MCS（0–31）映射为调制方式和 TBS 索引；两者都在 TS 36.213 中定义，R12 起各增加一张支持 256QAM 的表 2。",
+          "TS 36.213 中的 CQI 表 1（最高 64QAM），码率以 ×1024 表示，效率单位为 bit / RE："],
         table: {
           head: ["CQI", "调制", "码率 ×1024", "效率"],
           rows: [
@@ -515,7 +570,10 @@ Object.assign(window.LESSONS["lte"], {
         tip: "看日志里的 MCS 时一定先确认用的是哪张表；同样是 MCS 20，在 256QAM 表中代表的调制和效率与 64QAM 表完全不同。"
       },
       {
-        h: "AMC 与 TBS：从 CQI 到速率",
+        h: "AMC 与 TBS：怎样从 CQI 算出速率？",
+        p: [
+          "**AMC（自适应调制编码）** 是 eNB 依据 UE 上报的 CQI、经外环 BLER 修正后选择 MCS 的过程；再按 I_TBS 和 PRB 数查 TBS 表，速率约等于 TBS × 层数 / 1 ms。"
+        ],
         steps: [
           "UE 测量信道，上报 CQI（以及 RI、PMI）。",
           "eNB 对 CQI 做外环修正：初传 BLER 高于目标（常见约 10%）就下调，低于目标就上调，抵消 CQI 测量误差和时延。",
@@ -535,6 +593,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "HARQ：FDD 时序",
+        p: [
+          "FDD 的 **HARQ** 使用 8 个停等进程、往返 8 ms：下行在 n+4 子帧反馈 ACK/NACK、重传时刻由 eNB 决定（异步），上行重传固定在 8 ms 后（同步）。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant eNB
@@ -554,7 +615,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "HARQ：TDD 差异与 ARQ 关系",
-        p: ["TDD 中上下行子帧不对称，ACK/NACK 必须找到合适的反方向子帧发送，时序由规范按配置逐一列表规定，进程数也随配置变化（以下为最大 HARQ 进程数）："],
+        p: [
+          "TDD 的 HARQ 时序和进程数随上下行配置变化（下行最多 15 个进程）；LTE 采用两层重传，MAC 层 HARQ 快速纠错，残余错误由 RLC AM 的 ARQ 兜底。",
+          "TDD 中上下行子帧不对称，ACK/NACK 必须找到合适的反方向子帧发送，时序由规范按配置逐一列表规定，下表为各配置的最大 HARQ 进程数："],
         table: {
           head: ["上下行配置", "0", "1", "2", "3", "4", "5", "6"],
           rows: [
@@ -577,7 +640,10 @@ Object.assign(window.LESSONS["lte"], {
   "lte-power": {
     sections: [
       {
-        h: "为什么 LTE 上行需要功控",
+        h: "为什么 LTE 上行需要功控？",
+        p: [
+          "LTE 上行功控采用**开环为主 + 闭环微调**的方式，目的是保证接收 SINR 满足所选 MCS、控制对邻区的上行干扰并节省终端电量；下行没有闭环功控。"
+        ],
         list: [
           "LTE 同一小区内用户正交（不同 PRB），不存在 CDMA 那样严重的“远近效应”，所以 **不需要快速、精细的闭环功控**。",
           "但功控仍然重要：保证接收 SINR 满足所选 MCS；控制对邻区的上行干扰；节省终端电量。",
@@ -587,7 +653,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "PUSCH 功控公式",
-        p: ["简化后的 PUSCH 发射功率（dBm）："],
+        p: [
+          "**PUSCH 发射功率**由目标接收功率 P0_PUSCH、按 α 部分补偿的路损、PRB 数、MCS 偏置和闭环 TPC 调整量相加得到，且不超过终端最大发射功率 Pcmax。",
+          "简化后的 PUSCH 发射功率（dBm）："],
         table: {
           head: ["项", "含义", "说明"],
           rows: [
@@ -608,6 +676,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "PUCCH、SRS、PRACH 功控",
+        p: [
+          "**PUCCH** 功控对路损完全补偿（无 α），**SRS** 沿用 PUSCH 的开环参数和闭环量，**PRACH** 每次失败按 powerRampingStep 攀升；UE 还通过 **PHR** 报告功率余量，PHR 为负说明功率不够。"
+        ],
         table: {
           head: ["对象", "要点"],
           rows: [
@@ -623,6 +694,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "下行功率：referenceSignalPower 与 PA / PB",
+        p: [
+          "LTE 下行功率由 **referenceSignalPower** 设定 CRS 每 RE 的发射功率，再由 **PA**（UE 级）和 **PB**（小区级）设定 PDSCH RE 相对 CRS RE 的功率比；referenceSignalPower 同时是 UE 计算路损的基准。"
+        ],
         list: [
           "**referenceSignalPower**：CRS 每 RE 的发射功率（dBm），SIB2 广播，取值范围 −60 到 50 dBm。它是 UE 计算路损的基准，若与实际发射功率不一致，所有 UE 的上行开环功控都会偏。",
           "**ρA / ρB**：不含 CRS 的符号与含 CRS 的符号中，PDSCH RE 功率相对 CRS RE 功率的比值。",
@@ -664,6 +738,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "空闲态 DRX（寻呼）与参数权衡",
+        p: [
+          "空闲态 UE 每个寻呼周期只在自己的寻呼帧 PF 和寻呼时机 PO 上醒来检测 P-RNTI；寻呼周期和连接态 DRX 周期调得越大越省电，代价是被叫接通和下行数据时延增加。"
+        ],
         list: [
           "空闲态 UE 每个寻呼周期只醒来一次，在自己的 **寻呼帧 PF** 和 **寻呼时机 PO** 上检测 P-RNTI。",
           "寻呼周期取 defaultPagingCycle（32、64、128、256 个无线帧，即 0.32–2.56 s）与 NAS 协商的 UE 特定 DRX 中较小者。",

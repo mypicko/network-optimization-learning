@@ -9,6 +9,7 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "从 IMS 视角重新看 SRVCC",
         p: [
+          "从 IMS 视角看，**SRVCC** 的关键是会话在呼叫建立时就有锚点，切换时只改锚点到终端的接入腿，远端腿尽量不动（TS 23.237 / TS 23.216）。",
           "LTE 路线 5.3 从无线和 EPC 角度讲了 SRVCC：B2 测量、Sv 接口、MME 拆分承载。本模块换到 **IMS 视角**：会话在呼叫建立时如何被“锚定”、切换那一刻 IMS 里发生了什么、多会话和振铃态怎么处理，以及与之配套的**域选择**问题。",
           "IMS 业务连续性的总规范是 **TS 23.237**，SRVCC 的 EPC / 电路域部分在 **TS 23.216**。贯穿二者的思想是：**会话必须在呼叫建立时就有一个锚点**，切换时只需改锚点到终端这一段（接入腿），远端那一段（远端腿）尽量不动。"
         ],
@@ -26,6 +27,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "锚定：SCC AS 要站在离终端最近的位置",
+        p: [
+          "**SCC AS** 通过 iFC 触发进入会话并充当锚点，它在主叫会话中应第一个被触发、在被叫会话中应最后一个，即在 AS 链中最靠近终端。"
+        ],
         list: [
           "SCC AS 通过 iFC 触发进入会话。为了切换时只改接入腿，它在**主叫会话中应是第一个被触发的 AS，在被叫会话中应是最后一个**，即在 AS 链中最靠近终端，常见做法是与 TAS 合设或排序紧邻。",
           "SCC AS 在 IMS 注册时通过第三方注册了解用户的能力（如是否支持振铃态 SRVCC、通话中 SRVCC），这些能力由终端在 Contact 中用特性标签声明，例如 +g.3gpp.srvcc-alerting、+g.3gpp.mid-call。",
@@ -35,6 +39,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "eSRVCC：注册时就把 ATCF 放进路径",
+        p: [
+          "**eSRVCC** 在 UE 注册时就把服务网的 ATCF 加入路径、让 STN-SR 指向 ATCF，切换时由 ATCF 指示 ATGW 把媒体改到 CS-MGW，远端腿不变，中断更短。"
+        ],
         steps: [
           "UE 注册时，P-CSCF 把 REGISTER 先交给本网 **ATCF**（常与 P-CSCF / SBC 合设）。ATCF 决定是否为该用户提供锚定，若提供则把自己加入 **Path** 头，并分配一个**指向自己的 STN-SR**。",
           "S-CSCF 向 SCC AS 做第三方注册，SCC AS 拿到 ATCF 的信息后，经 **Sh** 把 HSS 中该用户的 STN-SR 更新为 ATCF 分配的值；HSS 再把新 STN-SR 推给 MME。",
@@ -54,6 +61,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "多会话、振铃态与 SRVCC 之后",
+        p: [
+          "基本 SRVCC 只转移当前活动会话；有保持通话时需要 mid-call SRVCC，振铃中的会话需要 aSRVCC，振铃前的主叫会话需要 bSRVCC。"
+        ],
         table: {
           head: ["场景", "所需能力", "IMS 侧要点"],
           rows: [
@@ -70,7 +80,7 @@ Object.assign(window.LESSONS["ims"], {
         ]
       },
       {
-        h: "主叫域选择：终端怎么决定用 IMS 还是电路域",
+        h: "主叫域选择：终端怎么决定用 IMS 还是电路域？",
         p: ["主叫域选择在终端，依据 TS 23.221 / TS 24.301 / TS 24.167 中的若干参数："],
         table: {
           head: ["输入", "取值", "影响"],
@@ -103,9 +113,10 @@ Object.assign(window.LESSONS["ims"], {
   "ims-interwork": {
     sections: [
       {
-        h: "什么时候需要互通",
+        h: "什么时候需要互通？",
         p: [
-          "IMS 用户的被叫如果不是 IMS 用户——固定电话、2G/3G 电路域用户、尚未开通 VoLTE 的手机、其他运营商的电路域网络——呼叫就必须离开 IMS，转换成 ISUP / BICC 等电路域信令和 TDM 或电路域媒体。反方向的来电同理。这个转换由 **BGCF、MGCF、IM-MGW** 共同完成（网元介绍见 2.4），互通规范主要是 **TS 29.163**。"
+          "**IMS 与 CS / PSTN 互通**是在 IMS 与电路域之间转换信令（SIP ↔ ISUP / BICC）和媒体，由 BGCF、MGCF、IM-MGW 共同完成，主要规范是 TS 29.163。",
+          "IMS 用户的被叫如果不是 IMS 用户——固定电话、2G/3G 电路域用户、尚未开通 VoLTE 的手机、其他运营商的电路域网络——呼叫就必须离开 IMS，转换成 ISUP / BICC 等电路域信令和 TDM 或电路域媒体。反方向的来电同理。**BGCF、MGCF、IM-MGW** 的网元介绍见 2.4。"
         ],
         table: {
           head: ["网元 / 接口", "作用"],
@@ -121,6 +132,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "出局路由：ENUM 查不到就交给 BGCF",
+        p: [
+          "S-CSCF 对 Tel URI 被叫先做 ENUM（DNS NAPTR）查询，查到 SIP URI 就按 IMS 路由，查不到就交给 BGCF 选出局点，再由 MGCF 转成 ISUP IAM 送往电路域。"
+        ],
         flow: `sequenceDiagram
     participant S as 主叫 S-CSCF
     participant DNS as ENUM / DNS
@@ -151,6 +165,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "SIP 与 ISUP 消息映射",
+        p: [
+          "MGCF 在 SIP 与 ISUP 之间逐条映射呼叫消息：INVITE 对应 IAM，180 对应 ACM，200 OK 对应 ANM，BYE 对应 REL。"
+        ],
         table: {
           head: ["IMS 侧（SIP）", "电路域侧（ISUP）", "说明"],
           rows: [
@@ -169,6 +186,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "原因值映射：排障的“字典”",
+        p: [
+          "MGCF 把 ISUP 原因值映射为 SIP 响应码，例如原因值 1（空号）对应 404、17（用户忙）对应 486，典型映射见 RFC 3398。"
+        ],
         table: {
           head: ["ISUP 原因值", "含义", "映射到 SIP（RFC 3398 示意）"],
           rows: [
@@ -185,6 +205,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "媒体面：转码、回铃音与 DTMF",
+        p: [
+          "**IM-MGW** 在互通媒体面上做三件事：AMR-WB / EVS 与 G.711 之间转码、透传回铃音和提示音、在 RTP telephone-event 与带内 DTMF 之间转换。"
+        ],
         table: {
           head: ["问题", "IM-MGW 的处理"],
           rows: [
@@ -198,6 +221,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "入局方向与号码规整",
+        p: [
+          "来自电路域的呼叫由 MGCF 转成 INVITE、经 Mg 送到 I-CSCF，之后与普通被叫一致；IMS 内部统一使用带国家码的 E.164 Tel URI，本地拨号需要规整。"
+        ],
         list: [
           "来自电路域的呼叫到达 MGCF，MGCF 把 IAM 转成 INVITE，经 Mg 接口送到 I-CSCF，I-CSCF 查 HSS 找到被叫的 S-CSCF，之后与普通被叫一致（含 T-ADS，见 5.1）。",
           "IMS 内部统一使用全局 E.164 格式的 Tel URI（+ 国家码），用户拨的本地号码（如不带区号的固话、短号码）需要规整：终端可在 Tel URI 中带 phone-context 表示号码所属的上下文，网络（S-CSCF / TAS）再按号码分析规则转换。",
@@ -212,8 +238,9 @@ Object.assign(window.LESSONS["ims"], {
   "ims-roaming": {
     sections: [
       {
-        h: "VoLTE 漫游的核心问题：IMS 放在哪一边",
+        h: "VoLTE 漫游的核心问题：IMS 放在哪一边？",
         p: [
+          "VoLTE 漫游要决定 **IMS APN 的 PGW、P-CSCF 和媒体路径**放在哪一边：放在拜访网是 **LBO（本地疏导）**，放在归属网是 **S8HR（S8 归属路由）**。",
           "用户漫游到别的运营商网络（拜访网 VPLMN）时，无线和 MME / SGW 一定在拜访网，S-CSCF、TAS、HSS 一定在归属网（HPLMN）。悬而未决的是中间三样：**IMS APN 的 PGW、P-CSCF、媒体路径**放在哪一边。不同的选择形成两大类架构，GSMA IR.65（IMS 漫游与互通指南）和 IR.88（LTE 漫游指南）对此有描述。"
         ],
         table: {
@@ -229,6 +256,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "LBO：拜访网提供 P-CSCF",
+        p: [
+          "**LBO（本地疏导）** 架构中终端使用拜访网的 PGW 和 P-CSCF，信令经 IBCF / IPX 送到归属网；它便于本地紧急呼叫、合法监听和就近媒体，但双方互通测试成本高。"
+        ],
         list: [
           "终端在拜访网 PGW 上建立 IMS PDN 连接，拿到拜访网的 P-CSCF 地址，REGISTER 经拜访网 P-CSCF、IBCF、IPX 送到归属网 I-CSCF。",
           "P-CSCF 在请求中加 **P-Visited-Network-ID** 头，归属网 S-CSCF 据此检查是否与该拜访网有漫游协议。",
@@ -255,7 +285,10 @@ Object.assign(window.LESSONS["ims"], {
         tip: "S8HR 下拜访网 MME 的 IMS VoPS 指示是“按漫游伙伴”配置的：指示为否，漫游用户就会 CSFB 或不能打电话，这是漫游 VoLTE 不可用最常见的原因之一。"
       },
       {
-        h: "漫游注册与呼叫的信令差异",
+        h: "LBO 与 S8HR 的漫游信令有什么区别？",
+        p: [
+          "LBO 与 S8HR 的信令差异主要在 P-CSCF 由哪一侧 PGW 下发、QCI 1 承载由哪一侧 PCRF 触发以及计费方式，P-Access-Network-Info 则都携带拜访网小区信息。"
+        ],
         table: {
           head: ["环节", "LBO", "S8HR"],
           rows: [
@@ -269,6 +302,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "5G 漫游与常见问题",
+        p: [
+          "5G SA 下 IMS DNN 可采用与 S8HR 思路一致的归属路由（常称 N9HR）；漫游语音的常见问题集中在接续时延、被叫 T-ADS 信息缺失和本地紧急号码识别。"
+        ],
         list: [
           "5G SA 下 IMS DNN 同样可以采用归属路由（Home Routed）：PDU 会话的锚点 SMF / UPF 在归属网，思路与 S8HR 一致，业界也常称 N9HR；语音 QoS 由归属网 PCF 决定，拜访网 SMF / AMF / gNB 执行。",
           "漫游接续时延比本地长：IPX 往返、国际传输、IPsec 下的 SIP 重传都会叠加，抓包时要看每一跳的时间戳。",
@@ -284,9 +320,10 @@ Object.assign(window.LESSONS["ims"], {
   "ims-vonr": {
     sections: [
       {
-        h: "5G SA 的语音选择",
+        h: "5G SA 下 VoNR 与 EPS Fallback 有什么区别？",
         p: [
-          "5G SA 没有电路域，语音只能靠 IMS。区别在于**语音媒体由谁承载**：直接在 NR 上建立 5QI 1 QoS 流（**VoNR**），还是在呼叫建立时把终端送回 LTE、用 VoLTE 完成（**EPS Fallback**，简称 EPS FB）。两者对 IMS 是透明的：SIP / SDP 不变，变的是承载层和接入网。"
+          "5G SA 语音有两种承载方式：**VoNR** 直接在 NR 上建立 5QI 1 QoS 流承载语音，**EPS Fallback（EPS FB）** 则在呼叫建立时把终端送回 LTE、用 VoLTE 完成。",
+          "5G SA 没有电路域，语音只能靠 IMS，两种方式的区别只在于**语音媒体由谁承载**。两者对 IMS 是透明的：SIP / SDP 不变，变的是承载层和接入网。"
         ],
         table: {
           head: ["比较项", "VoNR", "EPS Fallback"],
@@ -302,6 +339,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "注册阶段：VoPS 指示与 IMS PDU 会话",
+        p: [
+          "5G 注册时 AMF 在 Registration Accept 中下发 **IMS VoPS** 指示，终端再建立 DNN 为 ims 的 PDU 会话并完成 IMS 注册；采用 EPS Fallback 的网络同样指示支持 VoPS。"
+        ],
         steps: [
           "终端在 5G 注册，AMF 在 Registration Accept 的 5GS 网络特性中下发 **IMS VoPS** 指示（分 3GPP 接入和非 3GPP 接入），以及紧急业务（EMC）、紧急回落（EMF）、是否有 N26 互通（IWK N26）等。",
           "注意：采用 EPS Fallback 的网络也会把 IMS VoPS 指示为“支持”，因为语音确实能通过回落完成；终端才会在 NR 上注册 IMS、发起呼叫。",
@@ -313,6 +353,9 @@ Object.assign(window.LESSONS["ims"], {
       ,
       {
         h: "VoNR 呼叫：5G 侧的承载建立",
+        p: [
+          "VoNR 呼叫中，P-CSCF 经 N5 或 Rx 把媒体描述交给 PCF，PCF 经 SMF、AMF 让 gNB 建立 5QI 1 QoS 流和语音专用 DRB，流程与 LTE 建立 QCI 1 承载一一对应。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant gNB
@@ -343,7 +386,10 @@ Object.assign(window.LESSONS["ims"], {
         ]
       },
       {
-        h: "EPS Fallback：在哪一步回落",
+        h: "EPS Fallback：在哪一步回落？",
+        p: [
+          "**EPS Fallback** 发生在 gNB 收到 5QI 1 QoS 流建立请求时：gNB 以 EPS 回落原因拒绝该 QoS 流，有 N26 时切换、无 N26 时重定向到 LTE，再在 LTE 建立 QCI 1 承载完成呼叫。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant gNB
@@ -372,6 +418,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "VoNR 通话中的移动性",
+        p: [
+          "VoNR 通话中，NR 内移动靠 NR 切换；离开 NR 覆盖时经 N26 切换到 LTE，5QI 1 QoS 流映射为 QCI 1 承载，IMS 会话不变。"
+        ],
         table: {
           head: ["场景", "机制", "要点"],
           rows: [
@@ -385,6 +434,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "排障要点",
+        p: [
+          "VoNR / EPS FB 问题多表现为呼叫都回落 4G、回落接续慢、回落后失败或长时间停留 4G，定界关键是看 gNB 对 5QI 1 QoS 流是建立成功还是以 EPS 回落原因拒绝。"
+        ],
         table: {
           head: ["现象", "可能原因", "排查方向"],
           rows: [

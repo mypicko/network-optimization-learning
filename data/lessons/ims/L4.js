@@ -9,7 +9,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "先看全景：一次呼叫经过哪些节点",
         p: [
-          "LTE 路线 5.2 只给了 VoLTE 呼叫的“主线”。本模块把它拆到每一跳：一次 VoLTE 呼叫的 SIP 信令要穿过**主叫侧**（UE-A → P-CSCF-A → S-CSCF-A → 主叫 TAS）和**被叫侧**（I-CSCF-B → S-CSCF-B → 被叫 TAS → P-CSCF-B → UE-B）两套 IMS 节点，同时两侧各自的 EPC / PCC 还要并行建立 QCI 1 语音承载。",
+          "一次 **VoLTE 呼叫**的 SIP 信令要依次穿过主叫侧（P-CSCF-A、S-CSCF-A、主叫 TAS）和被叫侧（I-CSCF-B、S-CSCF-B、被叫 TAS、P-CSCF-B）两套 IMS 节点，两侧 EPC / PCC 同时并行建立 QCI 1 语音承载。",
+          "LTE 路线 5.2 只给了 VoLTE 呼叫的“主线”。本模块把它拆到每一跳：主叫侧路径为 UE-A → P-CSCF-A → S-CSCF-A → 主叫 TAS，被叫侧路径为 I-CSCF-B → S-CSCF-B → 被叫 TAS → P-CSCF-B → UE-B。",
           "理解这条路径的关键是两张“路由表”：主叫侧沿用注册时拿到的 **Service-Route**（UE 把 P-CSCF 和它预置成 Route），被叫侧靠 **HSS 查询**找到被叫当前的 S-CSCF，再沿注册时记录的 **Path** 找回 P-CSCF-B（见 1.2、3.2）。"
         ],
         table: {
@@ -28,7 +29,10 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "主叫 INVITE 里有什么",
-        p: ["下面是一条主叫 INVITE 的关键头域（示例，号码与地址均为虚构，域名用 3GPP 公开格式）。每个头都有明确用途，排障时要逐一核对。"],
+        p: [
+          "**主叫 INVITE** 的关键头域包括 Request-URI、Route、P-Preferred-Identity、P-Access-Network-Info、Supported、Security-Verify 等，分别负责被叫标识、预置路由、身份、接入位置、能力声明和安全协商。",
+          "下面是一条主叫 INVITE 的关键头域（示例，号码与地址均为虚构，域名用 3GPP 公开格式）。每个头都有明确用途，排障时要逐一核对。"
+        ],
         table: {
           head: ["头域 / 字段", "示例取值", "作用"],
           rows: [
@@ -47,6 +51,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "完整时序：带 precondition 的主被叫",
+        p: [
+          "带 precondition 的 VoLTE 呼叫中，被叫用 183 + 100rel 带回 SDP answer，两侧并行建立 QCI 1 承载，主叫用 UPDATE 报告资源就绪，双方前提都满足后被叫才发 180 振铃。"
+        ],
         flow: `sequenceDiagram
     participant UEA as UE-A
     participant PA as P-CSCF-A
@@ -85,6 +92,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "被叫侧的三个特别环节",
+        p: [
+          "VoLTE 被叫侧有三个特别环节：空闲态 UE-B 的寻呼、S-CSCF-B 触发被叫 TAS 做域选择与业务，以及被叫终端等双方资源都就绪后才振铃的应答节奏。"
+        ],
         steps: [
           "**被叫寻呼**：UE-B 若处于 RRC 空闲态，INVITE 到达 PGW 后经 SGW 触发 Downlink Data Notification，MME 发起寻呼。为了让 IMS 信令寻呼比普通数据更优先，P-CSCF 可给 SIP 包打特定 DSCP，SGW / MME 据此采用不同寻呼策略，这就是 TS 23.401 中的 **寻呼策略区分（Paging Policy Differentiation）**，是否启用因运营商而异。",
           "**被叫域选择与业务**：S-CSCF-B 先触发被叫 TAS / SCC AS。若被叫当前在 LTE 但不支持 IMS 语音、或 IMS 未注册，T-ADS 可能把呼叫转去电路域（见 5.1）；若被叫忙，TAS 执行呼叫等待或遇忙前转（见 4.4）。",
@@ -109,7 +119,10 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "呼叫释放与常见失败响应",
-        p: ["正常挂机：任一方发 **BYE**，对端回 200 OK。P-CSCF 看到 BYE 后向 PCRF 发 Rx **STR**（会话终止），PCRF 经 Gx 删除规则，PGW 发 Delete Bearer Request，QCI 1 承载释放，QCI 5 默认承载保留。振铃中主叫放弃则发 **CANCEL**，被叫对 INVITE 回 487 Request Terminated。"],
+        p: [
+          "VoLTE 呼叫正常释放靠 **BYE**（振铃中放弃用 **CANCEL**），P-CSCF 随后经 Rx STR 触发删除 QCI 1 承载；呼叫失败时常见 403、404、480、486、488、503、580 等响应码。",
+          "正常挂机：任一方发 **BYE**，对端回 200 OK。P-CSCF 看到 BYE 后向 PCRF 发 Rx **STR**（会话终止），PCRF 经 Gx 删除规则，PGW 发 Delete Bearer Request，QCI 1 承载释放，QCI 5 默认承载保留。振铃中主叫放弃则发 **CANCEL**，被叫对 INVITE 回 487 Request Terminated。"
+        ],
         table: {
           head: ["响应码", "常见含义", "典型原因 / 排查方向"],
           rows: [
@@ -126,7 +139,10 @@ Object.assign(window.LESSONS["ims"], {
         tip: "统计“SIP 层失败”时要剔除用户行为（主叫早挂 487、被叫拒接 603、被叫忙 486），否则接通率会被冤枉。具体口径见 6.1。"
       },
       {
-        h: "与 VoNR 呼叫的差异（一句话版）",
+        h: "VoNR 呼叫与 VoLTE 呼叫有什么差异？",
+        p: [
+          "**VoNR 呼叫**与 VoLTE 呼叫的 SIP / SDP 层完全相同，差异在接入网信息和承载层：PCRF / Gx / EPS 承载换成 PCF / N7 / QoS 流，语音用 5QI 1。"
+        ],
         list: [
           "SIP / SDP 层完全相同，IMS 不关心终端在 LTE 还是 NR，只是 P-Access-Network-Info 变成 3GPP-NR-FDD 或 3GPP-NR-TDD 类型。",
           "承载层由 PCRF / Gx / EPS 承载换成 PCF / N7 / QoS 流，语音用 5QI 1（见 4.2、5.4）。",
@@ -140,9 +156,10 @@ Object.assign(window.LESSONS["ims"], {
   "ims-bearer": {
     sections: [
       {
-        h: "为什么 IMS 要“管”承载",
+        h: "为什么 IMS 要“管”承载？",
         p: [
-          "IMS 是业务层，EPC / 5GC 是承载层，二者本来互不知道对方。可是语音需要有保障的带宽和时延，只有业务层知道“这通电话用什么编码、多大带宽、哪个端口”。**PCC 架构**把两层接起来：P-CSCF 作为 AF（应用功能）把 SDP 里的媒体信息告诉 PCRF，PCRF 生成策略下发给 PGW（PCEF），由 PGW 发起专用承载。",
+          "IMS 要“管”承载，是因为语音需要有保障的带宽和时延，而只有业务层知道编码、带宽和端口；**PCC 架构**通过 Rx、Gx 接口把 IMS 业务层与 EPC / 5GC 承载层接起来。",
+          "IMS 是业务层，EPC / 5GC 是承载层，二者本来互不知道对方。**PCC 架构**把两层接起来：P-CSCF 作为 AF（应用功能）把 SDP 里的媒体信息告诉 PCRF，PCRF 生成策略下发给 PGW（PCEF），由 PGW 发起专用承载。",
           "这样设计有三个好处：终端不能私自申请高优先级资源（防滥用）；QoS 和计费与真实的 SIP 会话绑定；会话结束资源立即回收。"
         ],
         table: {
@@ -157,7 +174,10 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "从 SDP 到 Rx AAR",
-        p: ["P-CSCF 解析 offer / answer 后，把每条 m= 行变成一个 **Media-Component-Description**。下表是 AAR 中与语音相关的主要 AVP（取值为示例）。"],
+        p: [
+          "P-CSCF 把 SDP 中每条 m= 行转换成 Rx AAR 里的一个 **Media-Component-Description**，PCRF 再按 TS 29.213 映射成 QoS：语音对应 QCI 1，视频对应 QCI 2。",
+          "下表是 AAR 中与语音相关的主要 AVP（取值为示例）。"
+        ],
         table: {
           head: ["AVP", "来源", "示例 / 说明"],
           rows: [
@@ -175,6 +195,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "专用承载建立：逐条消息",
+        p: [
+          "**语音专用承载**由 PCRF 经 Gx RAR 下发 QCI 1 规则触发，消息依次经 PGW、SGW、MME 到 eNB，eNB 做 GBR 准入后用 RRC 重配置增加语音 DRB。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant ENB as eNB
@@ -227,7 +250,10 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "GBR 怎么算：一个示例",
-        p: ["以 IPv6 承载、20 ms 一帧、不计 RTCP 为例（示例计算，实际取值以运营商配置为准）："],
+        p: [
+          "语音 GBR 远高于编码速率：以 IPv6、20 ms 一帧为例，AMR-WB 12.65 kbps 和 EVS 13.2 kbps 在 IP 层都约为 37.2 kbps，因为 RTP + UDP + IPv6 头就占 60 字节。",
+          "以 IPv6 承载、20 ms 一帧、不计 RTCP 为例（示例计算，实际取值以运营商配置为准）："
+        ],
         table: {
           head: ["项目", "AMR-WB 12.65 kbps", "EVS 13.2 kbps"],
           rows: [
@@ -245,6 +271,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "标准化 QoS 特性：4G 与 5G 对照",
+        p: [
+          "IMS 业务在 4G 和 5G 使用编号相同的标准化 QoS：SIP 信令用 QCI 5 / 5QI 5，语音用 QCI 1 / 5QI 1，视频通话用 QCI 2 / 5QI 2（TS 23.203、TS 23.501）。"
+        ],
         table: {
           head: ["用途", "4G QCI", "5G 5QI", "资源类型", "优先级（4G / 5G）", "包时延预算", "丢包率"],
           rows: [
@@ -256,7 +285,10 @@ Object.assign(window.LESSONS["ims"], {
         after: ["数值来自 TS 23.203（QCI）与 TS 23.501（5QI）的标准化表，优先级数值越小越优先。5G 中 P-CSCF 对接 PCF（N5 或 Rx），PCF 经 N7 通知 SMF，SMF 经 AMF 让 gNB 增加一条 5QI 1 的 QoS 流，再由 SDAP 把它映射到语音 DRB（见 5.4）。"]
       },
       {
-        h: "承载异常时 IMS 怎么反应",
+        h: "承载异常时 IMS 怎么反应？",
+        p: [
+          "承载异常时，PGW / PCRF 经 Gx、Rx 通知 P-CSCF，IMS 侧通常结束会话：建立失败常见 580 / CANCEL / BYE，通话中承载丢失则 P-CSCF 可代表用户发 BYE 释放两侧会话。"
+        ],
         table: {
           head: ["场景", "网络通知路径", "常见处理"],
           rows: [
@@ -276,6 +308,9 @@ Object.assign(window.LESSONS["ims"], {
     sections: [
       {
         h: "从窄带到超宽带：三代语音编码",
+        p: [
+          "VoLTE / VoNR 的语音编码有三代：**AMR**（窄带，兼容 2G/3G 电路域）、**AMR-WB**（宽带，VoLTE 基线高清语音）和 **EVS**（最高全带，抗丢包更强），都按 20 ms 一帧工作。"
+        ],
         table: {
           head: ["编码", "采样率", "音频带宽", "速率（kbps）", "规范", "在 VoLTE / VoNR 中的地位"],
           rows: [
@@ -310,6 +345,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "RTP：每个语音包的“信封”",
+        p: [
+          "**RTP**（RFC 3550）是承载每个语音包的协议，固定头 12 字节，用负载类型、序号、时间戳和 SSRC 标明编码、检测丢包乱序并区分媒体流。"
+        ],
         table: {
           head: ["字段", "长度", "语音中的用法"],
           rows: [
@@ -325,6 +363,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "RTCP：媒体质量的“回执”",
+        p: [
+          "**RTCP** 是 RTP 媒体流的质量回执，SR / RR 报告携带丢包、抖动和时间戳信息，可算出对端视角的丢包率、抖动和往返时延。"
+        ],
         table: {
           head: ["RTCP 包", "内容", "能算出什么"],
           rows: [
@@ -342,6 +383,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "速率自适应：CMR、RTCP-APP 与 ANBR",
+        p: [
+          "VoLTE 语音速率自适应有三种手段：RTP 负载头中的 **CMR**、TS 26.114 定义的 **RTCP-APP**，以及 R14 起基站经 MAC CE 推荐比特率的 **ANBR**。"
+        ],
         list: [
           "**CMR（Codec Mode Request）**：AMR / AMR-WB / EVS 的 RTP 负载头里有一个字段，接收端用它请求对端改用某个速率，例如覆盖变差时请求降到 AMR-WB 12.65 甚至更低。",
           "**RTCP-APP**：TS 26.114 定义的速率 / 冗余调整请求，可在 RTCP 中携带，适合更复杂的自适应。",
@@ -351,6 +395,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "时延与抖动缓冲：端到端预算",
+        p: [
+          "语音端到端时延由编码、空口、核心网与传输、抖动缓冲、解码播放五段组成，ITU-T G.114 建议单向口到耳时延控制在 150 ms 以内为佳。"
+        ],
         table: {
           head: ["环节", "时延来源", "说明"],
           rows: [
@@ -365,6 +412,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "视频通话与转码",
+        p: [
+          "视频通话以 GSMA IR.94 为基线，视频走 QCI 2 / 5QI 2；双方没有共同编码或与电路域 / PSTN 互通时需要媒体网关转码，代价是时延增加、音质下降。"
+        ],
         list: [
           "视频通话（ViLTE / 5G 视频）以 GSMA IR.94 为基线，视频编码常见 H.264，较新终端也支持 H.265；视频媒体走 QCI 2 / 5QI 2，音频仍走 QCI 1 / 5QI 1。",
           "当双方没有共同编码（如 EVS 对端只支持 AMR-NB），或与电路域 / PSTN 互通（G.711）时，需要媒体网关做**转码**（见 5.2），转码会增加时延并降低音质。",
@@ -401,13 +451,17 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "号码显示：OIP / OIR 与 Privacy",
         p: [
+          "**OIP / OIR** 决定被叫能否看到主叫号码：网络担保的主叫身份写在 P-Asserted-Identity 中，用户隐藏号码时带 Privacy: id，由被叫侧 TAS / P-CSCF 决定是否呈现。",
           "主叫身份由 P-CSCF 校验后写入 **P-Asserted-Identity**（RFC 3325），这是网络“担保”的身份，不同于终端自己写的 From 头。用户想隐藏号码时，在请求中带 **Privacy: id**（RFC 3323），或由主叫 TAS 按 OIR 签约自动加上。",
           "隐藏号码不是把 P-Asserted-Identity 删掉，而是在信任域内继续携带（便于计费、紧急呼叫和合法监听），只在送给不可信的一方时去掉；被叫侧的 TAS / P-CSCF 根据 Privacy 和被叫的 OIP 签约决定是否呈现给被叫终端。From 头通常同时被改成匿名格式。"
         ],
         tip: "“来电显示号码格式不对”（多了国家码、少了前缀）多半是被叫侧 TAS 的号码呈现规整策略问题，而不是主叫终端问题。"
       },
       {
-        h: "呼叫前转（CDIV）怎么实现",
+        h: "呼叫前转（CDIV）怎么实现？",
+        p: [
+          "**呼叫前转（CDIV）** 由被叫 TAS 实现：前转条件（无条件、遇忙、无应答、不可达、未登录）满足后，TAS 把 INVITE 的 Request-URI 改成前转目标并加入 History-Info，再交回 S-CSCF 路由。"
+        ],
         flow: `sequenceDiagram
     participant A as 主叫侧
     participant S as 被叫 S-CSCF
@@ -444,6 +498,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "保持、等待、会议：用 SDP 和 REFER 实现",
+        p: [
+          "保持、呼叫等待、会议和呼叫转移都复用现有 SIP 机制：**HOLD** 改 SDP 方向属性，**CW** 在新 INVITE 中带 Alert-Info，**CONF** 和 **ECT** 依靠 REFER。"
+        ],
         table: {
           head: ["业务", "核心机制", "信令要点"],
           rows: [
@@ -457,6 +514,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "呼叫限制与匿名拒绝",
+        p: [
+          "**呼叫限制**由 TAS 执行：呼出限制在主叫 TAS，呼入限制和匿名呼叫拒绝（ACR）在被叫 TAS，规则用 XML 文档描述，用户可经 Ut 接口修改。"
+        ],
         list: [
           "**呼出限制**（如限制所有呼出、限制国际呼出、限制国际呼出但允许回归属国）由主叫 TAS 在主叫会话中执行。",
           "**呼入限制**（如限制所有呼入、漫游时限制呼入）由被叫 TAS 执行，拒绝时常见返回 603 Decline，因实现而异。",
@@ -467,7 +527,8 @@ Object.assign(window.LESSONS["ims"], {
       {
         h: "Ut 接口：在手机上设置业务",
         p: [
-          "电路域用 USSD / SS 消息设置前转；IMS 用 **Ut 接口**：终端以 **XCAP**（RFC 4825，基于 HTTP）读写 TAS 上的业务配置文档（TS 24.623）。鉴权常用 **GBA**（TS 33.220，借助 SIM 卡生成密钥），经认证代理（AP / NAF）到达 XCAP 服务器，也有网络使用 HTTP 摘要鉴权。"
+          "**Ut 接口**是终端在手机上设置 IMS 补充业务的接口：终端以 XCAP（基于 HTTP）读写 TAS 上的业务配置文档，鉴权常用 GBA。",
+          "电路域用 USSD / SS 消息设置前转，IMS 则改用 Ut 接口（**XCAP** 规范为 RFC 4825，业务配置文档见 TS 24.623）。鉴权常用 **GBA**（TS 33.220，借助 SIM 卡生成密钥），经认证代理（AP / NAF）到达 XCAP 服务器，也有网络使用 HTTP 摘要鉴权。"
         ],
         table: {
           head: ["常见问题", "原因", "排查方向"],
@@ -487,7 +548,10 @@ Object.assign(window.LESSONS["ims"], {
     sections: [
       {
         h: "短信在 4G / 5G 的几条路",
-        p: ["短信本身（TPDU：SMS-SUBMIT、SMS-DELIVER 等）几十年没变，变的是“装进什么信封、走哪条路”。终端和网络可以选择："],
+        p: [
+          "4G / 5G 短信有四种承载方式：SMS over SGs、SMS in MME、SMS over IP（IMS 短信）和 5G SMS over NAS，其中 IMS 短信是 VoLTE / VoNR 终端的主流方式。",
+          "短信本身（TPDU：SMS-SUBMIT、SMS-DELIVER 等）几十年没变，变的是“装进什么信封、走哪条路”。终端和网络可以选择："
+        ],
         table: {
           head: ["方式", "承载", "关键网元", "适用场景"],
           rows: [
@@ -501,6 +565,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "SIP MESSAGE 里的短信",
+        p: [
+          "**IMS 短信**用 SIP MESSAGE 承载，Content-Type 为 application/vnd.3gpp.sms，消息体是 RP 层消息；终端注册时要在 Contact 中带 +g.3gpp.smsip 声明能力。"
+        ],
         list: [
           "终端在 IMS 注册时，Contact 头带 **+g.3gpp.smsip** 特性标签，表示自己能收发 IMS 短信；S-CSCF 再通过第三方注册告诉 IP-SM-GW。",
           "短信用 **SIP MESSAGE** 方法（RFC 3428）承载，Content-Type 为 **application/vnd.3gpp.sms**，消息体是二进制的 **RP 层消息**（RP-DATA / RP-ACK / RP-ERROR），RP-DATA 里再装 TPDU。",
@@ -512,6 +579,9 @@ Object.assign(window.LESSONS["ims"], {
       ,
       {
         h: "主叫短信（MO）流程",
+        p: [
+          "主叫短信（MO）经 P-CSCF、S-CSCF 按 iFC 送到 IP-SM-GW，再由 IP-SM-GW 以电路域方式提交给短信中心；提交成败以 RP-ACK / RP-ERROR 为准，而不是 SIP 的 202 / 200。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant P as P-CSCF
@@ -537,6 +607,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "被叫短信（MT）与域选择",
+        p: [
+          "被叫短信（MT）由短信中心经 HLR / HSS 查到 IP-SM-GW，IP-SM-GW 做被叫域选择：用户 IMS 已注册且带 smsip 能力时优先走 IMS，否则或投递失败时改走电路域 MSC、SGs 或 MME。"
+        ],
         steps: [
           "短信中心向 HLR / HSS 发路由查询（如 SRI-for-SM）。用户在 IMS 注册时 IP-SM-GW 已把自己的地址登记到 HSS，所以查询结果可以指向 IP-SM-GW。",
           "短信中心把短信发给 IP-SM-GW。IP-SM-GW 做**被叫域选择**：用户 IMS 已注册且带 smsip 能力，优先走 IMS；否则或 IMS 投递失败时，可改走电路域 MSC、SGs 或 MME。",
@@ -553,7 +626,10 @@ Object.assign(window.LESSONS["ims"], {
         }
       },
       {
-        h: "IMS 短信与 SGs 短信对比",
+        h: "IMS 短信与 SGs 短信有什么区别？",
+        p: [
+          "SMS over SGs 依赖联合附着和 MSC，随 2G/3G 退网逐步减少；SMS over IP 依赖 IMS 注册和 IP-SM-GW，可回退电路域投递，是 VoLTE / VoNR 的默认方式。"
+        ],
         table: {
           head: ["比较项", "SMS over SGs", "SMS over IP"],
           rows: [
@@ -569,6 +645,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "常见问题",
+        p: [
+          "IMS 短信故障多集中在四类：能力声明与触发配置（smsip、iFC、第三方注册）、RP 层失败、域选择回退与重试、长短信分段丢失。"
+        ],
         table: {
           head: ["现象", "可能原因", "排查方向"],
           rows: [
@@ -603,7 +682,10 @@ Object.assign(window.LESSONS["ims"], {
         }
       },
       {
-        h: "终端如何识别“这是紧急号码”",
+        h: "终端如何识别“这是紧急号码”？",
+        p: [
+          "终端靠三种来源识别紧急号码：终端 / SIM 卡内置列表、MME 在 Attach / TAU Accept 中下发的 Emergency Number List，以及 P-CSCF 用 380 Alternative Service 等方式兜底识别。"
+        ],
         list: [
           "**终端 / SIM 卡内置列表**：如 112、911，以及 SIM 卡紧急号码文件中的号码。",
           "**网络下发列表**：MME 在 Attach Accept / TAU Accept 中下发 Emergency Number List（R15 起还有扩展紧急号码列表），让终端识别本地紧急号码及其类别（警察、火警、急救等）。",
@@ -613,6 +695,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "接入层与 EPC 的准备",
+        p: [
+          "IMS 紧急呼叫需要接入层和 EPC 先做准备：eNB 在 SIB1 广播 ims-EmergencySupport，MME 设置 EMC BS 指示，终端再建立不带 APN 的紧急 PDN 连接或做 EPS 紧急附着。"
+        ],
         steps: [
           "eNB 在 SIB1 中广播 **ims-EmergencySupport**，表示该小区支持受限状态终端发起 IMS 紧急呼叫。",
           "MME 在附着 / TAU 接受消息的 EPS 网络特性中设置**紧急承载业务支持（EMC BS）**指示；该指示为否时，终端会选择电路域（CSFB 或直接 2G/3G）打紧急电话。",
@@ -623,6 +708,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "IMS 侧流程：E-CSCF 与 LRF",
+        p: [
+          "IMS 紧急会话由 P-CSCF 交给服务网的 **E-CSCF**，E-CSCF 借助 **LRF** 根据小区信息或终端位置确定目标 PSAP，再直接或经 BGCF / MGCF 送达。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant P as P-CSCF
@@ -648,6 +736,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "紧急呼叫的语音连续性与 5G",
+        p: [
+          "紧急呼叫的语音连续性依靠三种机制：LTE 上锚定在 EATF 的**紧急 SRVCC**、5G SA 回落到 E-UTRA 的**紧急业务回落**，以及网络不支持 IMS 紧急时改走电路域。"
+        ],
         table: {
           head: ["场景", "机制"],
           rows: [
@@ -660,6 +751,9 @@ Object.assign(window.LESSONS["ims"], {
       },
       {
         h: "常见问题与验证方法",
+        p: [
+          "IMS 紧急呼叫问题常见于 EMC BS 未置位导致走 CSFB、紧急 APN 未配置、LRF 映射数据错误和本地紧急号码列表未下发，验证只能在允许的测试环境中进行。"
+        ],
         table: {
           head: ["问题", "可能原因", "排查方向"],
           rows: [

@@ -26,7 +26,10 @@ Object.assign(window.LESSONS["lte"], {
         ]
       },
       {
-        h: "空闲态要做哪些事",
+        h: "空闲态要做哪些事？",
+        p: [
+          "**空闲态（RRC_IDLE）** 的终端要自主完成 PLMN 选择、小区选择、小区重选、位置登记（TAU）以及监听寻呼与系统消息；可驻留的小区按条件分为适合、可接受、禁止、保留四类。"
+        ],
         list: [
           "**PLMN 选择**：NAS 层决定在哪个运营商网络上注册，AS 层负责搜索并上报可用 PLMN。",
           "**小区选择**：开机或回到空闲态时，找到一个“适合小区”（suitable cell）驻留。",
@@ -70,7 +73,7 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "重选的测量启动条件",
-        p: ["为了省电，终端并不总是测量邻区，而是由服务小区质量决定是否启动："],
+        p: ["**重选测量是否启动**取决于服务小区质量：服务小区低于 SIB3 中的 s-IntraSearch / s-NonIntraSearch 门限时才必须测同频或同 / 低优先级异频，高优先级频点则始终要测。", "为了省电，终端不会一直测量邻区，各类测量的启动条件如下："],
         table: {
           head: ["测量类型", "何时必须测量", "参数（SIB3）"],
           rows: [
@@ -83,7 +86,7 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "基于优先级的异频 / 异系统重选",
-        p: ["每个频点有一个绝对优先级 **cellReselectionPriority**（0–7，0 最低），服务频点优先级在 SIB3，异频在 SIB5，UTRA / GERAN 在 SIB6 / SIB7。网络也可以在 RRCConnectionRelease 中下发专用优先级（配合 T320 有效期），覆盖广播值。"],
+        p: ["异频 / 异系统重选按频点**绝对优先级**判断：高优先级频点够好就重选过去，同优先级按 R 准则排序，低优先级只有在服务小区变差时才去。", "每个频点有一个绝对优先级 **cellReselectionPriority**（0–7，0 最低），服务频点优先级在 SIB3，异频在 SIB5，UTRA / GERAN 在 SIB6 / SIB7。网络也可以在 RRCConnectionRelease 中下发专用优先级（配合 T320 有效期），覆盖广播值。"],
         table: {
           head: ["目标频点优先级", "重选条件（基于 RSRP 的版本）", "说明"],
           rows: [
@@ -99,6 +102,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "同频（及同优先级）重选：R 准则",
+        p: [
+          "同频及同优先级异频重选使用 **R 准则**：服务小区 R 值加迟滞 Qhyst，邻区 R 值减偏置 Qoffset，某邻区持续排名第一达到 Treselection 才重选。"
+        ],
         list: [
           "服务小区：Rs = Qmeas,s + Qhyst − Qoffsettemp",
           "邻区：Rn = Qmeas,n − Qoffset − Qoffsettemp",
@@ -125,7 +131,10 @@ Object.assign(window.LESSONS["lte"], {
   "lte-access": {
     sections: [
       {
-        h: "什么时候需要随机接入",
+        h: "什么时候需要随机接入？",
+        p: [
+          "**随机接入**用于空闲态初始接入、RRC 连接重建、切换接入目标小区，以及连接态数据到达但已失去上行同步（或无 SR 资源）等场景。"
+        ],
         list: [
           "从 RRC_IDLE 初始接入（主叫、被叫寻呼响应、TAU 等）。",
           "RRC 连接重建（见 3.5）。",
@@ -137,6 +146,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "竞争随机接入：四步",
+        p: [
+          "**竞争随机接入**分四步：Msg1 发前导、Msg2 收随机接入响应、Msg3 发 RRCConnectionRequest、Msg4 完成竞争解决，回显与自己所发一致的终端才把 TC-RNTI 转为 C-RNTI。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant eNB
@@ -159,6 +171,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "PRACH 配置与功率攀升",
+        p: [
+          "**PRACH 配置**由前导格式、prach-ConfigIndex、Ncs 和 rootSequenceIndex 等参数决定；前导发送失败时终端按 powerRampingStep 逐次提升功率，达到 preambleTransMax 仍失败则上报随机接入问题。"
+        ],
         list: [
           "**前导格式**：格式 0–3 用于 FDD 和 TDD，序列长度 839，格式之间循环前缀和序列重复次数不同，对应不同的最大小区半径；格式 4 只用于 TDD 的 UpPTS，序列长度 139，覆盖很小。",
           "**prach-ConfigIndex**：决定前导格式以及 PRACH 出现在哪些帧、子帧（物理层细节见 2.4）。",
@@ -170,6 +185,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "RRC 连接建立与建立原因",
+        p: [
+          "**RRC 连接建立**由 RRCConnectionRequest、RRCConnectionSetup、RRCConnectionSetupComplete 三条消息完成，前两条走 SRB0，最后一条在 SRB1 上携带 NAS 消息；请求中的 establishmentCause 标明接入原因。"
+        ],
         table: {
           head: ["消息", "承载", "关键内容"],
           rows: [
@@ -187,6 +205,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "从 RRC 连接到初始上下文建立",
+        p: [
+          "RRC 连接建立后，eNB 用 Initial UE Message 把 NAS 消息送给 MME，MME 下发 Initial Context Setup Request，eNB 依次激活 AS 安全、建立 SRB2 与 DRB，回复 Response 后 E-RAB 建立完成。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant eNB
@@ -210,6 +231,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "接入失败的分段排查",
+        p: [
+          "接入失败要按 Msg1、Msg2、Msg3、Msg4 直到 E-RAB 建立逐段定位，卡在哪一步，问题就在对应环节：上行覆盖与干扰、PRACH 参数、基站拥塞或核心网拒绝。"
+        ],
         table: {
           head: ["现象", "可能原因", "先查什么"],
           rows: [
@@ -246,6 +270,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "测量量与上报映射",
+        p: [
+          "LTE 连接态测量上报的主要是 **RSRP**（反映覆盖）和 **RSRQ**（反映质量与负载干扰），都以编码值上报；路测软件里的 SINR 多为终端芯片或仪表自行计算。"
+        ],
         list: [
           "**RSRP**：参考信号接收功率，反映覆盖，上报范围 −140 ~ −44 dBm，映射为 0–97（TS 36.133）。",
           "**RSRQ** = N × RSRP / RSSI（N 为测量带宽内的 RB 数），反映质量与负载干扰，基础上报范围 −19.5 ~ −3 dB，映射 0–34；后续版本扩展了范围。",
@@ -256,7 +283,7 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "测量事件定义",
-        p: ["以下为进入条件（TS 36.331）。Ms / Mp 为服务小区（或 PCell）测量值，Mn 为邻区测量值；Ofn / Ofp 为频点偏置（offsetFreq），Ocn / Ocp 为小区个体偏置（CIO），Hys 为迟滞，Off 为事件偏置（如 a3-Offset）。"],
+        p: ["LTE 测量事件（TS 36.331）中，A1–A6 用于同系统、B1 和 B2 用于异系统；A1、A2、A4、B1 比较绝对门限，A3、A6 与服务小区做相对比较，A3 最常用于同频切换。", "下表为各事件的进入条件。Ms / Mp 为服务小区（或 PCell）测量值，Mn 为邻区测量值；Ofn / Ofp 为频点偏置（offsetFreq），Ocn / Ocp 为小区个体偏置（CIO），Hys 为迟滞，Off 为事件偏置（如 a3-Offset）。"],
         table: {
           head: ["事件", "进入条件", "常见用途"],
           rows: [
@@ -274,6 +301,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "A3 事件手算示例",
+        p: [
+          "**A3 事件**进入时 a3-Offset 与 hysteresis 效果相加，邻区要比服务小区强过 Off + Hys 并持续 timeToTrigger 才上报；示例中邻区只强 3 dB，恰好还不触发。"
+        ],
         table: {
           head: ["参数", "示例取值"],
           rows: [
@@ -291,6 +321,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "迟滞、TTT 与层 3 滤波",
+        p: [
+          "**hysteresis、timeToTrigger 和层 3 滤波**都用来抑制测量抖动：调大能减少乒乓和误切换，但切换变晚；调小切换及时，但乒乓和信令开销增加。"
+        ],
         list: [
           "**hysteresis**：进入和离开条件之间留出余量，避免测量值在门限附近抖动时反复进出。",
           "**timeToTrigger（TTT）**：进入条件需持续满足的时间，取值为一组离散值（0、40、64、80、100、128、160、256、320、480、512、640、1024、1280、2560、5120 ms）。",
@@ -307,6 +340,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "测量间隙与 s-Measure",
+        p: [
+          "**测量间隙（gap）** 是单射频终端暂停服务小区收发、去测异频或异系统的时间段，期间不能调度该终端；**s-Measure** 则让终端在服务小区足够好时不测邻区。"
+        ],
         list: [
           "单射频终端在同一时刻只能接收一个频点，测异频或异系统时需要暂停服务小区的收发，这段时间就是**测量间隙（gap）**。",
           "LTE 定义了两种常用模式：**gp0** 每 40 ms 一个 6 ms 间隙，**gp1** 每 80 ms 一个 6 ms 间隙。间隙期间不能调度该终端，会直接降低速率。",
@@ -341,6 +377,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "基于 X2 的切换流程",
+        p: [
+          "**X2 切换**用于 eNB 间有 X2 且 MME 不变的场景：源、目标 eNB 经 X2 完成切换准备，终端接入目标小区后，目标 eNB 发 Path Switch Request 让核心网切换下行路径。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant S as 源 eNB
@@ -373,6 +412,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "基于 S1 的切换",
+        p: [
+          "**S1 切换**用于无 X2、需要更换 MME 或策略要求的场景，准备阶段和状态传递都经 MME 中转。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant S as 源 eNB
@@ -397,7 +439,10 @@ Object.assign(window.LESSONS["lte"], {
         ]
       },
       {
-        h: "异系统移动性：切换与重定向",
+        h: "异系统移动性：切换与重定向有什么区别？",
+        p: [
+          "LTE 到 2G / 3G 的异系统移动性有 PS 切换、小区改变命令（CCO）和重定向三种方式：切换中断短但需核心网与目标网络支持，重定向实现简单但中断较长。"
+        ],
         table: {
           head: ["方式", "空口消息", "特点"],
           rows: [
@@ -411,6 +456,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "切换中的关键定时器与安全",
+        p: [
+          "切换中最关键的定时器是 **T304**：终端收到切换命令时启动、随机接入目标小区成功后停止，超时即切换失败并触发 RRC 重建；切换时 KeNB 还要派生为新的 KeNB*。"
+        ],
         list: [
           "**T304**：终端收到带 mobilityControlInfo 的重配置时启动，目标小区随机接入成功后停止；超时即切换失败，触发 RRC 重建（原因 handoverFailure，见 3.5）。",
           "**源 eNB 保护定时器**：X2 切换中源 eNB 用 TX2RELOCoverall 等待 UE Context Release，超时则自行释放资源；取值因厂家而异。",
@@ -420,6 +468,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "切换失败的分段排查",
+        p: [
+          "切换失败可按无测量报告、准备失败、执行失败、完成失败四段定位，其中准备失败主要是网络侧问题，执行失败主要是空口问题。"
+        ],
         table: {
           head: ["失败环节", "信令表现", "常见原因"],
           rows: [
@@ -438,8 +489,8 @@ Object.assign(window.LESSONS["lte"], {
   "lte-rlf": {
     sections: [
       {
-        h: "什么是无线链路失败（RLF）",
-        p: ["连接态终端持续监测 PCell 的下行链路质量。当链路已经无法可靠收发时，终端判定**无线链路失败**，不再被动等待，而是主动发起 RRC 连接重建，尝试在一个可用小区上恢复连接。RLF 是掉线、切换失败等问题的“终端视角”记录。"],
+        h: "什么是无线链路失败（RLF）？",
+        p: ["**无线链路失败（RLF）** 是连接态终端判定 PCell 下行链路已无法可靠收发的结果，由 T310 超时、MAC 随机接入问题或 RLC 达到最大重传触发，随后终端主动发起 RRC 连接重建。", "连接态终端持续监测 PCell 的下行链路质量。当链路已经无法可靠收发时，终端判定**无线链路失败**，不再被动等待，而是主动发起 RRC 连接重建，尝试在一个可用小区上恢复连接。RLF 是掉线、切换失败等问题的“终端视角”记录。"],
         table: {
           head: ["触发条件", "说明"],
           rows: [
@@ -452,6 +503,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "失步检测：Qout / Qin 与 N310 / T310 / N311",
+        p: [
+          "终端物理层按 **Qout / Qin** 判断失步与同步：连续 N310 次失步启动 T310，期间收到连续 N311 次同步则链路恢复，T310 超时则判定 RLF。"
+        ],
         list: [
           "物理层按 TS 36.133 的要求评估下行质量：估计“假想 PDCCH”的误块率，劣于 **Qout**（约 10% 误块率对应的质量）上报失步，优于 **Qin**（约 2%）上报同步。",
           "**N310**：连续多少次失步指示后启动 T310。",
@@ -469,6 +523,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "RRC 连接重建流程",
+        p: [
+          "**RRC 连接重建**是终端在 RLF 后于 T311 内选到适合小区、在 T301 内完成重建请求与响应、再通过重配置恢复 SRB2 和 DRB 的过程，前提是 AS 安全已激活。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant eNB
@@ -489,7 +546,10 @@ Object.assign(window.LESSONS["lte"], {
         ]
       },
       {
-        h: "重建为什么会失败",
+        h: "重建为什么会失败？",
+        p: [
+          "RRC 重建失败最常见的原因是所选小区没有该终端上下文（收到 RRCConnectionReestablishmentReject），其次是 T311、T301 超时；失败后终端回到 RRC_IDLE，对用户来说就是一次掉线。"
+        ],
         table: {
           head: ["现象", "原因", "说明"],
           rows: [
@@ -504,7 +564,7 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "RLF Report 与移动鲁棒性优化（MRO）",
-        p: ["R9 起，终端可以记录 RLF 时的测量信息（失败小区、邻区测量值、失败类型等），在下次连接时通过 rlf-InfoAvailable 指示网络，网络用 UEInformationRequest 取回 **rlf-Report**。eNB 之间通过 X2 的 RLF Indication、Handover Report 消息交换这些信息，自动判断切换问题类型："],
+        p: ["**移动鲁棒性优化（MRO）** 利用终端上报的 rlf-Report 和 eNB 间经 X2 交换的信息，把切换问题分为过晚切换、过早切换和切错小区三类，再据此调整 Off、TTT 或 CIO。", "R9 起，终端可以记录 RLF 时的测量信息（失败小区、邻区测量值、失败类型等），在下次连接时通过 rlf-InfoAvailable 指示网络，网络用 UEInformationRequest 取回 **rlf-Report**。eNB 之间通过 X2 的 RLF Indication、Handover Report 消息交换这些信息，自动判断切换问题类型："],
         table: {
           head: ["类型", "判断依据（简化）", "优化方向"],
           rows: [
@@ -522,8 +582,8 @@ Object.assign(window.LESSONS["lte"], {
   "lte-ca": {
     sections: [
       {
-        h: "为什么需要载波聚合",
-        p: ["LTE R8 单载波最大带宽 20 MHz。IMT-Advanced 要求更高的峰值速率（LTE-A 的目标是下行 1 Gbps、上行 500 Mbps 量级，见 TS 36.913），而运营商手里的频谱往往是分散在不同频段的零碎块。**载波聚合（CA，R10）** 把多个 R8 兼容的载波（成员载波，CC）捆在一起给同一个终端用，既提升峰值速率，又能把零散频谱变成一块“虚拟大带宽”。"],
+        h: "为什么需要载波聚合？",
+        p: ["LTE 需要**载波聚合（CA）**，是因为 R8 单载波最大只有 20 MHz，达不到 LTE-A 的峰值速率目标，而运营商的频谱又往往零散分布在不同频段。", "LTE R8 单载波最大带宽 20 MHz。IMT-Advanced 要求更高的峰值速率（LTE-A 的目标是下行 1 Gbps、上行 500 Mbps 量级，见 TS 36.913），而运营商手里的频谱往往是分散在不同频段的零碎块。**载波聚合（CA，R10）** 把多个 R8 兼容的载波（成员载波，CC）捆在一起给同一个终端用，既提升峰值速率，又能把零散频谱变成一块“虚拟大带宽”。"],
         list: [
           "R10：最多 5 个 CC，每个最大 20 MHz，总带宽最大 100 MHz。",
           "R13：增强型 CA，最多 32 个 CC（主要为配合非授权频谱等场景）。",
@@ -533,6 +593,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "三种聚合方式",
+        p: [
+          "**载波聚合**按成员载波的频谱位置分为带内连续、带内非连续和带间三种，其中带间聚合最常见，可兼顾覆盖与容量。"
+        ],
         table: {
           head: ["方式", "含义", "特点"],
           rows: [
@@ -546,6 +609,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "PCell 与 SCell",
+        p: [
+          "**PCell（主小区）** 承担 RRC、NAS、安全、PUCCH 和无线链路监测，始终激活；**SCell（辅小区）** 只提供额外的数据资源，可用 MAC CE 激活或去激活。"
+        ],
         table: {
           head: ["", "PCell（主小区）", "SCell（辅小区）"],
           rows: [
@@ -561,6 +627,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "SCell 配置、激活与跨载波调度",
+        p: [
+          "SCell 经 RRC 重配置添加后默认去激活，由 MAC CE 激活或去激活，再由 RRC 重配置删除或更换；调度方式分为自调度和跨载波调度两种。"
+        ],
         flow: `sequenceDiagram
     participant UE
     participant ENB as eNB
@@ -587,6 +656,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "速率估算与 UE 类别",
+        p: [
+          "LTE 终端的下行峰值速率由 **UE 类别**以及载波数、MIMO 层数、调制阶数共同决定，例如 Cat 4 约 150 Mbps、Cat 6 约 300 Mbps。"
+        ],
         table: {
           head: ["UE 类别", "下行峰值（约）", "典型实现"],
           rows: [
@@ -603,6 +675,9 @@ Object.assign(window.LESSONS["lte"], {
       },
       {
         h: "LTE-A 其他关键技术（R10–R12）",
+        p: [
+          "LTE-A（R10–R12）除载波聚合外，还引入了增强 MIMO、eICIC、中继、CoMP、双连接和下行 256QAM 等关键技术。"
+        ],
         table: {
           head: ["技术", "版本", "要点"],
           rows: [

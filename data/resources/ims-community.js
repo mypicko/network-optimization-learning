@@ -1,5 +1,5 @@
 // 社区精选资源 · IMS 与语音（B 站，浏览器模式挖掘 + 字幕审核后精选，格式同 data/resources/5g-community.js）
-// 生成时间：2026-12-05，2026-12-06、2026-12-08、2026-12-09 各补充一轮（按标题、简介和分集目录选入，推荐理由注明未逐句核对）。系列课按分集链接（?p=N）放进对应模块；无字幕的视频在推荐理由中注明未逐句核对
+// 生成时间：2026-12-05，2026-12-06、2026-12-08、2026-12-09、2026-12-12 各补充一轮（按标题、简介和分集目录选入，推荐理由注明未逐句核对）。系列课按分集链接（?p=N）放进对应模块；无字幕的视频在推荐理由中注明未逐句核对
 window.RESOURCES_COMMUNITY = window.RESOURCES_COMMUNITY || {};
 window.RESOURCES_COMMUNITY["ims"] = {
   "ims-history": [
@@ -181,6 +181,13 @@ window.RESOURCES_COMMUNITY["ims"] = {
       "url": "https://www.bilibili.com/video/BV1AC4y1D71a?p=137",
       "meta": "B 站 · 18分钟 · 第 137 集",
       "note": "华为网规网优课第 137 集：VoLTE 呼叫锚定，讲呼叫怎样被触发到 SCC AS 等应用服务器，第 138 集讲被叫侧"
+    },
+    {
+      "type": "video",
+      "title": "华为 LTE 网规网优课 · 第 138 集 VoLTE呼叫流程-被叫锚定",
+      "url": "https://www.bilibili.com/video/BV1AC4y1D71a?p=138",
+      "meta": "B 站 · 20分钟 · 第 138 集",
+      "note": "接第 137 集：被叫侧的锚定，即被叫 S-CSCF 按 iFC 把来话触发到应用服务器；按分集标题选入，未逐句核对"
     }
   ],
   "ims-mgw": [

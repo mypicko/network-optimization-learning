@@ -1,0 +1,39 @@
+# 每天把一批网址主动推给百度（普通收录 · API 提交），缩短百度发现新页面的时间；脚本见 tools/baidu-push.cjs
+# 需要仓库 Secret：BAIDU_PUSH_TOKEN（百度后台「普通收录 → API提交」示例里 token= 后面那串）。没配置时跳过，不报错
+# 可选仓库 Variable：BAIDU_PUSH_LIMIT（每天推几条，默认 10）
+name: 百度推送
+
+on:
+  schedule:
+    # UTC 00:41 = 北京时间 08:41。避开整点高峰，定时任务可能排队延迟
+    - cron: "41 0 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: baidu-push
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: 推送今天这一批网址
+        env:
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
+          BAIDU_PUSH_LIMIT: ${{ vars.BAIDU_PUSH_LIMIT }}
+        run: |
+          if [ -z "$BAIDU_PUSH_TOKEN" ]; then
+            echo "::warning::仓库还没有配置 BAIDU_PUSH_TOKEN，跳过百度推送"
+            exit 0
+          fi
+          node tools/baidu-push.cjs

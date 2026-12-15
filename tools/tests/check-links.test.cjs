@@ -17,7 +17,7 @@ test("链接巡检：收集真实数据里的链接，去重并带上位置，�
   assert.equal(new Set(urls).size, urls.length, "网址不重复");
   assert.ok(links.filter((l) => C.biliOf(l.url)).length > 200, "B 站视频应有 200 个以上");
   assert.ok(urls.some((u) => u.startsWith("https://www.3gpp.org/ftp/Specs/archive/")), "包含规范链接");
-  assert.ok(!urls.some((u) => /learn\.promptso\.top|stats\.promptso\.top|w3\.org|beian\.miit|\$\{/.test(u)), "跳过本站、命名空间、备案和代码模板");
+  assert.ok(!urls.some((u) => /learn\.promptso\.top|stats\.promptso\.top|w3\.org|schema\.org|beian\.miit|\$\{/.test(u)), "跳过本站、命名空间、备案和代码模板");
   const ims = links.find((l) => l.url.includes("BV16i5j6XEoG"));
   assert.match(ims.where[0], /^ims · .*漫游/);
 });

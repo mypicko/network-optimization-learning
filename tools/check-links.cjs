@@ -16,8 +16,8 @@ const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (
 const TIMEOUT_MS = 15000;
 const BILI_DELAY = [1500, 3000];
 const CONCURRENCY = 4;
-// 不检查的网址：命名空间、本站自身、统计脚本、ICP 备案查询（固定网址，且会拦截脚本访问）、代码里的网址模板
-const SKIP = [/^https?:\/\/www\.w3\.org\//, /^https:\/\/learn\.promptso\.top/, /^https:\/\/stats\.promptso\.top/, /^https:\/\/beian\.miit\.gov\.cn/, /\$\{/];
+// 不检查的网址：命名空间（XML 的 w3.org、结构化数据的 schema.org）、本站自身、统计脚本、ICP 备案查询（固定网址，且会拦截脚本访问）、代码里的网址模板
+const SKIP = [/^https?:\/\/www\.w3\.org\//, /^https?:\/\/schema\.org(\/|$)/, /^https:\/\/learn\.promptso\.top/, /^https:\/\/stats\.promptso\.top/, /^https:\/\/beian\.miit\.gov\.cn/, /\$\{/];
 
 // ---------- 收集链接（纯逻辑） ----------
 

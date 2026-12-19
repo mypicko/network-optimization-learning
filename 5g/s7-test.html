@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s7-test.html#resource","name":"路测与定点测试","description":"5G 移动通信「路测与定点测试」：掌握 DT 路测和 CQT 定点测试的目的、方法和适用场景；了解测试终端、扫频仪、后台分析软件各自的作用；能按测试规范设计测试路线和业务，并完成数据后处理","url":"https://learn.promptso.top/5g/s7-test.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 7：测试与优化","timeRequired":"PT4H","teaches":["掌握 DT 路测和 CQT 定点测试的目的、方法和适用场景","了解测试终端、扫频仪、后台分析软件各自的作用","能按测试规范设计测试路线和业务，并完成数据后处理"],"keywords":"DT（路测）, CQT（定点测试）, 测试终端, 扫频仪, 测试规范, 数据后处理, 覆盖率, MR（测量报告）","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 38.133","description":"§10 测量上报映射","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.133/"},{"@type":"CreativeWork","name":"3GPP TS 37.320","description":"MDT（最小化路测）","url":"https://www.3gpp.org/ftp/Specs/archive/37_series/37.320/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"路测与定点测试","item":"https://learn.promptso.top/5g/s7-test.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s7-test.html#quiz","mainEntity":[{"@type":"Question","name":"测试终端和扫频仪采到的数据有什么不同？","acceptedAnswer":{"@type":"Answer","text":"测试终端像普通手机一样驻留和做业务，只能测到它服务小区和配置要测的邻区，反映的是用户实际体验和信令过程；扫频仪不接入网络，可以扫到某频点上所有能收到的小区，适合查漏配邻区、重叠覆盖和外部干扰，但不反映业务体验。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.133/" target="_blank" rel="noopener"><code>TS 38.133</code></a> §10 测量上报映射</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/37_series/37.320/" target="_blank" rel="noopener"><code>TS 37.320</code></a> MDT（最小化路测）</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>测试终端和扫频仪采到的数据有什么不同？</summary><p>测试终端像普通手机一样驻留和做业务，只能测到它服务小区和配置要测的邻区，反映的是用户实际体验和信令过程；扫频仪不接入网络，可以扫到某频点上所有能收到的小区，适合查漏配邻区、重叠覆盖和外部干扰，但不反映业务体验。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-opt.html#swapped-feeder">怎么判断天馈接反？</a></li><li><a href="../interview-opt.html#dt-cqt">DT 和 CQT 有什么区别？</a></li><li><a href="../interview-opt.html#mr">MR 数据有什么用？和路测比有什么优缺点？</a></li></ul>
       <h2>实操任务</h2><p>为一条 3 km 的城市道路设计一份 DT 测试方案：写清测试路线、车速、业务类型（长呼 / 短呼 / 下载 / 上传）、要采集的指标和合格标准。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s6-kpi.html">← 上一模块<br><span>7.1 关键 KPI 与无线测量</span></a><a class="guide-next" href="s7-opt-flow.html">下一模块 →<br><span>7.3 优化流程：工程、日常与专项优化</span></a></nav>

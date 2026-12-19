@@ -128,6 +128,14 @@
 - [7.2 RCS 与 5G 消息](https://learn.promptso.top/ims/ims-rcs.html): 说出 RCS 的定位、GSMA Universal Profile 的作用以及 5G 消息与 RCS 的关系；理解 RCS 的能力发现、寻呼模式（SIP MESSAGE）与会话模式（MSRP）消息、文件传输的实现方式；了解 Chatbot…
 - [7.3 云化 IMS 与 IMS 数据通道](https://learn.promptso.top/ims/ims-cloud.html): 理解 IMS 从专用硬件到 NFV 虚拟化、再到云原生容器化的演进路线和收益；知道 5G 时代 IMS 与 5GC 交互方式的变化（P-CSCF 发现、N5 / Rx、服务化接口）；掌握 IMS 数据通道的基本原理：在通话中建立基于 SC…
 
+## 面试题
+
+- [通信工程师面试题](https://learn.promptso.top/interview.html): 共 120 道，附答案
+- [5G 面试题](https://learn.promptso.top/interview-5g.html): 覆盖 NR 空口、接入网、核心网和语音业务，共 30 道
+- [4G LTE 面试题](https://learn.promptso.top/interview-lte.html): 覆盖物理层、空口流程、移动性和 EPC 核心网，共 30 道
+- [VoLTE / IMS 面试题](https://learn.promptso.top/interview-ims.html): 覆盖 SIP、IMS 网元、注册、呼叫流程、语音连续性和问题定界，共 30 道
+- [网优面试题](https://learn.promptso.top/interview-opt.html): 覆盖、干扰、切换、接入、速率、测试和现场场景题，共 30 道
+
 ## 其他
 
 - [术语表](https://learn.promptso.top/glossary.html): 246 个 5G、4G、IMS 常用术语和缩写的中英文名称与释义

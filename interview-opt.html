@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网优面试题 30 道（附答案和追问） · 通途</title>
+  <meta name="description" content="网优面试题 30 道，覆盖、干扰、切换、接入、速率、测试和现场场景题，附答案。例如：dB 和 dBm 有什么区别？43 dBm 是多少瓦？RSRP 和 SINR 多少算好？下倾角怎么估算？机械下倾和电子下倾有什么区别？">
+  <link rel="canonical" href="https://learn.promptso.top/interview-opt.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script src="assets/theme.js?v=af7d24e7"></script>
+  <link rel="stylesheet" href="assets/style.css?v=05bb5e86">
+  <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","@id":"https://learn.promptso.top/interview-opt.html#faq","name":"网优面试题","url":"https://learn.promptso.top/interview-opt.html","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"mainEntity":[{"@type":"Question","name":"dB 和 dBm 有什么区别？43 dBm 是多少瓦？","url":"https://learn.promptso.top/interview-opt.html#dbm-w","acceptedAnswer":{"@type":"Answer","text":"dBm 是绝对功率，以 1 mW 为基准；dB 是两个功率的比值，是相对量。43 dBm = 10^(43/10) mW ≈ 20000 mW = 20 W。\n速算：30 dBm = 1 W，加 10 dB 是 10 倍，加 3 dB 约 2 倍。43 = 30 + 10 + 3，所以是 1 × 10 × 2 = 20 W。"}},{"@type":"Question","name":"RSRP 和 SINR 多少算好？","url":"https://learn.promptso.top/interview-opt.html#good-signal","acceptedAnswer":{"@type":"Answer","text":"没有统一标准，要看制式、场景和考核口径。路测中常见的参考是：RSRP 高于 −85 dBm 很好，−85～−95 dBm 较好，−95～−105 dBm 一般，低于 −110 dBm 往往体验差；SINR 高于 20 dB 很好，低于 0 dB 较差。\n回答时补上两点会更专业：5G 一般看 SS-RSRP / SS-SINR，和 LTE 的 CRS 测量不能直接对比；评估时看覆盖率（同时满足 RSRP 和 SINR 门限的采样点比例），而不是看单点。"}},{"@type":"Question","name":"下倾角怎么估算？机械下倾和电子下倾有什么区别？","url":"https://learn.promptso.top/interview-opt.html#downtilt","acceptedAnswer":{"@type":"Answer","text":"估算公式：下倾角 = arctan(H / D) + 垂直半功率角 / 2，H 是天线挂高（相对覆盖区），D 是覆盖边缘距离，这样主瓣上沿正好落在覆盖边缘。例如挂高 30 m、覆盖 300 m、垂直半功率角 7°：arctan(0.1) ≈ 5.7°，加 3.5°，约 9°。\n机械下倾是把天线整体压低，角度大了波形会变形，正前方收缩、两侧凸出；电子下倾是调整振子相位，各方向同时收缩，波形保持好。通常先用电子下倾，不够再加机械下倾。"}},{"@type":"Question","name":"驻波比高说明什么？怎么排查？","url":"https://learn.promptso.top/interview-opt.html#vswr","acceptedAnswer":{"@type":"Answer","text":"说明天馈系统阻抗不匹配，一部分功率被反射回来。工程上通常要求小于 1.5，过高会降低有效发射功率，严重时设备告警或关闭功放。\n常见原因：接头没拧紧、进水、馈线弯折或损坏、天线故障。排查方法是从设备端向天线端分段测量，用驻波测试仪的故障定位功能找到反射点的距离，再处理对应接头或更换部件。"}},{"@type":"Question","name":"链路预算是什么？一般哪个方向受限？","url":"https://learn.promptso.top/interview-opt.html#link-budget","acceptedAnswer":{"@type":"Answer","text":"从发射功率出发，加上天线增益，减去线损、穿透损耗、阴影余量、干扰余量等，和接收灵敏度比较，得到最大允许路径损耗，再用传播模型换算成覆盖半径。\n一般是上行受限，因为手机发射功率只有 23～26 dBm，远低于基站。5G 频段更高，上行更吃紧，所以才有上行载波聚合、补充上行和低频段打底这些做法。"}},{"@type":"Question","name":"3.5 GHz 的覆盖为什么不如 1.8 GHz？怎么弥补？","url":"https://learn.promptso.top/interview-opt.html#5g-coverage","acceptedAnswer":{"@type":"Answer","text":"频率高，空间损耗大：自由空间下 20·lg(3.5/1.8) ≈ 5.8 dB；绕射能力差，穿墙损耗也更大。\n弥补手段：Massive MIMO 的波束赋形增益；提高基站功率；终端用更高功率或双发；上行用低频段补充；室内靠室分解决。所以 3.5 GHz 和 1.8 GHz 共站时，下行差距会缩小，但上行仍是短板。"}},{"@type":"Question","name":"发现一段路弱覆盖，怎么处理？","url":"https://learn.promptso.top/interview-opt.html#weak-coverage","acceptedAnswer":{"@type":"Answer","text":"先排除故障：查周边站点有没有退服、告警、功率异常。再看这段路应该由谁覆盖，实际占用的是不是它。然后按成本从低到高：调整方位角、下倾角；调整功率；检查是否漏配邻区导致占不上更好的小区；调整挂高或整改天线；最后才是加站。\n调整之后一定要复测，并看周边小区指标有没有变差。压低一个小区，可能会在别处造成新的弱覆盖。"}},{"@type":"Question","name":"越区覆盖怎么发现？有什么危害？","url":"https://learn.promptso.top/interview-opt.html#overshoot","acceptedAnswer":{"@type":"Answer","text":"表现是某小区的信号出现在很远、隔了几个站的地方，而且比较强。路测里看 PCI 分布，后台看 TA 分布和邻区切换对，都能发现。\n危害是：形成孤岛，周围没有配邻区，移动后容易掉线；同时增加重叠覆盖和干扰。处理上优先压下倾、降功率、调方位，避开街道形成的波导效应；短期没法调整时，可以先补邻区保证不掉线。"}},{"@type":"Question","name":"RSRP 很好，SINR 却很差，可能是什么原因？","url":"https://learn.promptso.top/interview-opt.html#rsrp-good-sinr-bad","acceptedAnswer":{"@type":"Answer","text":"信号强说明覆盖没问题，差在干扰。依次排查：1）重叠覆盖：多个小区信号都很强，没有主导小区；2）模 3 冲突：LTE 下尤其明显；3）该切换没切换，占着较差的小区，强邻区变成干扰，看是否漏配邻区；4）外部干扰或 TDD 交叉时隙干扰；5）设备或天馈问题。\n区分方法：看同一点强信号的小区数量，以及它们和服务小区的差值。"}},{"@type":"Question","name":"什么是重叠覆盖？怎么优化？","url":"https://learn.promptso.top/interview-opt.html#overlap","acceptedAnswer":{"@type":"Answer","text":"一个位置同时收到多个强度接近的小区，常用口径是：和最强小区相差 6 dB 以内的小区达到 3 个或 4 个以上。同频组网时，这些小区互为干扰，SINR 低、切换频繁。\n优化思路是突出主导小区：明确这片区域该由谁覆盖，对其余小区压下倾、降功率或转方位，必要时增强主导小区。不要所有小区一起调，每次动一两个，再复测。"}},{"@type":"Question","name":"小区上行底噪抬升，怎么排查干扰？","url":"https://learn.promptso.top/interview-opt.html#interference","acceptedAnswer":{"@type":"Answer","text":"1）看时间规律：全天都有，还是只在忙时；忙时有多半是系统内或用户引起的；2）看频域特征：整个带宽抬升，还是某几个 RB 突出，窄带突出常是外部设备；3）看范围：单个小区多是天馈或互调问题，一片小区同时出现多是外部干扰或时钟失步；4）闭塞小区或降功率观察：底噪随本小区功率变化，多半是互调；5）最后用扫频仪和定向天线，在多个位置交叉定位。\n常见外部源有屏蔽器、直放站、视频监控的无线传输设备等。非法设备要联系无线电管理部门处理，不能自行拆除。"}},{"@type":"Question","name":"什么是大气波导干扰？有什么特点？","url":"https://learn.promptso.top/interview-opt.html#atmospheric-duct","acceptedAnswer":{"@type":"Answer","text":"特定气象条件下，大气形成类似波导的通道，远处（几十到几百公里）TDD 基站的下行信号传得很远，延迟超过保护间隔，落到本地的上行时隙，造成底噪大面积抬升。\n特点：大面积同时出现；和季节、时段有关，多在夜间到早晨；从特殊时隙后的第一个上行符号开始最强，往后逐渐减弱。应对方法：加大保护间隔、识别干扰源后调整其下倾或功率、避开受扰资源调度。"}},{"@type":"Question","name":"怎么判断天馈接反？","url":"https://learn.promptso.top/interview-opt.html#swapped-feeder","acceptedAnswer":{"@type":"Answer","text":"单站验证时绕站一圈，看各扇区的 PCI 是否和设计方向一致。如果 1、2 扇区的 PCI 覆盖互换，就是两个扇区接反；如果两个方向都能收到两个小区而且都不强，可能是交叉接错。\n后台的旁证：切换关系和设计邻区对不上、TA 正常但切换成功率低。处理方法是现场对照标签核查，再重新连接，并重新测试。"}},{"@type":"Question","name":"怎么判断漏配邻区？","url":"https://learn.promptso.top/interview-opt.html#missing-neighbor","acceptedAnswer":{"@type":"Answer","text":"路测信令中，终端多次上报测量报告，邻区明显更强，但基站一直不下发切换命令，服务小区越来越差直到掉线；掉线后重新接入的正是那个邻区。核对上报的 PCI 不在邻区列表里，就可以确认。\n处理是补加邻区（双向），并检查外部小区参数是否正确。也要看看有没有同 PCI 的小区造成混淆，这种情况表面看像漏配，其实是切错了目标。"}},{"@type":"Question","name":"切换失败怎么分析？","url":"https://learn.promptso.top/interview-opt.html#ho-fail","acceptedAnswer":{"@type":"Answer","text":"先分阶段：准备阶段失败（目标小区拒绝或没回应）查目标小区是否拥塞、故障，接口是否正常，外部邻区参数是否一致；执行阶段失败（命令已下发，终端没到目标小区）查空口，如目标小区覆盖、上行干扰、PRACH 参数和切换时机。\n再看范围：集中在某一对小区，多半是邻区参数或覆盖交叠问题；所有切入都失败，多半是目标小区本身有问题。"}},{"@type":"Question","name":"切换过早、过晚、切错小区怎么区分？","url":"https://learn.promptso.top/interview-opt.html#early-late","acceptedAnswer":{"@type":"Answer","text":"看掉线后在哪里重建：过晚：还没切换或刚收到命令就掉线，在目标小区重建；过早：刚切过去很快掉线，又回到源小区重建；切错小区：切到 B 后很快掉线，在第三个小区 C 重建。\n对策相反：过晚要让切换更容易发生（增大 CIO、减小偏置或触发时间）；过早则反过来；切错小区要调整源到 B、源到 C 两个方向的偏置，并检查 B 的覆盖是不是零碎。"}},{"@type":"Question","name":"乒乓切换是什么？怎么优化？","url":"https://learn.promptso.top/interview-opt.html#ping-pong","acceptedAnswer":{"@type":"Answer","text":"终端在两个小区间短时间内来回切换，例如切走后几秒内又切回来。它会增加信令，降低速率，也提高掉线概率。\n原因多是两个小区信号接近、没有主导小区，或者切换参数太灵敏。优先做射频优化让边界清晰，其次加大迟滞或触发时间。参数改大时要留意高速场景，别把乒乓变成切换过晚。"}},{"@type":"Question","name":"掉线率突然升高，你怎么查？","url":"https://learn.promptso.top/interview-opt.html#drop","acceptedAnswer":{"@type":"Answer","text":"先定范围：全网、一片区域，还是个别小区；再定时间：从什么时候开始，当时有没有割接、参数修改、版本升级或故障。大面积同时恶化，多是传输、核心网或版本问题；个别小区恶化，查告警、干扰、覆盖。\n然后按掉线原因拆分：无线链路失败、切换失败、核心网异常释放、传输问题，各自占多少，抓占比最大的。最后定位到小区和用户级信令，处理后对比前后指标确认效果。"}},{"@type":"Question","name":"高铁场景优化和普通场景有什么不同？","url":"https://learn.promptso.top/interview-opt.html#high-speed-rail","acceptedAnswer":{"@type":"Answer","text":"三个难点：多普勒频移大、车厢穿透损耗大（十几到二十几 dB）、切换非常频繁。300 km/h 约为每秒 83 米，站间距 500 米时约 6 秒就切换一次。\n对应做法：专网覆盖，站点沿线交错布置，控制掠射角；多个射频单元合并成同一个小区，减少切换；开启高速频偏补偿；切换带留足，触发时间缩短；公网和专网之间只在车站等固定区域设置邻区，避免误入误出。"}},{"@type":"Question","name":"RRC 建立成功率低，从哪些方面分析？","url":"https://learn.promptso.top/interview-opt.html#access-fail","acceptedAnswer":{"@type":"Answer","text":"把流程拆开看断点：前导发出但没有 Msg2：查 PRACH 参数、根序列冲突、上行干扰、小区半径设置；有 Msg2 但 Msg3 失败：查上行覆盖和干扰；基站收到请求但拒绝：查用户数、资源、过载等拥塞；下发了 Setup 但没有收到 Complete：查下行覆盖和终端侧。\n还要看接入距离：如果失败集中在很远的 TA，优先怀疑越区覆盖，或者把远处的干扰误检成了前导。"}},{"@type":"Question","name":"用户反映 5G 网速慢，怎么分析？","url":"https://learn.promptso.top/interview-opt.html#low-rate","acceptedAnswer":{"@type":"Answer","text":"按速率 = 资源 × 效率来拆：资源看带宽、调度次数、分到的 RB 数，受用户多、负荷高、BWP 配置、源头数据不足影响；效率看 MCS、流数（Rank）、误块率，受覆盖、干扰、天线通道影响。\n例如：RB 很少但信号好，是负荷或来水不足；RB 满但 MCS 低，是无线质量差；MCS 高但只有 1～2 流，查天线通道、终端能力或信道相关性。无线都正常时，再查传输带宽、核心网签约速率和服务器。"}},{"@type":"Question","name":"CQI、MCS、BLER 之间是什么关系？BLER 越低越好吗？","url":"https://learn.promptso.top/interview-opt.html#mcs-bler","acceptedAnswer":{"@type":"Answer","text":"终端上报 CQI，基站据此选 MCS，再用实际的 BLER 反馈修正。MCS 越高，每个 RB 传得越多，但更容易出错。\nBLER 不是越低越好。普通数据业务的目标一般是 10% 左右，此时总吞吐量接近最优；BLER 接近 0，说明 MCS 选得太保守，浪费了信道能力；明显高于 10%，说明选得太激进，或干扰变化太快。语音等低时延业务的目标会更低。"}},{"@type":"Question","name":"小区 PRB 利用率很高，有哪些处理办法？","url":"https://learn.promptso.top/interview-opt.html#high-load","acceptedAnswer":{"@type":"Answer","text":"先判断高负荷是不是真实需求：有没有越区多吸收了用户，邻区是不是故障或闲着。然后按顺序：均衡（调整切换和重选参数，把用户分到邻区或其他频点）；提效（改善干扰和覆盖，提高频谱效率，开启多用户 MIMO 等功能）；扩容（加载波、加带宽、劈裂扇区、加站或做室分）。\n活动、节假日等临时高负荷，用临时参数方案和应急车，不必永久扩容。"}},{"@type":"Question","name":"5G 手机经常掉回 4G，驻留比低，怎么优化？","url":"https://learn.promptso.top/interview-opt.html#5g-camping","acceptedAnswer":{"@type":"Answer","text":"先分清是不在 5G 覆盖内，还是有 5G 却不驻留。前者补覆盖；后者查：5G 到 4G 的重选、切换门限是不是设得过高，走得太早；4G 到 5G 的优先级、邻频点配置是否齐全，能不能及时返回；EPS Fallback 通话结束后有没有快速返回 5G；终端开关、套餐和签约是否支持。\n门限不能一味放低：5G 弱信号下硬留住用户，驻留比好看了，速率和接通率反而变差，要兼顾体验。"}},{"@type":"Question","name":"DT 和 CQT 有什么区别？","url":"https://learn.promptso.top/interview-opt.html#dt-cqt","acceptedAnswer":{"@type":"Answer","text":"DT 是路测，沿道路连续移动测试，看覆盖、切换的连续性。CQT 是定点测试，在楼宇、地铁站、景区等固定位置做通话、上传下载、时延测试，看具体地点的业务体验。\n两者互补：道路看 DT，室内和重点场所看 CQT。再配合 MR 和网管指标，就能看到全网、全时段的情况。"}},{"@type":"Question","name":"MR 数据有什么用？和路测比有什么优缺点？","url":"https://learn.promptso.top/interview-opt.html#mr","acceptedAnswer":{"@type":"Answer","text":"MR 是终端在使用中上报的测量报告，包含服务小区和邻区的电平、质量、TA 等，可以用来看弱覆盖、重叠覆盖、越区覆盖、邻区合理性，做覆盖栅格分析。\n优点：数据量大，全天候，包含室内真实用户。缺点：位置不精确，只有连接态才有数据，完全没信号的地方采不到。所以常用 MR 找出问题区域，再用路测去现场确认。"}},{"@type":"Question","name":"单站验证和簇优化分别做什么？","url":"https://learn.promptso.top/interview-opt.html#single-site","acceptedAnswer":{"@type":"Answer","text":"单站验证在站点开通后进行：核对站址、经纬度、方位角、下倾角、PCI 等和设计一致；测试各扇区的接入、上传下载、时延、语音；检查站内切换和天馈有没有接反。\n簇优化在一片站点大部分开通后进行（通常要求开通 80% 以上）：重点是整体覆盖、重叠覆盖、邻区和切换。之后再做边界优化和全网优化，最后转入日常优化。"}},{"@type":"Question","name":"用户投诉家里信号差，你怎么处理？","url":"https://learn.promptso.top/interview-opt.html#complaint","acceptedAnswer":{"@type":"Answer","text":"1）问清楚：地点、时间、什么业务、几部手机、是一直如此还是突然出现；2）后台预判：周边站点告警、指标、MR 和近期变更；3）现场测试：室内外对比，确认是覆盖、干扰还是终端问题；4）处理：能调参数或天线的尽快调，需要室分或加站的列入计划，先用 VoWiFi 等办法过渡；5）回复用户并跟踪复测。\n这题也在考沟通能力。给用户说明原因和预计时间，不要承诺做不到的事。"}},{"@type":"Question","name":"日常优化中，TOP 小区怎么筛选和处理？","url":"https://learn.promptso.top/interview-opt.html#top-cell","acceptedAnswer":{"@type":"Answer","text":"按指标取最差的一批小区，但不能只看比例：某小区只有 3 次请求、失败 1 次，失败率 33%，却没有处理价值。一般同时看失败次数和失败率，再要求连续几天都出现，排除偶发。\n处理顺序：先查告警和故障，再查近期参数变更，再看干扰、覆盖、负荷，最后做现场测试。每个小区记录原因、措施和结果，形成闭环，同类问题集中时就可以提炼成专项。"}},{"@type":"Question","name":"讲一个你处理过的网络优化案例。","url":"https://learn.promptso.top/interview-opt.html#project-story","acceptedAnswer":{"@type":"Answer","text":"几乎必问，用固定结构准备两三个：背景（什么场景、哪个指标差多少）、分析（看了哪些数据，怎么一步步排除）、措施（具体改了什么，为什么）、结果（指标从多少到多少，有没有副作用）、总结（以后怎么预防）。\n说清楚你本人做了什么，数字要前后对得上。不要透露前公司和客户的真实站点、用户数据，可以只说场景和变化幅度。没有现场经验的，可以讲实验、毕业设计，或自己分析过的公开案例，并如实说明。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"面试题","item":"https://learn.promptso.top/interview.html"},{"@type":"ListItem","position":3,"name":"网优面试题","item":"https://learn.promptso.top/interview-opt.html"}]}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img class="brand-logo" src="favicon.svg" alt="" width="24" height="24">通途</a>
+      <span class="tagline">通信人的系统学习路线</span>
+      <nav class="site-nav"><a href="quickstart.html?t=5g">快速入门</a><a href="glossary.html">术语表</a><a href="tools.html">工具箱</a><a href="cases.html">案例库</a><a href="interview.html">面试题</a><a href="exam.html">模拟考试</a><a href="notes.html">我的笔记</a></nav>
+      <form class="site-search" role="search" action="search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
+    </div>
+  </header>
+
+  <main class="wrap guide">
+    <nav class="crumbs" aria-label="位置"><a href="index.html">首页</a> › <a href="interview.html">面试题</a> › 网优</nav>
+    <section class="hero">
+      <h1>网优面试题（30 道，附答案）</h1>
+      <p>覆盖、干扰、切换、接入、速率、测试和现场场景题。先自己说一遍，再点开题目对答案；答案按面试时能直接说出口的方式写，想深入了解就打开对应的讲解。</p>
+      <p class="meta">题目为本站原创整理，不是任何企业的真题。规范细节以 3GPP 官方文本为准。</p>
+    </section>
+    <nav class="chips iv-tabs" aria-label="面试题分类"><a class="chip" href="interview-5g.html">5G</a><a class="chip" href="interview-lte.html">4G LTE</a><a class="chip" href="interview-ims.html">VoLTE / IMS</a><a class="chip on" href="interview-opt.html" aria-current="page">网优</a></nav>
+    <p class="iv-tools"><button type="button" class="btn btn-ghost" id="iv-toggle" hidden>展开全部答案</button></p>
+    <section>
+      <h2>基础与射频</h2>
+        <details class="quiz iv-item" id="dbm-w">
+          <summary><span class="sec-no">1.</span> dB 和 dBm 有什么区别？43 dBm 是多少瓦？ <span class="badge">基础</span></summary>
+          <p><strong>dBm</strong> 是绝对功率，以 1 mW 为基准；<strong>dB</strong> 是两个功率的比值，是相对量。43 dBm = 10^(43/10) mW ≈ 20000 mW = <strong>20 W</strong>。</p><p>速算：30 dBm = 1 W，加 10 dB 是 10 倍，加 3 dB 约 2 倍。43 = 30 + 10 + 3，所以是 1 × 10 × 2 = 20 W。</p><div class="iv-follow"><p><strong>追问：两路 43 dBm 的信号合在一起是多少？</strong></p><p>46 dBm，也就是 40 W。dBm 不能直接相加，功率翻倍是加 3 dB。</p></div>
+          <p class="meta">详细讲解：<a href="5g/s6-budget.html">传播模型与链路预算</a></p>
+        </details>
+        <details class="quiz iv-item" id="good-signal">
+          <summary><span class="sec-no">2.</span> RSRP 和 SINR 多少算好？ <span class="badge">基础</span></summary>
+          <p>没有统一标准，要看制式、场景和考核口径。路测中常见的参考是：RSRP 高于 −85 dBm 很好，−85～−95 dBm 较好，−95～−105 dBm 一般，低于 −110 dBm 往往体验差；SINR 高于 20 dB 很好，低于 0 dB 较差。</p><p>回答时补上两点会更专业：5G 一般看 <strong>SS-RSRP / SS-SINR</strong>，和 LTE 的 CRS 测量不能直接对比；评估时看<strong>覆盖率</strong>（同时满足 RSRP 和 SINR 门限的采样点比例），而不是看单点。</p>
+          <p class="meta">详细讲解：<a href="5g/s6-kpi.html">关键 KPI 与无线测量</a></p>
+        </details>
+        <details class="quiz iv-item" id="downtilt">
+          <summary><span class="sec-no">3.</span> 下倾角怎么估算？机械下倾和电子下倾有什么区别？ <span class="badge">进阶</span></summary>
+          <p>估算公式：下倾角 = arctan(H / D) + 垂直半功率角 / 2，H 是天线挂高（相对覆盖区），D 是覆盖边缘距离，这样主瓣上沿正好落在覆盖边缘。例如挂高 30 m、覆盖 300 m、垂直半功率角 7°：arctan(0.1) ≈ 5.7°，加 3.5°，约 <strong>9°</strong>。</p><p><strong>机械下倾</strong>是把天线整体压低，角度大了波形会变形，正前方收缩、两侧凸出；<strong>电子下倾</strong>是调整振子相位，各方向同时收缩，波形保持好。通常先用电子下倾，不够再加机械下倾。</p>
+          <p class="meta">详细讲解：<a href="5g/s6-coverage.html">覆盖与干扰优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="vswr">
+          <summary><span class="sec-no">4.</span> 驻波比高说明什么？怎么排查？ <span class="badge">进阶</span></summary>
+          <p>说明天馈系统阻抗不匹配，一部分功率被反射回来。工程上通常要求小于 <strong>1.5</strong>，过高会降低有效发射功率，严重时设备告警或关闭功放。</p><p>常见原因：接头没拧紧、进水、馈线弯折或损坏、天线故障。排查方法是从设备端向天线端<strong>分段测量</strong>，用驻波测试仪的故障定位功能找到反射点的距离，再处理对应接头或更换部件。</p>
+          <p class="meta">详细讲解：<a href="5g/s7-opt-flow.html">优化流程：工程、日常与专项优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="link-budget">
+          <summary><span class="sec-no">5.</span> 链路预算是什么？一般哪个方向受限？ <span class="badge">进阶</span></summary>
+          <p>从发射功率出发，加上天线增益，减去线损、穿透损耗、阴影余量、干扰余量等，和接收灵敏度比较，得到<strong>最大允许路径损耗</strong>，再用传播模型换算成覆盖半径。</p><p>一般是<strong>上行受限</strong>，因为手机发射功率只有 23～26 dBm，远低于基站。5G 频段更高，上行更吃紧，所以才有上行载波聚合、补充上行和低频段打底这些做法。</p>
+          <p class="meta">详细讲解：<a href="5g/s6-budget.html">传播模型与链路预算</a></p>
+        </details>
+        <details class="quiz iv-item" id="5g-coverage">
+          <summary><span class="sec-no">6.</span> 3.5 GHz 的覆盖为什么不如 1.8 GHz？怎么弥补？ <span class="badge">进阶</span></summary>
+          <p>频率高，空间损耗大：自由空间下 20·lg(3.5/1.8) ≈ <strong>5.8 dB</strong>；绕射能力差，穿墙损耗也更大。</p><p>弥补手段：Massive MIMO 的波束赋形增益；提高基站功率；终端用更高功率或双发；上行用低频段补充；室内靠室分解决。所以 3.5 GHz 和 1.8 GHz 共站时，下行差距会缩小，但上行仍是短板。</p>
+          <p class="meta">详细讲解：<a href="5g/s6-budget.html">传播模型与链路预算</a></p>
+        </details>
+    </section>
+    <section>
+      <h2>覆盖与干扰</h2>
+        <details class="quiz iv-item" id="weak-coverage">
+          <summary><span class="sec-no">7.</span> 发现一段路弱覆盖，怎么处理？ <span class="badge">基础</span></summary>
+          <p>先排除故障：查周边站点有没有退服、告警、功率异常。再看这段路<strong>应该由谁覆盖</strong>，实际占用的是不是它。然后按成本从低到高：调整方位角、下倾角；调整功率；检查是否漏配邻区导致占不上更好的小区；调整挂高或整改天线；最后才是加站。</p><p>调整之后一定要<strong>复测</strong>，并看周边小区指标有没有变差。压低一个小区，可能会在别处造成新的弱覆盖。</p>
+          <p class="meta">详细讲解：<a href="5g/s6-coverage.html">覆盖与干扰优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="overshoot">
+          <summary><span class="sec-no">8.</span> 越区覆盖怎么发现？有什么危害？ <span class="badge">进阶</span></summary>
+          <p>表现是某小区的信号出现在很远、隔了几个站的地方，而且比较强。路测里看 PCI 分布，后台看 <strong>TA 分布</strong>和邻区切换对，都能发现。</p><p>危害是：形成孤岛，周围没有配邻区，移动后容易<strong>掉线</strong>；同时增加重叠覆盖和干扰。处理上优先压下倾、降功率、调方位，避开街道形成的波导效应；短期没法调整时，可以先补邻区保证不掉线。</p>
+          <p class="meta">详细讲解：<a href="5g/s6-coverage.html">覆盖与干扰优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="rsrp-good-sinr-bad">
+          <summary><span class="sec-no">9.</span> RSRP 很好，SINR 却很差，可能是什么原因？ <span class="badge">进阶</span></summary>
+          <p>信号强说明覆盖没问题，差在<strong>干扰</strong>。依次排查：1）<strong>重叠覆盖</strong>：多个小区信号都很强，没有主导小区；2）<strong>模 3 冲突</strong>：LTE 下尤其明显；3）该切换没切换，占着较差的小区，强邻区变成干扰，看是否漏配邻区；4）<strong>外部干扰</strong>或 TDD 交叉时隙干扰；5）设备或天馈问题。</p><p>区分方法：看同一点强信号的小区数量，以及它们和服务小区的差值。</p><div class="iv-follow"><p><strong>追问：5G 里模 3 干扰还严重吗？</strong></p><p>比 LTE 轻。NR 没有始终发送的 CRS，PCI 模 3 相同主要影响 PSS 检测和 SSB 测量，对业务信道影响较小，不过规划时仍建议避开。PBCH 的 DMRS 位置和 PCI 模 4 有关，也要留意。</p></div>
+          <p class="meta">详细讲解：<a href="5g/s6-coverage.html">覆盖与干扰优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="overlap">
+          <summary><span class="sec-no">10.</span> 什么是重叠覆盖？怎么优化？ <span class="badge">进阶</span></summary>
+          <p>一个位置同时收到多个强度接近的小区，常用口径是：和最强小区相差 6 dB 以内的小区达到 3 个或 4 个以上。同频组网时，这些小区互为干扰，SINR 低、切换频繁。</p><p>优化思路是<strong>突出主导小区</strong>：明确这片区域该由谁覆盖，对其余小区压下倾、降功率或转方位，必要时增强主导小区。不要所有小区一起调，每次动一两个，再复测。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-coverage.html">覆盖与干扰优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="interference">
+          <summary><span class="sec-no">11.</span> 小区上行底噪抬升，怎么排查干扰？ <span class="badge">深入</span></summary>
+          <p>1）看<strong>时间规律</strong>：全天都有，还是只在忙时；忙时有多半是系统内或用户引起的；2）看<strong>频域特征</strong>：整个带宽抬升，还是某几个 RB 突出，窄带突出常是外部设备；3）看<strong>范围</strong>：单个小区多是天馈或互调问题，一片小区同时出现多是外部干扰或时钟失步；4）闭塞小区或降功率观察：底噪随本小区功率变化，多半是<strong>互调</strong>；5）最后用扫频仪和定向天线，在多个位置交叉定位。</p><p>常见外部源有屏蔽器、直放站、视频监控的无线传输设备等。非法设备要联系无线电管理部门处理，不能自行拆除。</p>
+          <p class="meta">详细讲解：<a href="5g/s6-coverage.html">覆盖与干扰优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="atmospheric-duct">
+          <summary><span class="sec-no">12.</span> 什么是大气波导干扰？有什么特点？ <span class="badge">深入</span></summary>
+          <p>特定气象条件下，大气形成类似波导的通道，远处（几十到几百公里）TDD 基站的下行信号传得很远，延迟超过保护间隔，落到本地的<strong>上行时隙</strong>，造成底噪大面积抬升。</p><p>特点：大面积同时出现；和季节、时段有关，多在夜间到早晨；从特殊时隙后的第一个上行符号开始最强，往后<strong>逐渐减弱</strong>。应对方法：加大保护间隔、识别干扰源后调整其下倾或功率、避开受扰资源调度。</p>
+          <p class="meta">详细讲解：<a href="5g/s6-coverage.html">覆盖与干扰优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="swapped-feeder">
+          <summary><span class="sec-no">13.</span> 怎么判断天馈接反？ <span class="badge">进阶</span></summary>
+          <p>单站验证时绕站一圈，看各扇区的 <strong>PCI 是否和设计方向一致</strong>。如果 1、2 扇区的 PCI 覆盖互换，就是两个扇区接反；如果两个方向都能收到两个小区而且都不强，可能是交叉接错。</p><p>后台的旁证：切换关系和设计邻区对不上、TA 正常但切换成功率低。处理方法是现场对照标签核查，再重新连接，并重新测试。</p>
+          <p class="meta">详细讲解：<a href="5g/s7-test.html">路测与定点测试</a></p>
+        </details>
+    </section>
+    <section>
+      <h2>切换与掉线</h2>
+        <details class="quiz iv-item" id="missing-neighbor">
+          <summary><span class="sec-no">14.</span> 怎么判断漏配邻区？ <span class="badge">基础</span></summary>
+          <p>路测信令中，终端<strong>多次上报测量报告</strong>，邻区明显更强，但基站一直不下发切换命令，服务小区越来越差直到掉线；掉线后重新接入的正是那个邻区。核对上报的 PCI 不在邻区列表里，就可以确认。</p><p>处理是补加邻区（双向），并检查外部小区参数是否正确。也要看看有没有同 PCI 的小区造成<strong>混淆</strong>，这种情况表面看像漏配，其实是切错了目标。</p>
+          <p class="meta">详细讲解：<a href="5g/s7-mobility-opt.html">切换与掉线优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="ho-fail">
+          <summary><span class="sec-no">15.</span> 切换失败怎么分析？ <span class="badge">进阶</span></summary>
+          <p>先分阶段：<strong>准备阶段失败</strong>（目标小区拒绝或没回应）查目标小区是否拥塞、故障，接口是否正常，外部邻区参数是否一致；<strong>执行阶段失败</strong>（命令已下发，终端没到目标小区）查空口，如目标小区覆盖、上行干扰、PRACH 参数和切换时机。</p><p>再看范围：集中在某一对小区，多半是邻区参数或覆盖交叠问题；所有切入都失败，多半是目标小区本身有问题。</p>
+          <p class="meta">详细讲解：<a href="5g/s7-mobility-opt.html">切换与掉线优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="early-late">
+          <summary><span class="sec-no">16.</span> 切换过早、过晚、切错小区怎么区分？ <span class="badge">进阶</span></summary>
+          <p>看掉线后<strong>在哪里重建</strong>：<strong>过晚</strong>：还没切换或刚收到命令就掉线，在目标小区重建；<strong>过早</strong>：刚切过去很快掉线，又回到源小区重建；<strong>切错小区</strong>：切到 B 后很快掉线，在第三个小区 C 重建。</p><p>对策相反：过晚要让切换更容易发生（增大 CIO、减小偏置或触发时间）；过早则反过来；切错小区要调整源到 B、源到 C 两个方向的偏置，并检查 B 的覆盖是不是零碎。</p>
+          <p class="meta">详细讲解：<a href="5g/s7-mobility-opt.html">切换与掉线优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="ping-pong">
+          <summary><span class="sec-no">17.</span> 乒乓切换是什么？怎么优化？ <span class="badge">进阶</span></summary>
+          <p>终端在两个小区间短时间内来回切换，例如切走后几秒内又切回来。它会增加信令，降低速率，也提高掉线概率。</p><p>原因多是两个小区信号接近、没有主导小区，或者切换参数太灵敏。优先做<strong>射频优化</strong>让边界清晰，其次加大迟滞或触发时间。参数改大时要留意高速场景，别把乒乓变成切换过晚。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-mobility-opt.html">切换与掉线优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="drop">
+          <summary><span class="sec-no">18.</span> 掉线率突然升高，你怎么查？ <span class="badge">进阶</span></summary>
+          <p>先<strong>定范围</strong>：全网、一片区域，还是个别小区；再<strong>定时间</strong>：从什么时候开始，当时有没有割接、参数修改、版本升级或故障。大面积同时恶化，多是传输、核心网或版本问题；个别小区恶化，查告警、干扰、覆盖。</p><p>然后按<strong>掉线原因</strong>拆分：无线链路失败、切换失败、核心网异常释放、传输问题，各自占多少，抓占比最大的。最后定位到小区和用户级信令，处理后对比前后指标确认效果。</p>
+          <p class="meta">详细讲解：<a href="5g/s7-mobility-opt.html">切换与掉线优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="high-speed-rail">
+          <summary><span class="sec-no">19.</span> 高铁场景优化和普通场景有什么不同？ <span class="badge">深入</span></summary>
+          <p>三个难点：<strong>多普勒频移大</strong>、<strong>车厢穿透损耗大</strong>（十几到二十几 dB）、<strong>切换非常频繁</strong>。300 km/h 约为每秒 83 米，站间距 500 米时约 6 秒就切换一次。</p><p>对应做法：专网覆盖，站点沿线交错布置，控制掠射角；多个射频单元合并成<strong>同一个小区</strong>，减少切换；开启高速频偏补偿；切换带留足，触发时间缩短；公网和专网之间只在车站等固定区域设置邻区，避免误入误出。</p>
+          <p class="meta">详细讲解：<a href="5g/s7-mobility-opt.html">切换与掉线优化</a></p>
+        </details>
+    </section>
+    <section>
+      <h2>接入、速率与容量</h2>
+        <details class="quiz iv-item" id="access-fail">
+          <summary><span class="sec-no">20.</span> RRC 建立成功率低，从哪些方面分析？ <span class="badge">进阶</span></summary>
+          <p>把流程拆开看断点：<strong>前导发出但没有 Msg2</strong>：查 PRACH 参数、根序列冲突、上行干扰、小区半径设置；<strong>有 Msg2 但 Msg3 失败</strong>：查上行覆盖和干扰；<strong>基站收到请求但拒绝</strong>：查用户数、资源、过载等拥塞；<strong>下发了 Setup 但没有收到 Complete</strong>：查下行覆盖和终端侧。</p><p>还要看接入距离：如果失败集中在很远的 TA，优先怀疑越区覆盖，或者把远处的干扰误检成了前导。</p>
+          <p class="meta">详细讲解：<a href="5g/s7-access-rate.html">接入、速率与时延优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="low-rate">
+          <summary><span class="sec-no">21.</span> 用户反映 5G 网速慢，怎么分析？ <span class="badge">进阶</span></summary>
+          <p>按<strong>速率 = 资源 × 效率</strong>来拆：<strong>资源</strong>看带宽、调度次数、分到的 RB 数，受用户多、负荷高、BWP 配置、源头数据不足影响；<strong>效率</strong>看 MCS、流数（Rank）、误块率，受覆盖、干扰、天线通道影响。</p><p>例如：RB 很少但信号好，是负荷或来水不足；RB 满但 MCS 低，是无线质量差；MCS 高但只有 1～2 流，查天线通道、终端能力或信道相关性。无线都正常时，再查传输带宽、核心网签约速率和服务器。</p><div class="iv-follow"><p><strong>追问：怎么快速判断是不是「来水不足」？</strong></p><p>换测速服务器，或用多线程下载、UDP 灌包对比。灌包能跑满，说明空口没问题，瓶颈在服务器、TCP 窗口或传输。</p></div>
+          <p class="meta">详细讲解：<a href="5g/s7-access-rate.html">接入、速率与时延优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="mcs-bler">
+          <summary><span class="sec-no">22.</span> CQI、MCS、BLER 之间是什么关系？BLER 越低越好吗？ <span class="badge">进阶</span></summary>
+          <p>终端上报 CQI，基站据此选 MCS，再用实际的 BLER 反馈修正。MCS 越高，每个 RB 传得越多，但更容易出错。</p><p>BLER <strong>不是越低越好</strong>。普通数据业务的目标一般是 10% 左右，此时总吞吐量接近最优；BLER 接近 0，说明 MCS 选得太保守，浪费了信道能力；明显高于 10%，说明选得太激进，或干扰变化太快。语音等低时延业务的目标会更低。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-sched.html">调度、AMC 与 HARQ</a></p>
+        </details>
+        <details class="quiz iv-item" id="high-load">
+          <summary><span class="sec-no">23.</span> 小区 PRB 利用率很高，有哪些处理办法？ <span class="badge">进阶</span></summary>
+          <p>先判断高负荷是不是真实需求：有没有越区多吸收了用户，邻区是不是故障或闲着。然后按顺序：<strong>均衡</strong>（调整切换和重选参数，把用户分到邻区或其他频点）；<strong>提效</strong>（改善干扰和覆盖，提高频谱效率，开启多用户 MIMO 等功能）；<strong>扩容</strong>（加载波、加带宽、劈裂扇区、加站或做室分）。</p><p>活动、节假日等临时高负荷，用临时参数方案和应急车，不必永久扩容。</p>
+          <p class="meta">详细讲解：<a href="5g/s6-capacity.html">容量规划与站点数估算</a></p>
+        </details>
+        <details class="quiz iv-item" id="5g-camping">
+          <summary><span class="sec-no">24.</span> 5G 手机经常掉回 4G，驻留比低，怎么优化？ <span class="badge">进阶</span></summary>
+          <p>先分清是<strong>不在 5G 覆盖内</strong>，还是<strong>有 5G 却不驻留</strong>。前者补覆盖；后者查：5G 到 4G 的重选、切换门限是不是设得过高，走得太早；4G 到 5G 的优先级、邻频点配置是否齐全，能不能及时返回；EPS Fallback 通话结束后有没有快速返回 5G；终端开关、套餐和签约是否支持。</p><p>门限不能一味放低：5G 弱信号下硬留住用户，驻留比好看了，速率和接通率反而变差，要兼顾体验。</p>
+          <p class="meta">详细讲解：<a href="5g/s7-mobility-opt.html">切换与掉线优化</a></p>
+        </details>
+    </section>
+    <section>
+      <h2>测试与现场场景</h2>
+        <details class="quiz iv-item" id="dt-cqt">
+          <summary><span class="sec-no">25.</span> DT 和 CQT 有什么区别？ <span class="badge">基础</span></summary>
+          <p><strong>DT</strong> 是路测，沿道路连续移动测试，看覆盖、切换的连续性。<strong>CQT</strong> 是定点测试，在楼宇、地铁站、景区等固定位置做通话、上传下载、时延测试，看具体地点的业务体验。</p><p>两者互补：道路看 DT，室内和重点场所看 CQT。再配合 MR 和网管指标，就能看到全网、全时段的情况。</p>
+          <p class="meta">详细讲解：<a href="5g/s7-test.html">路测与定点测试</a></p>
+        </details>
+        <details class="quiz iv-item" id="mr">
+          <summary><span class="sec-no">26.</span> MR 数据有什么用？和路测比有什么优缺点？ <span class="badge">进阶</span></summary>
+          <p>MR 是终端在使用中上报的测量报告，包含服务小区和邻区的电平、质量、TA 等，可以用来看<strong>弱覆盖、重叠覆盖、越区覆盖、邻区合理性</strong>，做覆盖栅格分析。</p><p>优点：数据量大，全天候，包含室内真实用户。缺点：位置不精确，只有连接态才有数据，完全没信号的地方采不到。所以常用 MR 找出问题区域，再用路测去现场确认。</p>
+          <p class="meta">详细讲解：<a href="5g/s7-test.html">路测与定点测试</a></p>
+        </details>
+        <details class="quiz iv-item" id="single-site">
+          <summary><span class="sec-no">27.</span> 单站验证和簇优化分别做什么？ <span class="badge">基础</span></summary>
+          <p><strong>单站验证</strong>在站点开通后进行：核对站址、经纬度、方位角、下倾角、PCI 等和设计一致；测试各扇区的接入、上传下载、时延、语音；检查站内切换和天馈有没有接反。</p><p><strong>簇优化</strong>在一片站点大部分开通后进行（通常要求开通 80% 以上）：重点是整体覆盖、重叠覆盖、邻区和切换。之后再做边界优化和全网优化，最后转入日常优化。</p>
+          <p class="meta">详细讲解：<a href="5g/s7-opt-flow.html">优化流程：工程、日常与专项优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="complaint">
+          <summary><span class="sec-no">28.</span> 用户投诉家里信号差，你怎么处理？ <span class="badge">进阶</span></summary>
+          <p>1）<strong>问清楚</strong>：地点、时间、什么业务、几部手机、是一直如此还是突然出现；2）<strong>后台预判</strong>：周边站点告警、指标、MR 和近期变更；3）<strong>现场测试</strong>：室内外对比，确认是覆盖、干扰还是终端问题；4）<strong>处理</strong>：能调参数或天线的尽快调，需要室分或加站的列入计划，先用 VoWiFi 等办法过渡；5）<strong>回复用户</strong>并跟踪复测。</p><p>这题也在考沟通能力。给用户说明原因和预计时间，不要承诺做不到的事。</p>
+          <p class="meta">详细讲解：<a href="5g/s6-troubleshoot.html">典型问题分析方法</a></p>
+        </details>
+        <details class="quiz iv-item" id="top-cell">
+          <summary><span class="sec-no">29.</span> 日常优化中，TOP 小区怎么筛选和处理？ <span class="badge">进阶</span></summary>
+          <p>按指标取最差的一批小区，但<strong>不能只看比例</strong>：某小区只有 3 次请求、失败 1 次，失败率 33%，却没有处理价值。一般同时看失败<strong>次数</strong>和失败率，再要求连续几天都出现，排除偶发。</p><p>处理顺序：先查告警和故障，再查近期参数变更，再看干扰、覆盖、负荷，最后做现场测试。每个小区记录原因、措施和结果，形成闭环，同类问题集中时就可以提炼成专项。</p>
+          <p class="meta">详细讲解：<a href="5g/s7-opt-flow.html">优化流程：工程、日常与专项优化</a></p>
+        </details>
+        <details class="quiz iv-item" id="project-story">
+          <summary><span class="sec-no">30.</span> 讲一个你处理过的网络优化案例。 <span class="badge">进阶</span></summary>
+          <p>几乎必问，用固定结构准备两三个：<strong>背景</strong>（什么场景、哪个指标差多少）、<strong>分析</strong>（看了哪些数据，怎么一步步排除）、<strong>措施</strong>（具体改了什么，为什么）、<strong>结果</strong>（指标从多少到多少，有没有副作用）、<strong>总结</strong>（以后怎么预防）。</p><p>说清楚<strong>你本人做了什么</strong>，数字要前后对得上。不要透露前公司和客户的真实站点、用户数据，可以只说场景和变化幅度。没有现场经验的，可以讲实验、毕业设计，或自己分析过的公开案例，并如实说明。</p><div class="iv-follow"><p><strong>追问：如果调整后指标没有改善，你会怎么办？</strong></p><p>先回退，避免影响用户；再检查当初的判断依据是不是片面，重新收集数据，一次只改一个变量。能坦诚讲一次失败和复盘，往往比完美案例更可信。</p></div>
+          <p class="meta">详细讲解：<a href="5g/s6-troubleshoot.html">典型问题分析方法</a></p>
+        </details>
+    </section>
+    <p>想检验一下掌握程度？去做<a href="exam.html">模拟考试</a>，或者看<a href="cases.html">网优案例库</a>。</p>
+  </main>
+
+  <footer class="site-footer wrap"><span>规范内容以 3GPP 官方文本为准</span><span class="icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">豫ICP备2026013506号-1</a></span></footer>
+
+  <script src="assets/track.js?v=767fe727"></script>
+  <script src="assets/interview.js?v=9c92cbf6"></script>
+  <script src="assets/site-search.js?v=2dd28927"></script>
+  <script src="assets/mirror-notice.js?v=f35e89a8"></script>
+</body>
+</html>

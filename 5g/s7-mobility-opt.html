@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s7-mobility-opt.html#resource","name":"切换与掉线优化","description":"5G 移动通信「切换与掉线优化」：掌握切换参数体系：A3 偏置、迟滞、TTT、CIO 的作用和调整方向；能区分切换过早、过晚、乒乓和切换到错误小区四类问题；掌握掉线的主要原因分类和排查顺序；了解 ANR、MRO（移动性鲁棒性优化）等自动化手段","url":"https://learn.promptso.top/5g/s7-mobility-opt.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 7：测试与优化","timeRequired":"PT5H","teaches":["掌握切换参数体系：A3 偏置、迟滞、TTT、CIO 的作用和调整方向","能区分切换过早、过晚、乒乓和切换到错误小区四类问题","掌握掉线的主要原因分类和排查顺序","了解 ANR、MRO（移动性鲁棒性优化）等自动化手段"],"keywords":"A3 偏置 / 迟滞 / TTT, CIO（小区个体偏置）, 切换过早 / 过晚, 乒乓切换, 邻区漏配, 掉线率, RLF 原因, MRO","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 38.331","description":"§5.5 测量配置与事件；§5.3.10 无线链路失败","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.331/"},{"@type":"CreativeWork","name":"3GPP TS 38.300","description":"§15.5.2 移动性鲁棒性优化（MRO）","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.300/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"切换与掉线优化","item":"https://learn.promptso.top/5g/s7-mobility-opt.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s7-mobility-opt.html#quiz","mainEntity":[{"@type":"Question","name":"切换过早和切换过晚分别有什么表现？怎么调整？","acceptedAnswer":{"@type":"Answer","text":"切换过晚：终端在源小区信号很差时还没切，常在切换前就发生 RLF，之后在目标小区重建；应提前触发（减小偏置或 TTT、增大目标邻区 CIO）。切换过早：刚切到目标小区不久就失败，又回到源小区重建；应推迟触发（增大偏置或 TTT、减小 CIO）。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.331/" target="_blank" rel="noopener"><code>TS 38.331</code></a> §5.5 测量配置与事件；§5.3.10 无线链路失败</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.300/" target="_blank" rel="noopener"><code>TS 38.300</code></a> §15.5.2 移动性鲁棒性优化（MRO）</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>切换过早和切换过晚分别有什么表现？怎么调整？</summary><p>切换过晚：终端在源小区信号很差时还没切，常在切换前就发生 RLF，之后在目标小区重建；应提前触发（减小偏置或 TTT、增大目标邻区 CIO）。切换过早：刚切到目标小区不久就失败，又回到源小区重建；应推迟触发（增大偏置或 TTT、减小 CIO）。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-opt.html#missing-neighbor">怎么判断漏配邻区？</a></li><li><a href="../interview-opt.html#ho-fail">切换失败怎么分析？</a></li><li><a href="../interview-opt.html#early-late">切换过早、过晚、切错小区怎么区分？</a></li><li><a href="../interview-opt.html#drop">掉线率突然升高，你怎么查？</a></li><li><a href="../interview-opt.html#high-speed-rail">高铁场景优化和普通场景有什么不同？</a></li><li><a href="../interview-opt.html#5g-camping">5G 手机经常掉回 4G，驻留比低，怎么优化？</a></li></ul>
       <h2>实操任务</h2><p>画出 A3 事件的触发示意图（横轴时间、纵轴 RSRP），在图上标出偏置、迟滞和 TTT，分别说明三者调大后对切换时机的影响。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s6-coverage.html">← 上一模块<br><span>7.4 覆盖与干扰优化</span></a><a class="guide-next" href="s7-access-rate.html">下一模块 →<br><span>7.6 接入、速率与时延优化</span></a></nav>

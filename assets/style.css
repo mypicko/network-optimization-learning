@@ -838,3 +838,13 @@ mark.note-comment { background: rgba(31, 111, 235, .12); border-bottom: 2px soli
 .guide-pager a { font-size: 13px; color: var(--muted); text-decoration: none; max-width: 48%; }
 .guide-pager a span { font-size: 15px; color: var(--accent); }
 .guide-pager .guide-next { text-align: right; margin-left: auto; }
+/* 面试题专区（interview*.html，由 tools/prerender-interview.cjs 生成） */
+.iv-tabs { margin: 1em 0; }
+.iv-tabs .chip { padding: 5px 14px; font-size: 14px; text-decoration: none; }
+.iv-tabs .chip.on { background: var(--accent); color: #fff; }
+.iv-tools { margin: 0.6em 0; }
+.iv-item { scroll-margin-top: 80px; }
+.iv-item summary .badge { margin-left: 4px; font-weight: 400; }
+.iv-follow { margin: 10px 0 0; padding: 2px 12px 10px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 6px 6px 0; }
+.iv-list { padding-left: 1.3em; }
+.iv-list li { margin: 0.35em 0; }

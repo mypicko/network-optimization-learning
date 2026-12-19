@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s4-pdu.html#resource","name":"PDU 会话建立","description":"5G 移动通信「PDU 会话建立」：掌握 PDU 会话建立流程中 AMF、SMF、UPF、PCF 的交互；理解 DNN、S-NSSAI、SSC 模式的含义；理解 N4 会话如何把转发规则下发给 UPF","url":"https://learn.promptso.top/5g/s4-pdu.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 4：5G 核心网（5GC）","timeRequired":"PT4H","teaches":["掌握 PDU 会话建立流程中 AMF、SMF、UPF、PCF 的交互","理解 DNN、S-NSSAI、SSC 模式的含义","理解 N4 会话如何把转发规则下发给 UPF"],"keywords":"PDU 会话, DNN（相当于 APN）, S-NSSAI, SSC 模式 1/2/3, PFCP：PDR / FAR / QER, UPF 选择, N3 隧道（GTP-U TEID）","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 23.502","description":"§4.3.2 PDU 会话建立","url":"https://www.3gpp.org/ftp/Specs/archive/23_series/23.502/"},{"@type":"CreativeWork","name":"3GPP TS 29.244","description":"PFCP（N4）","url":"https://www.3gpp.org/ftp/Specs/archive/29_series/29.244/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"PDU 会话建立","item":"https://learn.promptso.top/5g/s4-pdu.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s4-pdu.html#quiz","mainEntity":[{"@type":"Question","name":"为什么 PDU 会话建立后还要做一次 N4 会话修改？","acceptedAnswer":{"@type":"Answer","text":"N4 建立时 UPF 还不知道下行数据该发到 gNB 的哪个隧道端点。gNB 在资源建立响应中给出自己的 N3 TEID，SMF 再通过 N4 修改把它告诉 UPF，下行用户面才真正打通。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/23_series/23.502/" target="_blank" rel="noopener"><code>TS 23.502</code></a> §4.3.2 PDU 会话建立</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/29_series/29.244/" target="_blank" rel="noopener"><code>TS 29.244</code></a> PFCP（N4）</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>为什么 PDU 会话建立后还要做一次 N4 会话修改？</summary><p>N4 建立时 UPF 还不知道下行数据该发到 gNB 的哪个隧道端点。gNB 在资源建立响应中给出自己的 N3 TEID，SMF 再通过 N4 修改把它告诉 UPF，下行用户面才真正打通。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-5g.html#pdu-session">PDU 会话建立的关键步骤有哪些？</a></li><li><a href="../interview-5g.html#ssc-mode">SSC 模式 1、2、3 分别是什么？</a></li></ul>
       <h2>实操任务</h2><p>在实验环境中抓包，找到 N3 上下行的 GTP-U TEID，并分别在 NGAP 和 PFCP 消息中定位它们是在哪一步分配的。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s4-registration.html">← 上一模块<br><span>4.2 注册流程</span></a><a class="guide-next" href="s4-qos.html">下一模块 →<br><span>4.4 5G QoS 模型</span></a></nav>

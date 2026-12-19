@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s3-rrc.html#resource","name":"RRC 状态与系统消息","description":"5G 移动通信「RRC 状态与系统消息」：掌握 RRC_IDLE、RRC_INACTIVE、RRC_CONNECTED 三态及转换；理解 INACTIVE 态的价值：快速恢复、省电；理解 RRC 状态与 CM / RM 状态的对应关系","url":"https://learn.promptso.top/5g/s3-rrc.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 3：NR 高层协议与接入网架构","timeRequired":"PT3H","teaches":["掌握 RRC_IDLE、RRC_INACTIVE、RRC_CONNECTED 三态及转换","理解 INACTIVE 态的价值：快速恢复、省电","理解 RRC 状态与 CM / RM 状态的对应关系"],"keywords":"RRC_IDLE, RRC_INACTIVE, RRC_CONNECTED, RRCResume, CM-IDLE / CM-CONNECTED, RM-REGISTERED, SIB1 / 按需系统消息","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 38.331","description":"§4.2.1 UE 状态；§5.3 连接控制","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.331/"},{"@type":"CreativeWork","name":"3GPP TS 38.304","description":"空闲态与 INACTIVE 态过程","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.304/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"RRC 状态与系统消息","item":"https://learn.promptso.top/5g/s3-rrc.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s3-rrc.html#quiz","mainEntity":[{"@type":"Question","name":"UE 处于 RRC_INACTIVE 时，核心网看到的是什么状态？","acceptedAnswer":{"@type":"Answer","text":"CM-CONNECTED。INACTIVE 态下 UE 的上下文仍保留在 gNB 和核心网，N2 连接不释放，所以恢复时无需重新走完整的连接建立和核心网交互，时延和信令开销都更小。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.331/" target="_blank" rel="noopener"><code>TS 38.331</code></a> §4.2.1 UE 状态；§5.3 连接控制</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.304/" target="_blank" rel="noopener"><code>TS 38.304</code></a> 空闲态与 INACTIVE 态过程</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>UE 处于 RRC_INACTIVE 时，核心网看到的是什么状态？</summary><p>CM-CONNECTED。INACTIVE 态下 UE 的上下文仍保留在 gNB 和核心网，N2 连接不释放，所以恢复时无需重新走完整的连接建立和核心网交互，时延和信令开销都更小。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-5g.html#rrc-inactive">RRC_INACTIVE 态是什么？解决了什么问题？</a></li></ul>
       <h2>实操任务</h2><p>统计一段日志中 RRC 状态切换的次数和原因，判断网络是否启用了 INACTIVE 态。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s3-stack.html">← 上一模块<br><span>3.1 NR 协议栈</span></a><a class="guide-next" href="s3-access.html">下一模块 →<br><span>3.3 随机接入与 RRC 连接建立</span></a></nav>

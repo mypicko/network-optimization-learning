@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/ims/ims-rcs.html#resource","name":"RCS 与 5G 消息","description":"IMS 与语音「RCS 与 5G 消息」：说出 RCS 的定位、GSMA Universal Profile 的作用以及 5G 消息与 RCS 的关系；理解 RCS 的能力发现、寻呼模式（SIP MESSAGE）与会话模式（MSRP）消息、文件传输的实现方式；了解 Chatbot / MaaP 的…","url":"https://learn.promptso.top/ims/ims-rcs.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 7：演进","timeRequired":"PT3H","teaches":["说出 RCS 的定位、GSMA Universal Profile 的作用以及 5G 消息与 RCS 的关系","理解 RCS 的能力发现、寻呼模式（SIP MESSAGE）与会话模式（MSRP）消息、文件传输的实现方式","了解 Chatbot / MaaP 的架构角色和行业消息的基本流程","知道 RCS 不可达时回落短信的机制与互通问题"],"keywords":"RCS 与 Universal Profile, 能力发现（SIP OPTIONS / Presence）, Pager Mode：SIP MESSAGE, Large Message / Session Mode：MSRP, CPIM 封装与 IMDN 状态报告, HTTP 文件传输, 群聊与会议焦点, Chatbot 与 MaaP, 回落短信","isPartOf":{"@type":"Course","name":"IMS 与语音 学习路线","url":"https://learn.promptso.top/guide-ims.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP GSMA RCC.07","description":"RCS 高级通信业务与客户端规范"},{"@type":"CreativeWork","name":"3GPP GSMA RCC.71","description":"RCS Universal Profile"},{"@type":"CreativeWork","name":"3GPP RFC 4975","description":"MSRP 消息会话中继协议"},{"@type":"CreativeWork","name":"3GPP RFC 3428","description":"SIP MESSAGE 即时消息扩展"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"IMS 与语音 学习路线","item":"https://learn.promptso.top/guide-ims.html"},{"@type":"ListItem","position":3,"name":"RCS 与 5G 消息","item":"https://learn.promptso.top/ims/ims-rcs.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/ims/ims-rcs.html#quiz","mainEntity":[{"@type":"Question","name":"RCS 的一对一消息有哪两种承载方式？各适合什么场景？","acceptedAnswer":{"@type":"Answer","text":"一是寻呼模式，用 SIP MESSAGE 直接在信令里携带内容，适合短小、偶发的消息，没有会话建立开销；二是会话模式，先用 INVITE 建立会话，再用 MSRP 在媒体通道里传消息，适合连续聊天和较大内容。文件通常走 HTTP 上传下载，消息里只传链接和元数据。"}},{"@type":"Question","name":"5G 消息和传统短信相比，网络实现上的本质区别是什么？","acceptedAnswer":{"@type":"Answer","text":"传统短信是信令通道里的一段短数据（SMS over SGs / IMS，见 4.5），长度和格式受限；5G 消息基于 IMS 上的 RCS，用 SIP / MSRP / HTTP 承载富媒体、卡片、菜单和 Chatbot 交互，依赖终端 RCS 客户端和 RCS 业务平台。对方不支持时可以回落为短信。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><code>GSMA RCC.07</code> RCS 高级通信业务与客户端规范</li><li><code>GSMA RCC.71</code> RCS Universal Profile</li><li><code>RFC 4975</code> MSRP 消息会话中继协议</li><li><code>RFC 3428</code> SIP MESSAGE 即时消息扩展</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>RCS 的一对一消息有哪两种承载方式？各适合什么场景？</summary><p>一是寻呼模式，用 SIP MESSAGE 直接在信令里携带内容，适合短小、偶发的消息，没有会话建立开销；二是会话模式，先用 INVITE 建立会话，再用 MSRP 在媒体通道里传消息，适合连续聊天和较大内容。文件通常走 HTTP 上传下载，消息里只传链接和元数据。</p></details><details class="quiz"><summary>5G 消息和传统短信相比，网络实现上的本质区别是什么？</summary><p>传统短信是信令通道里的一段短数据（SMS over SGs / IMS，见 4.5），长度和格式受限；5G 消息基于 IMS 上的 RCS，用 SIP / MSRP / HTTP 承载富媒体、卡片、菜单和 Chatbot 交互，依赖终端 RCS 客户端和 RCS 业务平台。对方不支持时可以回落为短信。</p></details>
+      
       <h2>实操任务</h2><p>查阅 GSMA 官网公开的 RCS Universal Profile 文档目录，整理一张表：功能名称（如一对一聊天、群聊、文件传输、Chatbot）、使用的协议、是否依赖 IMS 注册；再用 Wireshark 打开公开的 SIP MESSAGE 示例包观察其结构。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="ims-vowifi.html">← 上一模块<br><span>7.1 VoWiFi</span></a><a class="guide-next" href="ims-cloud.html">下一模块 →<br><span>7.3 云化 IMS 与 IMS 数据通道</span></a></nav>

@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/lte/lte-pro.html#resource","name":"LTE-A Pro 增强","description":"4G LTE「LTE-A Pro 增强」：说出 LTE-Advanced Pro 的版本范围及主要增强方向；理解 LAA 在非授权频谱上的工作方式与 LBT 的必要性；了解 FD-MIMO、大规模载波聚合、V2X、短 TTI 等特性的定位；能判断哪些增强在国内现网有实际意义","url":"https://learn.promptso.top/lte/lte-pro.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 7：演进","timeRequired":"PT3H","teaches":["说出 LTE-Advanced Pro 的版本范围及主要增强方向","理解 LAA 在非授权频谱上的工作方式与 LBT 的必要性","了解 FD-MIMO、大规模载波聚合、V2X、短 TTI 等特性的定位","能判断哪些增强在国内现网有实际意义"],"keywords":"LTE-Advanced Pro（R13 起）, LAA / eLAA 与 LBT, FD-MIMO（垂直维波束）, 最多 32 个成员载波的 CA, LWA（LTE-WLAN 聚合）, V2X 与 PC5 直连, 短 TTI / 低时延增强, 高阶调制（256QAM 上行、1024QAM 下行）","isPartOf":{"@type":"Course","name":"4G LTE 学习路线","url":"https://learn.promptso.top/guide-lte.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 36.300","description":"E-UTRAN 总体描述（各版本新特性概述）","url":"https://www.3gpp.org/ftp/Specs/archive/36_series/36.300/"},{"@type":"CreativeWork","name":"3GPP TS 36.213","description":"LAA 信道接入（LBT）等物理层过程","url":"https://www.3gpp.org/ftp/Specs/archive/36_series/36.213/"},{"@type":"CreativeWork","name":"3GPP TS 36.211","description":"物理信道与调制","url":"https://www.3gpp.org/ftp/Specs/archive/36_series/36.211/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"4G LTE 学习路线","item":"https://learn.promptso.top/guide-lte.html"},{"@type":"ListItem","position":3,"name":"LTE-A Pro 增强","item":"https://learn.promptso.top/lte/lte-pro.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/lte/lte-pro.html#quiz","mainEntity":[{"@type":"Question","name":"LAA 为什么一定要有 LBT？","acceptedAnswer":{"@type":"Answer","text":"非授权频段上还有 Wi-Fi 等其他系统，许多国家和地区的法规要求先听后发。LBT 让 LAA 在发送前先做信道空闲评估，信道忙就退避，从而与 Wi-Fi 公平共存；不做 LBT 的 LTE 会持续占用信道，严重压制 Wi-Fi。"}},{"@type":"Question","name":"FD-MIMO 和 LTE R10 的 8 天线传输相比，主要变化是什么？","acceptedAnswer":{"@type":"Answer","text":"R10 的波束赋形基本只在水平维度。FD-MIMO 使用二维平面阵列，同时在水平和垂直两个维度形成波束，并扩展了 CSI-RS 端口数和码本，可以分辨高楼不同楼层的用户、提升多用户 MIMO 容量。它是 5G Massive MIMO 的先导。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/36_series/36.300/" target="_blank" rel="noopener"><code>TS 36.300</code></a> E-UTRAN 总体描述（各版本新特性概述）</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/36_series/36.213/" target="_blank" rel="noopener"><code>TS 36.213</code></a> LAA 信道接入（LBT）等物理层过程</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/36_series/36.211/" target="_blank" rel="noopener"><code>TS 36.211</code></a> 物理信道与调制</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>LAA 为什么一定要有 LBT？</summary><p>非授权频段上还有 Wi-Fi 等其他系统，许多国家和地区的法规要求先听后发。LBT 让 LAA 在发送前先做信道空闲评估，信道忙就退避，从而与 Wi-Fi 公平共存；不做 LBT 的 LTE 会持续占用信道，严重压制 Wi-Fi。</p></details><details class="quiz"><summary>FD-MIMO 和 LTE R10 的 8 天线传输相比，主要变化是什么？</summary><p>R10 的波束赋形基本只在水平维度。FD-MIMO 使用二维平面阵列，同时在水平和垂直两个维度形成波束，并扩展了 CSI-RS 端口数和码本，可以分辨高楼不同楼层的用户、提升多用户 MIMO 容量。它是 5G Massive MIMO 的先导。</p></details>
+      
       <h2>实操任务</h2><p>查阅 3GPP 官网的 Release 13 / 14 / 15 特性列表（公开资料），整理一张表：特性名称、所属版本、解决的问题、你认为在国内现网是否部署过，并说明理由。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="lte-volte-opt.html">← 上一模块<br><span>6.7 VoLTE 语音质量优化</span></a><a class="guide-next" href="lte-iot.html">下一模块 →<br><span>7.2 NB-IoT 与 eMTC</span></a></nav>

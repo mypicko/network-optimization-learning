@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4G LTE 面试题 30 道（附答案和追问） · 通途</title>
+  <meta name="description" content="4G LTE 面试题 30 道，覆盖物理层、空口流程、移动性和 EPC 核心网，附答案。例如：FDD-LTE 和 TD-LTE 有什么区别？LTE 上行为什么用 SC-FDMA 而不用 OFDMA？PCI 有多少个？规划时要注意什么？">
+  <link rel="canonical" href="https://learn.promptso.top/interview-lte.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script src="assets/theme.js?v=af7d24e7"></script>
+  <link rel="stylesheet" href="assets/style.css?v=05bb5e86">
+  <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","@id":"https://learn.promptso.top/interview-lte.html#faq","name":"4G LTE 面试题","url":"https://learn.promptso.top/interview-lte.html","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"mainEntity":[{"@type":"Question","name":"FDD-LTE 和 TD-LTE 有什么区别？","url":"https://learn.promptso.top/interview-lte.html#fdd-tdd","acceptedAnswer":{"@type":"Answer","text":"双工方式不同：FDD 上下行用一对频率同时收发，TDD 上下行用同一频率、按时间分开。由此带来几点差异：TDD 可以调整上下行配比，适合下行多的业务，还能利用信道互易性做波束赋形；但需要全网严格时间同步，有上下行转换的保护间隔，上行覆盖和时延不如 FDD。\n两者的高层协议和核心网基本相同，差别主要在物理层的帧结构和 HARQ 时序。"}},{"@type":"Question","name":"LTE 上行为什么用 SC-FDMA 而不用 OFDMA？","url":"https://learn.promptso.top/interview-lte.html#sc-fdma","acceptedAnswer":{"@type":"Answer","text":"因为 OFDMA 的峰均比高，要求功放有较大的线性余量，手机功放效率低、费电，还会限制最大有效发射功率。SC-FDMA 在 OFDM 之前多做一次 DFT 预编码，峰均比更低，有利于上行覆盖和终端省电。\n代价是一个用户的上行资源在频域上一般要连续（或成簇），调度不如下行灵活。"}},{"@type":"Question","name":"PCI 有多少个？规划时要注意什么？","url":"https://learn.promptso.top/interview-lte.html#pci","acceptedAnswer":{"@type":"Answer","text":"LTE 有 504 个 PCI，由 168 个组和组内 3 个标识组成，PCI = 3 × N_ID1 + N_ID2。\n规划原则：不冲突（相邻小区不同 PCI）、不混淆（同一小区的邻区里没有相同 PCI）；同站或对打的小区尽量避免模 3 相同（PSS 相同，两天线口以上时 CRS 位置也重叠），单端口时还要看模 6，并注意上行 DMRS 相关的模 30。同时保证足够的复用距离。"}},{"@type":"Question","name":"RSRP、RSRQ、SINR 分别反映什么？","url":"https://learn.promptso.top/interview-lte.html#rsrp-rsrq-sinr","acceptedAnswer":{"@type":"Answer","text":"RSRP 是单个参考信号资源单元的平均接收功率，反映覆盖强弱。RSRQ = N × RSRP / RSSI，其中 RSSI 包含服务小区、邻区干扰和噪声，所以它反映信号质量，也会随小区负载变化。SINR 是信号与干扰加噪声之比，最直接决定能用多高的调制编码，也就是速率。\n一句话区分：RSRP 看有没有信号，SINR 看信号干不干净。"}},{"@type":"Question","name":"MIB 和几个常用的 SIB 各包含什么？","url":"https://learn.promptso.top/interview-lte.html#sysinfo","acceptedAnswer":{"@type":"Answer","text":"MIB：下行带宽、PHICH 配置、系统帧号，周期 40 ms。SIB1：PLMN、TAC、小区选择参数、其他 SIB 的调度信息，TDD 还有上下行配比，周期 80 ms。SIB2：公共无线资源配置，如 PRACH、上行功控参数、上行频点。SIB3：小区重选公共参数；SIB4 同频邻区；SIB5 异频；SIB6 / SIB7 分别是 3G / 2G 邻区。"}},{"@type":"Question","name":"PDCCH 占多少资源？聚合等级是什么意思？","url":"https://learn.promptso.top/interview-lte.html#pdcch-cce","acceptedAnswer":{"@type":"Answer","text":"PDCCH 位于每个子帧的前几个符号，由 PCFICH 里的 CFI 指示占 1～3 个符号（1.4 MHz 带宽时可以到 4 个）。资源以 CCE 为单位，1 个 CCE = 9 个 REG = 36 个资源单元。\n聚合等级是一条 PDCCH 用几个 CCE，有 1、2、4、8 四种。信号越差用的等级越高，冗余更多、更可靠，但占用也更多。小区边缘用户太多时，CCE 会先于 PRB 用完，表现为利用率不高却调度不上。"}},{"@type":"Question","name":"TD-LTE 的上下行配比 2 是什么样的？特殊子帧起什么作用？","url":"https://learn.promptso.top/interview-lte.html#tdd-config","acceptedAnswer":{"@type":"Answer","text":"配比 2 的结构是 DSUDD DSUDD，周期 5 ms，把特殊子帧算作下行时约为 3:1，下行多，是室外常见配置。LTE 共定义了 7 种上下行配比。\n特殊子帧由 DwPTS、GP、UpPTS 组成：DwPTS 可以发下行控制和数据，GP 是下行转上行的保护间隔，长度决定了能支持的最大小区半径，UpPTS 用来发 SRS 或短前导。常见的特殊子帧配置 7 是 10:2:2。"}},{"@type":"Question","name":"HARQ 和 ARQ 有什么区别？","url":"https://learn.promptso.top/interview-lte.html#harq-arq","acceptedAnswer":{"@type":"Answer","text":"HARQ 在 MAC / 物理层，反馈快（FDD 往返 8 ms），接收端把错误数据留下来和重传数据合并译码，能获得合并增益。ARQ 在 RLC 层，只有确认模式（AM）才有，靠状态报告触发重传，速度慢，但更可靠，负责处理 HARQ 达到最大重传次数后的残留错误。\n两者配合：先靠 HARQ 快速纠错，漏掉的再由 ARQ 兜底。语音这类时延敏感的业务用 RLC 的 UM 模式，不做 ARQ。"}},{"@type":"Question","name":"CQI、PMI、RI 各是什么？基站怎么用？","url":"https://learn.promptso.top/interview-lte.html#cqi-pmi-ri","acceptedAnswer":{"@type":"Answer","text":"都是终端上报的信道状态信息。CQI 表示在误块率不超过 10% 时能支持的最高调制编码等级；RI 表示适合同时传几层；PMI 是建议使用的预编码矩阵。\n基站根据 CQI 选 MCS、根据 RI 定层数、根据 PMI 选预编码，并根据 ACK / NACK 用外环不断修正 CQI，使误块率稳定在 10% 左右。"}},{"@type":"Question","name":"TM3、TM4、TM7、TM8、TM9 有什么区别？","url":"https://learn.promptso.top/interview-lte.html#tm-mode","acceptedAnswer":{"@type":"Answer","text":"TM3 是开环空间复用，不需要 PMI，适合高速移动；TM4 是闭环空间复用，需要 PMI，适合低速。TM7 是单流波束赋形，TM8 是双流波束赋形，多用于 8 天线的 TDD；TM9 是 R10 引入的，最多 8 层，用 CSI-RS 和 DMRS，支持单用户和多用户 MIMO 灵活切换。\n各模式都能在模式内回退到发射分集等更稳的方式。信号差的时候，网络会优先保证可靠性，而不是流数。"}},{"@type":"Question","name":"LTE 上行功率控制怎么做？为什么不做全路损补偿？","url":"https://learn.promptso.top/interview-lte.html#power-control","acceptedAnswer":{"@type":"Answer","text":"PUSCH 功率由开环和闭环两部分组成：开环按目标接收功率 P0、路径损耗和补偿因子 α 计算，再加上和 RB 数、MCS 有关的调整；闭环由基站下发 TPC 命令微调。总功率不超过终端的最大值（通常 23 dBm）。\nα 取 0.8 左右，也就是部分补偿：边缘用户不把路损补满，自己的速率略低，但对邻区的上行干扰明显减小，整体容量更高。"}},{"@type":"Question","name":"连接态 DRX 是怎么省电的？有什么副作用？","url":"https://learn.promptso.top/interview-lte.html#drx","acceptedAnswer":{"@type":"Answer","text":"终端不用一直监听 PDCCH，只在每个周期的 On Duration 里醒来；如果收到调度，就启动非激活定时器继续监听，直到超时再休眠。可以配置短周期和长周期两级。\n副作用是下行数据要等终端醒来才能发，时延变大。周期越长越省电、时延越大，所以语音业务要配置较短的周期（常见 40 ms），并和语音包的间隔匹配。"}},{"@type":"Question","name":"哪些场景会触发随机接入？竞争和非竞争有什么区别？","url":"https://learn.promptso.top/interview-lte.html#ra-types","acceptedAnswer":{"@type":"Answer","text":"触发场景：初始建立 RRC 连接、RRC 重建、切换到目标小区、上行失步时有数据要收发，以及没有可用的调度请求资源等。\n竞争接入由终端随机选前导，可能和别人撞上，所以要靠 Msg4 做竞争解决。非竞争接入由基站分配专用前导，收到 Msg2 就算成功，常用于切换，更快、更可靠。"}},{"@type":"Question","name":"RRC 连接建立用到哪几条消息？","url":"https://learn.promptso.top/interview-lte.html#rrc-setup","acceptedAnswer":{"@type":"Answer","text":"三条：终端发 RRCConnectionRequest（带终端标识和建立原因，走 SRB0）；基站回 RRCConnectionSetup（配置 SRB1）；终端发 RRCConnectionSetupComplete，里面带上给核心网的 NAS 消息，如附着请求或服务请求。\n之后基站收到核心网的上下文，再做安全激活，并用 RRCConnectionReconfiguration 建立 SRB2 和 DRB。"}},{"@type":"Question","name":"什么情况下会触发 RRC 重建？什么时候重建会失败？","url":"https://learn.promptso.top/interview-lte.html#reestablish","acceptedAnswer":{"@type":"Answer","text":"触发原因：检测到无线链路失败（T310 超时、随机接入失败、RLC 重传达到最大次数）、切换失败（T304 超时）、完整性校验失败、RRC 重配置失败。\n重建要求终端选到的小区已经有它的上下文，否则会被拒绝，终端转入空闲态，业务中断。所以切换过晚时，如果目标小区没提前准备好，就很容易掉线。"}},{"@type":"Question","name":"说说 N310、T310、N311、T311、T301 的关系。","url":"https://learn.promptso.top/interview-lte.html#timers","acceptedAnswer":{"@type":"Answer","text":"物理层连续上报 N310 个失步指示，启动 T310；T310 运行期间连续收到 N311 个同步指示，就停止 T310，链路恢复；T310 超时则判为无线链路失败，启动 T311 开始找小区；选到小区后停 T311、发重建请求并启动 T301；T301 超时还没有回应，重建失败，进入空闲态。\n调参思路：T310 设得太短，信号短暂波动就会触发失败；设得太长，终端在坏掉的链路上拖得更久，用户感受到的中断反而更长。"}},{"@type":"Question","name":"LTE 的测量事件有哪些？","url":"https://learn.promptso.top/interview-lte.html#events","acceptedAnswer":{"@type":"Answer","text":"A1 服务小区好于门限；A2 服务小区差于门限；A3 邻区比服务小区好一个偏置；A4 邻区好于门限；A5 服务小区差于门限 1、同时邻区好于门限 2；B1 异系统邻区好于门限；B2 服务小区差于门限 1、同时异系统邻区好于门限 2。\n常见用法：A2 触发异频或异系统测量，A1 停止测量；A3 用于同频切换，A4 / A5 用于异频，B1 / B2 用于切到其他制式。"}},{"@type":"Question","name":"A3 事件的判决条件是什么？各参数怎么影响切换？","url":"https://learn.promptso.top/interview-lte.html#a3-formula","acceptedAnswer":{"@type":"Answer","text":"进入条件：Mn + Ofn + Ocn − Hys > Ms + Ofs + Ocs + Off，并且持续满足 TimeToTrigger 时间才上报。M 是测量值，Of 是频率偏置，Oc 是小区偏置，Hys 是迟滞，Off 是 A3 偏置。\n偏置、迟滞、触发时间越大，切换越晚、乒乓越少，但切换过晚的掉线风险变大。只想调整某一对小区时，改 CIO（Ocn），不要动整个小区的参数。"}},{"@type":"Question","name":"X2 切换和 S1 切换有什么区别？","url":"https://learn.promptso.top/interview-lte.html#x2-s1","acceptedAnswer":{"@type":"Answer","text":"X2 切换由两个 eNB 直接协商，切换期间源站把下行数据转发给目标站，最后才通过 MME 更新路径，信令少、中断短。S1 切换由 MME 中转，用于没有 X2 接口、X2 不可用，或者需要更换 MME 的情况。\n定位切换问题时，先看 X2 链路是否正常，再看切换准备和执行分别卡在哪一步。"}},{"@type":"Question","name":"小区选择的 S 准则和重选的 R 准则是什么？","url":"https://learn.promptso.top/interview-lte.html#reselection","acceptedAnswer":{"@type":"Answer","text":"S 准则决定能不能驻留：Srxlev = 测量 RSRP − 最低接入电平（再减去补偿项）> 0，同时质量 Squal > 0。\nR 准则用于同频或同优先级的排序：服务小区 Rs = Qmeas,s + Qhyst，邻区 Rn = Qmeas,n − Qoffset，邻区更高并持续 Treselection 时间，就重选过去。不同优先级的频点则先看优先级：高优先级频点满足门限就可以过去；要去低优先级频点，必须本小区低于门限。"}},{"@type":"Question","name":"载波聚合是什么？主小区和辅小区有什么区别？","url":"https://learn.promptso.top/interview-lte.html#ca","acceptedAnswer":{"@type":"Answer","text":"把多个载波合在一起给一个终端用，提高峰值速率。R10 起最多聚合 5 个载波，共 100 MHz；R13 扩展到最多 32 个。\n主小区负责 RRC 连接、NAS 信息、随机接入和 PUCCH，随切换而改变；辅小区只提供额外资源，由 RRC 配置，再由 MAC 命令激活或去激活，信号变差时可以随时去掉，不影响连接。"}},{"@type":"Question","name":"PDCP、RLC、MAC 三层各做什么？","url":"https://learn.promptso.top/interview-lte.html#pdcp","acceptedAnswer":{"@type":"Answer","text":"PDCP：头压缩（ROHC）、加密、控制面完整性保护，切换时的按序递交。RLC：分段、重组、ARQ 重传，有 TM、UM、AM 三种模式。MAC：调度、逻辑信道到传输信道的映射和复用、HARQ、随机接入、DRX。\n记忆方法：PDCP 管安全和压缩，RLC 管分段和可靠，MAC 管资源分配。"}},{"@type":"Question","name":"MME、SGW、PGW、HSS、PCRF 各起什么作用？","url":"https://learn.promptso.top/interview-lte.html#epc-ne","acceptedAnswer":{"@type":"Answer","text":"MME 处理信令：附着、鉴权、移动性、寻呼、承载管理。SGW 是本地用户面锚点，基站间切换时数据出口不变，空闲态时缓存下行数据并触发寻呼。PGW 连接外网：分配 IP、QoS 执行、计费。HSS 存用户签约和鉴权数据。PCRF 制定 QoS 和计费策略。\n可以顺带说出关键接口：S1-MME、S1-U、S6a、S11、S5 / S8、Gx、SGi。"}},{"@type":"Question","name":"简述 LTE 附着流程。","url":"https://learn.promptso.top/interview-lte.html#attach","acceptedAnswer":{"@type":"Answer","text":"1）RRC 连接建立，带上附着请求和 PDN 连接请求；2）MME 通过 HSS 取鉴权向量，和终端做 EPS-AKA 双向鉴权；3）NAS 安全模式；4）MME 向 HSS 更新位置，取签约数据；5）MME 选 SGW、PGW，建立默认承载，PGW 分配 IP；6）MME 下发初始上下文建立，附着接受随之送到终端；7）空口安全激活和重配置，建立 DRB；8）终端回附着完成。"}},{"@type":"Question","name":"默认承载和专用承载有什么区别？","url":"https://learn.promptso.top/interview-lte.html#bearer","acceptedAnswer":{"@type":"Answer","text":"默认承载在附着或建立 PDN 连接时建立，一直保持，一定是非 GBR。专用承载是在同一个 PDN 连接上按业务需要增加的，可以是 GBR 或非 GBR，由 TFT 决定哪些数据包走它，和默认承载共用一个 IP 地址。\n典型例子是 VoLTE：IMS APN 的默认承载是 QCI 5，通话时再建 QCI 1 的专用承载，挂机后释放。"}},{"@type":"Question","name":"常用的 QCI 有哪些？","url":"https://learn.promptso.top/interview-lte.html#qci","acceptedAnswer":{"@type":"Answer","text":"QCI 1：语音，GBR，时延预算 100 ms，丢包率 10⁻²。QCI 2：视频通话，GBR，150 ms，10⁻³。QCI 5：IMS 信令，非 GBR，优先级最高，100 ms，10⁻⁶。QCI 6 / 8 / 9：普通上网和视频，非 GBR，300 ms，10⁻⁶，区别在优先级。\n注意 QCI 5 的优先级比 QCI 1 还高，因为信令不通，电话就建立不起来。"}},{"@type":"Question","name":"哪些情况会触发 TAU？","url":"https://learn.promptso.top/interview-lte.html#tau","acceptedAnswer":{"@type":"Answer","text":"进入不在 TAI 列表里的跟踪区；周期性更新定时器 T3412 超时；从 2G / 3G 回到 4G；MME 负载均衡要求；终端的能力或 DRX 参数变化等。\n跟踪区太小，TAU 频繁、信令多；太大，寻呼范围大、寻呼负荷高。规划时要在两者之间平衡，并避免把边界放在高铁、主干道等人流集中的地方。"}},{"@type":"Question","name":"下行来了数据，空闲态的终端怎么收到？","url":"https://learn.promptso.top/interview-lte.html#paging","acceptedAnswer":{"@type":"Answer","text":"数据到 SGW，发现没有 S1 用户面通道，先缓存并通知 MME；MME 在终端的 TAI 列表范围内让基站发寻呼；终端在自己的寻呼时机醒来，看到自己的标识，发起随机接入和服务请求；建立上下文和无线承载后，SGW 把缓存的数据发下来。"}},{"@type":"Question","name":"CSFB 是什么？为什么接通慢？","url":"https://learn.promptso.top/interview-lte.html#csfb","acceptedAnswer":{"@type":"Answer","text":"没有 VoLTE 时，终端驻留 4G，打电话时回落到 2G / 3G 的电路域完成通话。前提是终端在 4G 附着时做联合附着，MME 通过 SGs 接口把终端登记到 MSC。\n慢在多了回落和重新搜网、读系统消息，甚至位置更新的时间。优化手段是重定向时带上目标小区的系统消息，并让 4G 跟踪区和 2G / 3G 位置区对齐。"}},{"@type":"Question","name":"LTE 里哪些消息要加密，哪些要完整性保护？","url":"https://learn.promptso.top/interview-lte.html#eps-security","acceptedAnswer":{"@type":"Answer","text":"安全分两层：NAS 安全在终端和 MME 之间，AS 安全在终端和 eNB 之间。控制面（NAS 消息、RRC 消息）做完整性保护，也可以加密；用户面只加密，不做完整性保护，这一点在 5G 才补上。\n密钥从 K 逐级推导：K → CK / IK → K_ASME → NAS 密钥和 K_eNB → 空口各密钥。切换时更新 K_eNB，避免一个基站泄露影响到其他基站。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"面试题","item":"https://learn.promptso.top/interview.html"},{"@type":"ListItem","position":3,"name":"4G LTE 面试题","item":"https://learn.promptso.top/interview-lte.html"}]}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img class="brand-logo" src="favicon.svg" alt="" width="24" height="24">通途</a>
+      <span class="tagline">通信人的系统学习路线</span>
+      <nav class="site-nav"><a href="quickstart.html?t=5g">快速入门</a><a href="glossary.html">术语表</a><a href="tools.html">工具箱</a><a href="cases.html">案例库</a><a href="interview.html">面试题</a><a href="exam.html">模拟考试</a><a href="notes.html">我的笔记</a></nav>
+      <form class="site-search" role="search" action="search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
+    </div>
+  </header>
+
+  <main class="wrap guide">
+    <nav class="crumbs" aria-label="位置"><a href="index.html">首页</a> › <a href="interview.html">面试题</a> › 4G LTE</nav>
+    <section class="hero">
+      <h1>4G LTE 面试题（30 道，附答案）</h1>
+      <p>覆盖物理层、空口流程、移动性和 EPC 核心网。先自己说一遍，再点开题目对答案；答案按面试时能直接说出口的方式写，想深入了解就打开对应的讲解。</p>
+      <p class="meta">题目为本站原创整理，不是任何企业的真题。规范细节以 3GPP 官方文本为准。</p>
+    </section>
+    <nav class="chips iv-tabs" aria-label="面试题分类"><a class="chip" href="interview-5g.html">5G</a><a class="chip on" href="interview-lte.html" aria-current="page">4G LTE</a><a class="chip" href="interview-ims.html">VoLTE / IMS</a><a class="chip" href="interview-opt.html">网优</a></nav>
+    <p class="iv-tools"><button type="button" class="btn btn-ghost" id="iv-toggle" hidden>展开全部答案</button></p>
+    <section>
+      <h2>物理层</h2>
+        <details class="quiz iv-item" id="fdd-tdd">
+          <summary><span class="sec-no">1.</span> FDD-LTE 和 TD-LTE 有什么区别？ <span class="badge">基础</span></summary>
+          <p><strong>双工方式</strong>不同：FDD 上下行用一对频率同时收发，TDD 上下行用同一频率、按时间分开。由此带来几点差异：TDD 可以调整上下行配比，适合下行多的业务，还能利用信道互易性做波束赋形；但需要全网严格时间同步，有上下行转换的保护间隔，上行覆盖和时延不如 FDD。</p><p>两者的高层协议和核心网基本相同，差别主要在物理层的帧结构和 HARQ 时序。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-bands.html">频段、EARFCN 与 FDD / TDD</a></p>
+        </details>
+        <details class="quiz iv-item" id="sc-fdma">
+          <summary><span class="sec-no">2.</span> LTE 上行为什么用 SC-FDMA 而不用 OFDMA？ <span class="badge">基础</span></summary>
+          <p>因为 OFDMA 的<strong>峰均比高</strong>，要求功放有较大的线性余量，手机功放效率低、费电，还会限制最大有效发射功率。SC-FDMA 在 OFDM 之前多做一次 DFT 预编码，峰均比更低，有利于上行覆盖和终端省电。</p><p>代价是一个用户的上行资源在频域上一般要连续（或成簇），调度不如下行灵活。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-ofdma.html">OFDMA 与 SC-FDMA</a></p>
+        </details>
+        <details class="quiz iv-item" id="pci">
+          <summary><span class="sec-no">3.</span> PCI 有多少个？规划时要注意什么？ <span class="badge">基础</span></summary>
+          <p>LTE 有 <strong>504 个</strong> PCI，由 168 个组和组内 3 个标识组成，PCI = 3 × N_ID1 + N_ID2。</p><p>规划原则：<strong>不冲突</strong>（相邻小区不同 PCI）、<strong>不混淆</strong>（同一小区的邻区里没有相同 PCI）；同站或对打的小区尽量避免<strong>模 3 相同</strong>（PSS 相同，两天线口以上时 CRS 位置也重叠），单端口时还要看模 6，并注意上行 DMRS 相关的模 30。同时保证足够的复用距离。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-params.html">PCI、邻区、PRACH 与 TAC 规划</a></p>
+        </details>
+        <details class="quiz iv-item" id="rsrp-rsrq-sinr">
+          <summary><span class="sec-no">4.</span> RSRP、RSRQ、SINR 分别反映什么？ <span class="badge">基础</span></summary>
+          <p><strong>RSRP</strong> 是单个参考信号资源单元的平均接收功率，反映覆盖强弱。<strong>RSRQ</strong> = N × RSRP / RSSI，其中 RSSI 包含服务小区、邻区干扰和噪声，所以它反映信号质量，也会随小区负载变化。<strong>SINR</strong> 是信号与干扰加噪声之比，最直接决定能用多高的调制编码，也就是速率。</p><p>一句话区分：RSRP 看有没有信号，SINR 看信号干不干净。</p><div class="iv-follow"><p><strong>追问：RSSI 和 RSRP 差多少？</strong></p><p>RSSI 是整个测量带宽的总功率，RSRP 只是一个资源单元的功率。以 20 MHz（100 个 RB、1200 个子载波）满载为例，不考虑干扰时两者约差 10·lg1200 ≈ 31 dB。</p></div>
+          <p class="meta">详细讲解：<a href="lte/lte-kpi.html">KPI 体系与无线测量</a></p>
+        </details>
+        <details class="quiz iv-item" id="sysinfo">
+          <summary><span class="sec-no">5.</span> MIB 和几个常用的 SIB 各包含什么？ <span class="badge">基础</span></summary>
+          <p><strong>MIB</strong>：下行带宽、PHICH 配置、系统帧号，周期 40 ms。<strong>SIB1</strong>：PLMN、TAC、小区选择参数、其他 SIB 的调度信息，TDD 还有上下行配比，周期 80 ms。<strong>SIB2</strong>：公共无线资源配置，如 PRACH、上行功控参数、上行频点。<strong>SIB3</strong>：小区重选公共参数；<strong>SIB4</strong> 同频邻区；<strong>SIB5</strong> 异频；<strong>SIB6 / SIB7</strong> 分别是 3G / 2G 邻区。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-cellsearch.html">小区搜索与系统消息</a></p>
+        </details>
+        <details class="quiz iv-item" id="pdcch-cce">
+          <summary><span class="sec-no">6.</span> PDCCH 占多少资源？聚合等级是什么意思？ <span class="badge">进阶</span></summary>
+          <p>PDCCH 位于每个子帧的前几个符号，由 PCFICH 里的 CFI 指示占 1～3 个符号（1.4 MHz 带宽时可以到 4 个）。资源以 <strong>CCE</strong> 为单位，1 个 CCE = 9 个 REG = 36 个资源单元。</p><p><strong>聚合等级</strong>是一条 PDCCH 用几个 CCE，有 1、2、4、8 四种。信号越差用的等级越高，冗余更多、更可靠，但占用也更多。小区边缘用户太多时，CCE 会先于 PRB 用完，表现为利用率不高却调度不上。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-dl.html">下行物理信道与参考信号</a></p>
+        </details>
+        <details class="quiz iv-item" id="tdd-config">
+          <summary><span class="sec-no">7.</span> TD-LTE 的上下行配比 2 是什么样的？特殊子帧起什么作用？ <span class="badge">进阶</span></summary>
+          <p>配比 2 的结构是 DSUDD DSUDD，周期 5 ms，把特殊子帧算作下行时约为 3:1，下行多，是室外常见配置。LTE 共定义了 7 种上下行配比。</p><p><strong>特殊子帧</strong>由 DwPTS、GP、UpPTS 组成：DwPTS 可以发下行控制和数据，GP 是下行转上行的保护间隔，长度决定了能支持的最大小区半径，UpPTS 用来发 SRS 或短前导。常见的特殊子帧配置 7 是 10:2:2。</p><div class="iv-follow"><p><strong>追问：GP 怎么影响覆盖半径？</strong></p><p>GP 要覆盖信号往返时间加收发转换时间。10:2:2 的 GP 是 2 个符号，约 143 µs，忽略转换时间时，半径上限约 143 µs × 3×10⁸ m/s ÷ 2 ≈ 21 km。</p></div>
+          <p class="meta">详细讲解：<a href="lte/lte-frame.html">帧结构与 TDD 上下行配置</a></p>
+        </details>
+        <details class="quiz iv-item" id="harq-arq">
+          <summary><span class="sec-no">8.</span> HARQ 和 ARQ 有什么区别？ <span class="badge">进阶</span></summary>
+          <p><strong>HARQ</strong> 在 MAC / 物理层，反馈快（FDD 往返 8 ms），接收端把错误数据留下来和重传数据合并译码，能获得合并增益。<strong>ARQ</strong> 在 RLC 层，只有确认模式（AM）才有，靠状态报告触发重传，速度慢，但更可靠，负责处理 HARQ 达到最大重传次数后的残留错误。</p><p>两者配合：先靠 HARQ 快速纠错，漏掉的再由 ARQ 兜底。语音这类时延敏感的业务用 RLC 的 UM 模式，不做 ARQ。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-sched.html">调度、AMC 与 HARQ</a></p>
+        </details>
+        <details class="quiz iv-item" id="cqi-pmi-ri">
+          <summary><span class="sec-no">9.</span> CQI、PMI、RI 各是什么？基站怎么用？ <span class="badge">进阶</span></summary>
+          <p>都是终端上报的信道状态信息。<strong>CQI</strong> 表示在误块率不超过 10% 时能支持的最高调制编码等级；<strong>RI</strong> 表示适合同时传几层；<strong>PMI</strong> 是建议使用的预编码矩阵。</p><p>基站根据 CQI 选 MCS、根据 RI 定层数、根据 PMI 选预编码，并根据 ACK / NACK 用外环不断修正 CQI，使误块率稳定在 10% 左右。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-sched.html">调度、AMC 与 HARQ</a></p>
+        </details>
+        <details class="quiz iv-item" id="tm-mode">
+          <summary><span class="sec-no">10.</span> TM3、TM4、TM7、TM8、TM9 有什么区别？ <span class="badge">进阶</span></summary>
+          <p><strong>TM3</strong> 是开环空间复用，不需要 PMI，适合高速移动；<strong>TM4</strong> 是闭环空间复用，需要 PMI，适合低速。<strong>TM7</strong> 是单流波束赋形，<strong>TM8</strong> 是双流波束赋形，多用于 8 天线的 TDD；<strong>TM9</strong> 是 R10 引入的，最多 8 层，用 CSI-RS 和 DMRS，支持单用户和多用户 MIMO 灵活切换。</p><p>各模式都能在模式内回退到发射分集等更稳的方式。信号差的时候，网络会优先保证可靠性，而不是流数。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-mimo.html">LTE 多天线与传输模式</a></p>
+        </details>
+        <details class="quiz iv-item" id="power-control">
+          <summary><span class="sec-no">11.</span> LTE 上行功率控制怎么做？为什么不做全路损补偿？ <span class="badge">进阶</span></summary>
+          <p>PUSCH 功率由开环和闭环两部分组成：开环按目标接收功率 P0、路径损耗和补偿因子 α 计算，再加上和 RB 数、MCS 有关的调整；闭环由基站下发 TPC 命令微调。总功率不超过终端的最大值（通常 23 dBm）。</p><p><strong>α 取 0.8 左右</strong>，也就是部分补偿：边缘用户不把路损补满，自己的速率略低，但对邻区的上行干扰明显减小，整体容量更高。</p><div class="iv-follow"><p><strong>追问：PHR 有什么用？</strong></p><p>功率余量报告告诉基站终端离最大功率还有多少。PHR 为负说明终端功率已经用满，再多分 RB 也没有用，这是判断上行覆盖受限的重要依据。</p></div>
+          <p class="meta">详细讲解：<a href="lte/lte-power.html">功率控制与 DRX</a></p>
+        </details>
+        <details class="quiz iv-item" id="drx">
+          <summary><span class="sec-no">12.</span> 连接态 DRX 是怎么省电的？有什么副作用？ <span class="badge">进阶</span></summary>
+          <p>终端不用一直监听 PDCCH，只在每个周期的 <strong>On Duration</strong> 里醒来；如果收到调度，就启动非激活定时器继续监听，直到超时再休眠。可以配置短周期和长周期两级。</p><p>副作用是下行数据要等终端醒来才能发，<strong>时延变大</strong>。周期越长越省电、时延越大，所以语音业务要配置较短的周期（常见 40 ms），并和语音包的间隔匹配。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-power.html">功率控制与 DRX</a></p>
+        </details>
+    </section>
+    <section>
+      <h2>空口流程与移动性</h2>
+        <details class="quiz iv-item" id="ra-types">
+          <summary><span class="sec-no">13.</span> 哪些场景会触发随机接入？竞争和非竞争有什么区别？ <span class="badge">进阶</span></summary>
+          <p>触发场景：初始建立 RRC 连接、RRC 重建、切换到目标小区、上行失步时有数据要收发，以及没有可用的调度请求资源等。</p><p><strong>竞争接入</strong>由终端随机选前导，可能和别人撞上，所以要靠 Msg4 做竞争解决。<strong>非竞争接入</strong>由基站分配专用前导，收到 Msg2 就算成功，常用于切换，更快、更可靠。</p><div class="iv-follow"><p><strong>追问：两个终端选了同一个前导会怎样？</strong></p><p>它们会收到同一个 Msg2，并在相同资源上发 Msg3。基站最多解出其中一个，在 Msg4 里带回它的标识，标识匹配的终端成功，另一个退避后重新接入。</p></div>
+          <p class="meta">详细讲解：<a href="lte/lte-access.html">随机接入与 RRC 连接建立</a></p>
+        </details>
+        <details class="quiz iv-item" id="rrc-setup">
+          <summary><span class="sec-no">14.</span> RRC 连接建立用到哪几条消息？ <span class="badge">基础</span></summary>
+          <p>三条：终端发 <strong>RRCConnectionRequest</strong>（带终端标识和建立原因，走 SRB0）；基站回 <strong>RRCConnectionSetup</strong>（配置 SRB1）；终端发 <strong>RRCConnectionSetupComplete</strong>，里面带上给核心网的 NAS 消息，如附着请求或服务请求。</p><p>之后基站收到核心网的上下文，再做安全激活，并用 RRCConnectionReconfiguration 建立 SRB2 和 DRB。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-access.html">随机接入与 RRC 连接建立</a></p>
+        </details>
+        <details class="quiz iv-item" id="reestablish">
+          <summary><span class="sec-no">15.</span> 什么情况下会触发 RRC 重建？什么时候重建会失败？ <span class="badge">进阶</span></summary>
+          <p>触发原因：检测到<strong>无线链路失败</strong>（T310 超时、随机接入失败、RLC 重传达到最大次数）、<strong>切换失败</strong>（T304 超时）、完整性校验失败、RRC 重配置失败。</p><p>重建要求终端选到的小区<strong>已经有它的上下文</strong>，否则会被拒绝，终端转入空闲态，业务中断。所以切换过晚时，如果目标小区没提前准备好，就很容易掉线。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-rlf.html">无线链路失败与 RRC 重建</a></p>
+        </details>
+        <details class="quiz iv-item" id="timers">
+          <summary><span class="sec-no">16.</span> 说说 N310、T310、N311、T311、T301 的关系。 <span class="badge">深入</span></summary>
+          <p>物理层连续上报 <strong>N310</strong> 个失步指示，启动 <strong>T310</strong>；T310 运行期间连续收到 <strong>N311</strong> 个同步指示，就停止 T310，链路恢复；T310 超时则判为无线链路失败，启动 <strong>T311</strong> 开始找小区；选到小区后停 T311、发重建请求并启动 <strong>T301</strong>；T301 超时还没有回应，重建失败，进入空闲态。</p><p>调参思路：T310 设得太短，信号短暂波动就会触发失败；设得太长，终端在坏掉的链路上拖得更久，用户感受到的中断反而更长。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-rlf.html">无线链路失败与 RRC 重建</a></p>
+        </details>
+        <details class="quiz iv-item" id="events">
+          <summary><span class="sec-no">17.</span> LTE 的测量事件有哪些？ <span class="badge">基础</span></summary>
+          <p><strong>A1</strong> 服务小区好于门限；<strong>A2</strong> 服务小区差于门限；<strong>A3</strong> 邻区比服务小区好一个偏置；<strong>A4</strong> 邻区好于门限；<strong>A5</strong> 服务小区差于门限 1、同时邻区好于门限 2；<strong>B1</strong> 异系统邻区好于门限；<strong>B2</strong> 服务小区差于门限 1、同时异系统邻区好于门限 2。</p><p>常见用法：A2 触发异频或异系统测量，A1 停止测量；A3 用于同频切换，A4 / A5 用于异频，B1 / B2 用于切到其他制式。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-meas.html">测量配置与测量事件</a></p>
+        </details>
+        <details class="quiz iv-item" id="a3-formula">
+          <summary><span class="sec-no">18.</span> A3 事件的判决条件是什么？各参数怎么影响切换？ <span class="badge">进阶</span></summary>
+          <p>进入条件：<strong>Mn + Ofn + Ocn − Hys &gt; Ms + Ofs + Ocs + Off</strong>，并且持续满足 TimeToTrigger 时间才上报。M 是测量值，Of 是频率偏置，Oc 是小区偏置，Hys 是迟滞，Off 是 A3 偏置。</p><p>偏置、迟滞、触发时间越大，切换越晚、乒乓越少，但切换过晚的掉线风险变大。只想调整某一对小区时，改 <strong>CIO</strong>（Ocn），不要动整个小区的参数。</p><div class="iv-follow"><p><strong>追问：Off 为 2 dB、Hys 为 1 dB，其余为 0，邻区要比服务小区强多少才上报？</strong></p><p>Mn − 1 &gt; Ms + 2，也就是邻区至少强 3 dB，并持续满足触发时间。</p></div>
+          <p class="meta">详细讲解：<a href="lte/lte-meas.html">测量配置与测量事件</a></p>
+        </details>
+        <details class="quiz iv-item" id="x2-s1">
+          <summary><span class="sec-no">19.</span> X2 切换和 S1 切换有什么区别？ <span class="badge">进阶</span></summary>
+          <p><strong>X2 切换</strong>由两个 eNB 直接协商，切换期间源站把下行数据转发给目标站，最后才通过 MME 更新路径，信令少、中断短。<strong>S1 切换</strong>由 MME 中转，用于没有 X2 接口、X2 不可用，或者需要更换 MME 的情况。</p><p>定位切换问题时，先看 X2 链路是否正常，再看切换准备和执行分别卡在哪一步。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-ho.html">切换：X2、S1 与异系统</a></p>
+        </details>
+        <details class="quiz iv-item" id="reselection">
+          <summary><span class="sec-no">20.</span> 小区选择的 S 准则和重选的 R 准则是什么？ <span class="badge">进阶</span></summary>
+          <p><strong>S 准则</strong>决定能不能驻留：Srxlev = 测量 RSRP − 最低接入电平（再减去补偿项）&gt; 0，同时质量 Squal &gt; 0。</p><p><strong>R 准则</strong>用于同频或同优先级的排序：服务小区 Rs = Qmeas,s + Qhyst，邻区 Rn = Qmeas,n − Qoffset，邻区更高并持续 Treselection 时间，就重选过去。不同优先级的频点则先看<strong>优先级</strong>：高优先级频点满足门限就可以过去；要去低优先级频点，必须本小区低于门限。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-rrc.html">RRC 状态、空闲态与小区重选</a></p>
+        </details>
+        <details class="quiz iv-item" id="ca">
+          <summary><span class="sec-no">21.</span> 载波聚合是什么？主小区和辅小区有什么区别？ <span class="badge">进阶</span></summary>
+          <p>把多个载波合在一起给一个终端用，提高峰值速率。R10 起最多聚合 5 个载波，共 100 MHz；R13 扩展到最多 32 个。</p><p><strong>主小区</strong>负责 RRC 连接、NAS 信息、随机接入和 PUCCH，随切换而改变；<strong>辅小区</strong>只提供额外资源，由 RRC 配置，再由 MAC 命令激活或去激活，信号变差时可以随时去掉，不影响连接。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-ca.html">载波聚合与 LTE-A 关键技术</a></p>
+        </details>
+        <details class="quiz iv-item" id="pdcp">
+          <summary><span class="sec-no">22.</span> PDCP、RLC、MAC 三层各做什么？ <span class="badge">基础</span></summary>
+          <p><strong>PDCP</strong>：头压缩（ROHC）、加密、控制面完整性保护，切换时的按序递交。<strong>RLC</strong>：分段、重组、ARQ 重传，有 TM、UM、AM 三种模式。<strong>MAC</strong>：调度、逻辑信道到传输信道的映射和复用、HARQ、随机接入、DRX。</p><p>记忆方法：PDCP 管安全和压缩，RLC 管分段和可靠，MAC 管资源分配。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-stack.html">协议栈与无线承载</a></p>
+        </details>
+    </section>
+    <section>
+      <h2>EPC 核心网</h2>
+        <details class="quiz iv-item" id="epc-ne">
+          <summary><span class="sec-no">23.</span> MME、SGW、PGW、HSS、PCRF 各起什么作用？ <span class="badge">基础</span></summary>
+          <p><strong>MME</strong> 处理信令：附着、鉴权、移动性、寻呼、承载管理。<strong>SGW</strong> 是本地用户面锚点，基站间切换时数据出口不变，空闲态时缓存下行数据并触发寻呼。<strong>PGW</strong> 连接外网：分配 IP、QoS 执行、计费。<strong>HSS</strong> 存用户签约和鉴权数据。<strong>PCRF</strong> 制定 QoS 和计费策略。</p><p>可以顺带说出关键接口：S1-MME、S1-U、S6a、S11、S5 / S8、Gx、SGi。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-epc.html">EPC 网元与接口详解</a></p>
+        </details>
+        <details class="quiz iv-item" id="attach">
+          <summary><span class="sec-no">24.</span> 简述 LTE 附着流程。 <span class="badge">进阶</span></summary>
+          <p>1）RRC 连接建立，带上附着请求和 PDN 连接请求；2）MME 通过 HSS 取鉴权向量，和终端做 <strong>EPS-AKA 双向鉴权</strong>；3）NAS 安全模式；4）MME 向 HSS 更新位置，取签约数据；5）MME 选 SGW、PGW，<strong>建立默认承载</strong>，PGW 分配 IP；6）MME 下发初始上下文建立，附着接受随之送到终端；7）空口安全激活和重配置，建立 DRB；8）终端回附着完成。</p><div class="iv-follow"><p><strong>追问：附着完成后终端就有 IP 吗？</strong></p><p>一般有。LTE 附着会同时建立默认承载并分配 IP，这就是「永远在线」。5G 则把注册和会话建立分开了。</p></div>
+          <p class="meta">详细讲解：<a href="lte/lte-attach.html">附着与默认承载建立</a></p>
+        </details>
+        <details class="quiz iv-item" id="bearer">
+          <summary><span class="sec-no">25.</span> 默认承载和专用承载有什么区别？ <span class="badge">基础</span></summary>
+          <p><strong>默认承载</strong>在附着或建立 PDN 连接时建立，一直保持，一定是非 GBR。<strong>专用承载</strong>是在同一个 PDN 连接上按业务需要增加的，可以是 GBR 或非 GBR，由 TFT 决定哪些数据包走它，和默认承载共用一个 IP 地址。</p><p>典型例子是 VoLTE：IMS APN 的默认承载是 QCI 5，通话时再建 QCI 1 的专用承载，挂机后释放。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-bearer.html">EPS 承载与 QoS</a></p>
+        </details>
+        <details class="quiz iv-item" id="qci">
+          <summary><span class="sec-no">26.</span> 常用的 QCI 有哪些？ <span class="badge">进阶</span></summary>
+          <p><strong>QCI 1</strong>：语音，GBR，时延预算 100 ms，丢包率 10⁻²。<strong>QCI 2</strong>：视频通话，GBR，150 ms，10⁻³。<strong>QCI 5</strong>：IMS 信令，非 GBR，优先级最高，100 ms，10⁻⁶。<strong>QCI 6 / 8 / 9</strong>：普通上网和视频，非 GBR，300 ms，10⁻⁶，区别在优先级。</p><p>注意 QCI 5 的优先级比 QCI 1 还高，因为信令不通，电话就建立不起来。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-bearer.html">EPS 承载与 QoS</a></p>
+        </details>
+        <details class="quiz iv-item" id="tau">
+          <summary><span class="sec-no">27.</span> 哪些情况会触发 TAU？ <span class="badge">进阶</span></summary>
+          <p>进入<strong>不在 TAI 列表里</strong>的跟踪区；周期性更新定时器 T3412 超时；从 2G / 3G 回到 4G；MME 负载均衡要求；终端的能力或 DRX 参数变化等。</p><p>跟踪区太小，TAU 频繁、信令多；太大，寻呼范围大、寻呼负荷高。规划时要在两者之间平衡，并避免把边界放在高铁、主干道等人流集中的地方。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-tau.html">TAU、寻呼与服务请求</a></p>
+        </details>
+        <details class="quiz iv-item" id="paging">
+          <summary><span class="sec-no">28.</span> 下行来了数据，空闲态的终端怎么收到？ <span class="badge">进阶</span></summary>
+          <p>数据到 SGW，发现没有 S1 用户面通道，先缓存并通知 MME；MME 在终端的 <strong>TAI 列表</strong>范围内让基站发寻呼；终端在自己的寻呼时机醒来，看到自己的标识，发起随机接入和<strong>服务请求</strong>；建立上下文和无线承载后，SGW 把缓存的数据发下来。</p><div class="iv-follow"><p><strong>追问：寻呼成功率低要查什么？</strong></p><p>看弱覆盖、寻呼信道拥塞、跟踪区过大、终端频繁在边界重选，以及 TAU 和寻呼冲突。还要区分是终端没收到，还是收到后随机接入或 RRC 建立失败。</p></div>
+          <p class="meta">详细讲解：<a href="lte/lte-tau.html">TAU、寻呼与服务请求</a></p>
+        </details>
+        <details class="quiz iv-item" id="csfb">
+          <summary><span class="sec-no">29.</span> CSFB 是什么？为什么接通慢？ <span class="badge">基础</span></summary>
+          <p>没有 VoLTE 时，终端驻留 4G，打电话时<strong>回落到 2G / 3G</strong> 的电路域完成通话。前提是终端在 4G 附着时做联合附着，MME 通过 SGs 接口把终端登记到 MSC。</p><p>慢在多了回落和重新搜网、读系统消息，甚至位置更新的时间。优化手段是重定向时带上目标小区的系统消息，并让 4G 跟踪区和 2G / 3G 位置区对齐。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-csfb.html">CSFB 电路域回落</a></p>
+        </details>
+        <details class="quiz iv-item" id="eps-security">
+          <summary><span class="sec-no">30.</span> LTE 里哪些消息要加密，哪些要完整性保护？ <span class="badge">进阶</span></summary>
+          <p>安全分两层：<strong>NAS 安全</strong>在终端和 MME 之间，<strong>AS 安全</strong>在终端和 eNB 之间。控制面（NAS 消息、RRC 消息）做完整性保护，也可以加密；用户面只加密，<strong>不做完整性保护</strong>，这一点在 5G 才补上。</p><p>密钥从 K 逐级推导：K → CK / IK → K_ASME → NAS 密钥和 K_eNB → 空口各密钥。切换时更新 K_eNB，避免一个基站泄露影响到其他基站。</p>
+          <p class="meta">详细讲解：<a href="lte/lte-security.html">鉴权与安全（EPS-AKA）</a></p>
+        </details>
+    </section>
+    <p>想检验一下掌握程度？去做<a href="exam.html">模拟考试</a>，或者看<a href="cases.html">网优案例库</a>。</p>
+  </main>
+
+  <footer class="site-footer wrap"><span>规范内容以 3GPP 官方文本为准</span><span class="icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">豫ICP备2026013506号-1</a></span></footer>
+
+  <script src="assets/track.js?v=767fe727"></script>
+  <script src="assets/interview.js?v=9c92cbf6"></script>
+  <script src="assets/site-search.js?v=2dd28927"></script>
+  <script src="assets/mirror-notice.js?v=f35e89a8"></script>
+</body>
+</html>

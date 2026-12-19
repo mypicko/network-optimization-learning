@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s6-params.html#resource","name":"参数规划：PCI、邻区、TAC 与 PRACH","description":"5G 移动通信「参数规划：PCI、邻区、TAC 与 PRACH」：掌握 PCI 规划的避让原则（相同、模 3、模 4、模 30）；理解邻区规划的原则和自动邻区关系（ANR）；理解跟踪区（TA / TAC）规划在寻呼负荷与注册更新之间的取舍；掌握 PRACH 根序列与零相关区（Ncs）规划","url":"https://learn.promptso.top/5g/s6-params.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 6：网络规划","timeRequired":"PT4H","teaches":["掌握 PCI 规划的避让原则（相同、模 3、模 4、模 30）","理解邻区规划的原则和自动邻区关系（ANR）","理解跟踪区（TA / TAC）规划在寻呼负荷与注册更新之间的取舍","掌握 PRACH 根序列与零相关区（Ncs）规划"],"keywords":"PCI 冲突 / 混淆, PCI 模 3 / 模 4 / 模 30, 邻区规划, ANR, TAC / TAI 列表, 寻呼负荷, PRACH 根序列, 零相关区 Ncs","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 38.211","description":"§7.4.2 同步信号与 PCI；§6.3.3 PRACH 序列","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.211/"},{"@type":"CreativeWork","name":"3GPP TS 38.300","description":"§15 自组织网络（ANR 等）","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.300/"},{"@type":"CreativeWork","name":"3GPP TS 23.501","description":"§5.3.2 注册管理（含注册区 / TAI 列表）","url":"https://www.3gpp.org/ftp/Specs/archive/23_series/23.501/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"参数规划：PCI、邻区、TAC 与 PRACH","item":"https://learn.promptso.top/5g/s6-params.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s6-params.html#quiz","mainEntity":[{"@type":"Question","name":"PCI 冲突和 PCI 混淆有什么区别？","acceptedAnswer":{"@type":"Answer","text":"冲突：两个相邻（覆盖重叠）的小区 PCI 相同，终端无法区分，严重干扰同步和解调。混淆：同一个小区的两个邻区 PCI 相同，终端上报该 PCI 时，基站不知道应该切到哪个小区，导致切换失败。两者都要在规划中避免。"}},{"@type":"Question","name":"跟踪区划得太大或太小分别有什么问题？","acceptedAnswer":{"@type":"Answer","text":"太大：寻呼要在更多基站上发，寻呼信道负荷高；太小：终端频繁跨跟踪区，移动性注册更新多，信令负荷高、耗电，边界处还可能出现寻呼不到。规划时让边界避开话务密集和人流频繁穿越的区域，并结合 TAI 列表减少边界处的注册更新。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.211/" target="_blank" rel="noopener"><code>TS 38.211</code></a> §7.4.2 同步信号与 PCI；§6.3.3 PRACH 序列</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.300/" target="_blank" rel="noopener"><code>TS 38.300</code></a> §15 自组织网络（ANR 等）</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/23_series/23.501/" target="_blank" rel="noopener"><code>TS 23.501</code></a> §5.3.2 注册管理（含注册区 / TAI 列表）</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>PCI 冲突和 PCI 混淆有什么区别？</summary><p>冲突：两个相邻（覆盖重叠）的小区 PCI 相同，终端无法区分，严重干扰同步和解调。混淆：同一个小区的两个邻区 PCI 相同，终端上报该 PCI 时，基站不知道应该切到哪个小区，导致切换失败。两者都要在规划中避免。</p></details><details class="quiz"><summary>跟踪区划得太大或太小分别有什么问题？</summary><p>太大：寻呼要在更多基站上发，寻呼信道负荷高；太小：终端频繁跨跟踪区，移动性注册更新多，信令负荷高、耗电，边界处还可能出现寻呼不到。规划时让边界避开话务密集和人流频繁穿越的区域，并结合 TAI 列表减少边界处的注册更新。</p></details>
+      
       <h2>实操任务</h2><p>用工具箱的 PCI 核查工具，为一个三扇区站及其周围 6 个邻站设计一组 PCI，做到同站三个小区模 3 各不相同，并通过核查。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s6-capacity.html">← 上一模块<br><span>6.3 容量规划与站点数估算</span></a><a class="guide-next" href="s6-kpi.html">下一模块 →<br><span>7.1 关键 KPI 与无线测量</span></a></nav>

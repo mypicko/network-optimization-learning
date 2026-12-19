@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoLTE / IMS 面试题 30 道（附答案和追问） · 通途</title>
+  <meta name="description" content="VoLTE / IMS 面试题 30 道，覆盖 SIP、IMS 网元、注册、呼叫流程、语音连续性和问题定界，附答案。例如：VoLTE 是什么？和 CSFB 比有什么优势？P-CSCF、I-CSCF、S-CSCF 各做什么？IMPI 和 IMPU 有什么区别？">
+  <link rel="canonical" href="https://learn.promptso.top/interview-ims.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script src="assets/theme.js?v=af7d24e7"></script>
+  <link rel="stylesheet" href="assets/style.css?v=05bb5e86">
+  <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","@id":"https://learn.promptso.top/interview-ims.html#faq","name":"VoLTE / IMS 面试题","url":"https://learn.promptso.top/interview-ims.html","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"mainEntity":[{"@type":"Question","name":"VoLTE 是什么？和 CSFB 比有什么优势？","url":"https://learn.promptso.top/interview-ims.html#volte-csfb","acceptedAnswer":{"@type":"Answer","text":"VoLTE 是在 4G 上通过 IMS 承载的 IP 语音，通话不离开 4G。和 CSFB 相比：接通更快（不用回落）、音质更好（AMR-WB 或 EVS 高清编码）、通话时数据仍在 4G，还能做视频通话。\n代价是要建设 IMS 网络，并且要有连续的 4G 覆盖，覆盖不好的地方需要 SRVCC 兜底。"}},{"@type":"Question","name":"P-CSCF、I-CSCF、S-CSCF 各做什么？","url":"https://learn.promptso.top/interview-ims.html#cscf","acceptedAnswer":{"@type":"Answer","text":"P-CSCF 是终端接触 IMS 的第一个点：转发 SIP、和终端建 IPsec、向 PCRF / PCF 申请媒体承载。I-CSCF 是归属网络的入口：查询 HSS，为用户选择或找到 S-CSCF。S-CSCF 是核心：注册鉴权、保存用户注册状态、按 iFC 触发应用服务器、决定呼叫路由。"}},{"@type":"Question","name":"IMPI 和 IMPU 有什么区别？","url":"https://learn.promptso.top/interview-ims.html#impi-impu","acceptedAnswer":{"@type":"Answer","text":"IMPI 是私有标识，用于鉴权，相当于 IMSI，不对外公开，格式像 user@realm。IMPU 是公有标识，用于呼叫寻址，相当于电话号码，可以是 SIP URI 或 Tel URI。\n一个 IMPI 可以对应多个 IMPU。一次注册某个 IMPU 时，同一隐式注册集里的其他 IMPU 会一起注册上，所以终端注册一次，SIP URI 和电话号码都能用。"}},{"@type":"Question","name":"iFC 是什么？怎么触发业务？","url":"https://learn.promptso.top/interview-ims.html#ifc","acceptedAnswer":{"@type":"Answer","text":"初始过滤准则，是用户签约数据的一部分，存在 HSS，注册时下载到 S-CSCF。每条 iFC 包含优先级、触发条件（如方法是 INVITE、主叫还是被叫侧）和目标应用服务器地址。\nS-CSCF 收到初始请求后，按优先级逐条匹配，命中就把请求转给对应 AS，AS 处理后送回，再继续匹配下一条。所以补充业务、彩铃、SRVCC 锚定这些功能，都是靠 iFC 串起来的。"}},{"@type":"Question","name":"MMTel AS 和 SCC AS 分别负责什么？","url":"https://learn.promptso.top/interview-ims.html#tas-scc","acceptedAnswer":{"@type":"Answer","text":"MMTel AS（也叫 TAS）提供电话的补充业务：呼叫转移、呼叫等待、呼叫保持、多方通话、号码显示限制等。SCC AS 负责业务集中和连续性：把呼叫锚定下来，执行 SRVCC 时的会话转移，并做被叫的域选择（T-ADS）。\n现网里两者常常合设在同一台设备上，但逻辑功能不同，分析信令时要分清是哪一个在起作用。"}},{"@type":"Question","name":"VoLTE 用户呼叫固话或 2G 用户，经过哪些互通网元？","url":"https://learn.promptso.top/interview-ims.html#mgcf","acceptedAnswer":{"@type":"Answer","text":"S-CSCF 查不到被叫的 IMS 域地址，把呼叫交给 BGCF，由它选择从哪里出局；MGCF 负责信令转换（SIP 和 ISUP / BICC）；IM-MGW 负责媒体转换（RTP 和 TDM，以及编解码转换）。\n记法：BGCF 选出口，MGCF 转信令，IM-MGW 转语音。"}},{"@type":"Question","name":"Via、Route、Record-Route、Contact 有什么区别？","url":"https://learn.promptso.top/interview-ims.html#sip-headers","acceptedAnswer":{"@type":"Answer","text":"Via 记录请求经过的路径，响应按它原路返回。Record-Route 由想留在后续路径上的代理加入；对话建立后，终端把它变成后续请求的 Route，决定请求要经过哪些代理。Contact 是对端的直接地址，用作后续请求的目标（请求行的 URI）。\n一句话：响应看 Via，后续请求看 Route，最终到达 Contact。"}},{"@type":"Question","name":"怎么判断两条 SIP 消息属于同一个呼叫？","url":"https://learn.promptso.top/interview-ims.html#dialog","acceptedAnswer":{"@type":"Answer","text":"看对话标识：Call-ID、From 标签、To 标签三者相同，就属于同一个对话。事务则看 Via 里的 branch 和 CSeq。\n实际分析时要注意：经过应用服务器（B2BUA）后，前后两段的 Call-ID 会变，要靠 P-Charging-Vector 里的 ICID、主被叫号码和时间来关联。"}},{"@type":"Question","name":"VoLTE 呼叫里，SDP 的 Offer / Answer 一般在哪些消息里？","url":"https://learn.promptso.top/interview-ims.html#offer-answer","acceptedAnswer":{"@type":"Answer","text":"典型的是两轮：第一轮 INVITE 带 Offer，183 带 Answer，协商出编解码；第二轮在 PRACK 或 UPDATE 里带 Offer，对应的 200 OK 带 Answer，用来确认编解码、更新资源预留状态。\n如果开始的 INVITE 没有带 SDP，Offer 就会出现在后面对端的可靠响应里。分析单通和编码不一致的问题时，要找最后一次有效的 Offer / Answer。"}},{"@type":"Question","name":"PRACK 是做什么的？","url":"https://learn.promptso.top/interview-ims.html#prack","acceptedAnswer":{"@type":"Answer","text":"SIP 里只有最终响应有 ACK 确认，1xx 临时响应默认是不可靠的。VoLTE 的 183 带有 SDP，必须送到，所以用 100rel 扩展：响应里带 Require: 100rel 和 RSeq，对方用 PRACK 确认，再回 200 OK。没收到 PRACK 时，183 会重发。"}},{"@type":"Question","name":"precondition（资源预留前置条件）解决什么问题？","url":"https://learn.promptso.top/interview-ims.html#precondition","acceptedAnswer":{"@type":"Answer","text":"避免幽灵振铃：如果被叫先振铃、再建立语音专用承载，一旦承载建立失败，用户接起来就没有声音。precondition 让双方在 SDP 里通报资源预留状态（本端、远端是否已经预留好），两边的专用承载都建好后，被叫才振铃。\n典型顺序是：183 协商编码，双方各自建 QCI 1 专用承载，主叫用 UPDATE 告诉对方已就绪，被叫再发 180。"}},{"@type":"Question","name":"CANCEL 和 BYE 有什么区别？","url":"https://learn.promptso.top/interview-ims.html#cancel-bye","acceptedAnswer":{"@type":"Answer","text":"CANCEL 用于取消还没有收到最终响应的 INVITE，比如振铃时主叫挂机：先收到对 CANCEL 的 200 OK，INVITE 再以 487 Request Terminated 结束。BYE 用于结束已经建立的通话，双方都可以发起。"}},{"@type":"Question","name":"常见的 SIP 失败响应码代表什么？","url":"https://learn.promptso.top/interview-ims.html#sip-codes","acceptedAnswer":{"@type":"Answer","text":"403 被拒绝，常见于签约或鉴权问题；404 用户不存在；408 请求超时，多见于对端无响应；480 暂时不可用，如被叫没注册或寻呼无响应；486 被叫忙；487 呼叫被取消；488 媒体协商不支持；500 / 503 服务器内部错误或不可用；504 网关超时；580 资源预留失败；603 被叫拒绝。\n其中 486、487、603 多半是用户行为，统计接通率时要先剔除，再去查网络问题。"}},{"@type":"Question","name":"终端怎么知道 P-CSCF 的地址？","url":"https://learn.promptso.top/interview-ims.html#pcscf-discovery","acceptedAnswer":{"@type":"Answer","text":"最常用的是在建立 IMS APN 的 PDN 连接（5G 是 IMS DNN 的 PDU 会话）时，终端在 PCO 里请求 P-CSCF 地址，网络随会话接受消息一起返回。也可以通过 DHCP 加 DNS，或使用卡里预置的地址。\n如果终端没有发起 IMS 注册，应先检查 IMS APN 的默认承载（QCI 5）是否建立，以及有没有拿到 P-CSCF 地址。"}},{"@type":"Question","name":"IMS 注册为什么要发两次 REGISTER？","url":"https://learn.promptso.top/interview-ims.html#register","acceptedAnswer":{"@type":"Answer","text":"因为要做挑战和应答式鉴权。第一次 REGISTER 不带鉴权结果，S-CSCF 从 HSS 取鉴权向量，用 401 把 RAND、AUTN 发给终端；终端验证网络、算出 RES 和密钥，和 P-CSCF 建立 IPsec 后，在安全通道上发第二次 REGISTER，网络核对通过后回 200 OK。\n之后终端还会用 SUBSCRIBE 订阅自己的注册状态，这样网络侧注销时终端能及时知道。"}},{"@type":"Question","name":"终端在 4G 已经鉴权过了，为什么 IMS 还要再鉴权一次？","url":"https://learn.promptso.top/interview-ims.html#ims-aka","acceptedAnswer":{"@type":"Answer","text":"两者保护的对象不同：EPS-AKA 保护接入 4G 网络，IMS-AKA 保护使用 IMS 业务。IMS 和接入网络无关，也可能从 Wi-Fi 接入，不能依赖接入侧的鉴权结果。\nIMS-AKA 产生的 CK、IK 用来建立终端和 P-CSCF 之间的 IPsec，保护 SIP 信令。"}},{"@type":"Question","name":"简述一次 VoLTE 呼叫 VoLTE 的流程。","url":"https://learn.promptso.top/interview-ims.html#volte-call","acceptedAnswer":{"@type":"Answer","text":"1）主叫发 INVITE，经主叫侧 P-CSCF、S-CSCF 和应用服务器；2）经 I-CSCF 查 HSS 找到被叫 S-CSCF，触发被叫侧应用服务器，送到被叫；被叫处于空闲态时要先寻呼；3）被叫回 183，带 SDP 应答，主叫回 PRACK；4）双方网络各自建立 QCI 1 专用承载；5）主叫发 UPDATE 通知资源就绪；6）被叫振铃，回 180；7）被叫摘机，回 200 OK，主叫回 ACK，开始通话；8）挂机发 BYE，释放专用承载。\n面试时边讲边点出哪一步由哪个网元完成，再说明专用承载在什么时候建立，就能体现理解深度。"}},{"@type":"Question","name":"VoLTE 通话用到哪些承载？专用承载由谁触发？","url":"https://learn.promptso.top/interview-ims.html#qci5-qci1","acceptedAnswer":{"@type":"Answer","text":"IMS APN 的默认承载 QCI 5 走 SIP 信令，QCI 1 专用承载走语音，视频通话还要 QCI 2；同时上网的数据走另一个 APN 的默认承载（如 QCI 9 或 8、6）。\n专用承载由网络侧触发：P-CSCF 从 SDP 里取出媒体信息，通过 Rx 接口告诉 PCRF，PCRF 通过 Gx 下发规则给 PGW，PGW 发起专用承载建立。"}},{"@type":"Question","name":"AMR-NB、AMR-WB、EVS 有什么区别？","url":"https://learn.promptso.top/interview-ims.html#codec","acceptedAnswer":{"@type":"Answer","text":"主要看音频带宽：AMR-NB 约 300～3400 Hz，最高 12.2 kbps，是传统电话的音质；AMR-WB 约 50～7000 Hz，常用 12.65 或 23.85 kbps，即常说的高清语音；EVS 支持到超宽带甚至全频带，相近码率下音质更好，抗丢包能力也更强。\n最终用哪种由双方能力和网络协商决定，一端不支持就会降级。互通到 2G 或固话时，还可能要做转码，音质随之下降。"}},{"@type":"Question","name":"VoLTE 为什么要用 ROHC 头压缩？","url":"https://learn.promptso.top/interview-ims.html#rohc","acceptedAnswer":{"@type":"Answer","text":"语音帧每 20 ms 一个，AMR-WB 12.65 kbps 的净荷只有约 32 字节，而 IPv6 / UDP / RTP 头就有 60 字节，头比内容还大。ROHC 利用这些字段变化有规律的特点，把头压缩到几个字节，节省空口资源，也改善小区边缘的上行覆盖。\n它在 PDCP 层完成，只作用在空口这一段。"}},{"@type":"Question","name":"VoLTE 紧急呼叫和普通呼叫有什么不同？","url":"https://learn.promptso.top/interview-ims.html#emergency","acceptedAnswer":{"@type":"Answer","text":"接入时 RRC 建立原因是 emergency，优先调度；终端使用专门的紧急 PDN 连接，需要时做紧急注册；呼叫由 P-CSCF 识别后交给 E-CSCF，再由 LRF 提供位置和路由信息，送到当地的应急中心。\n网络允许时，没有签约或鉴权失败的终端也可以拨打。如果当前网络不支持 IMS 紧急呼叫，终端会选择电路域。"}},{"@type":"Question","name":"SRVCC 是什么？eSRVCC 改进了什么？","url":"https://learn.promptso.top/interview-ims.html#srvcc","acceptedAnswer":{"@type":"Answer","text":"SRVCC 是 VoLTE 通话中移动到没有 4G 覆盖的地方时，把语音切到 2G / 3G 电路域，保持通话不断。它包含两件事：无线侧的切换，以及 IMS 侧的会话转移。\n普通 SRVCC 的媒体要一直更新到对端，路径长、中断可能超过 300 ms。eSRVCC 在拜访地增加 ATCF / ATGW，把信令和媒体锚定在本地，切换时只更新本地这一段，中断时间可以控制在 300 ms 以内。"}},{"@type":"Question","name":"VoLTE 用户做被叫，网络怎么知道该往 4G 还是 2G 送？","url":"https://learn.promptso.top/interview-ims.html#t-ads","acceptedAnswer":{"@type":"Answer","text":"靠 T-ADS（终结接入域选择）：被叫侧的 SCC AS 通过 HSS 查询用户当前所在网络是否支持 IMS 语音，支持就从 IMS 域下发 INVITE，不支持就通过 CSRN 路由到电路域。\n如果用户状态更新不及时，网络就会选错域，出现被叫无法接通或接续很慢，这是被叫问题定位的常见方向。"}},{"@type":"Question","name":"4G 用户收发短信有哪几种方式？","url":"https://learn.promptso.top/interview-ims.html#sms","acceptedAnswer":{"@type":"Answer","text":"SMS over IMS：短信封装在 SIP MESSAGE 里，经 IP-SM-GW 与短信中心互通，要求终端已经注册 IMS。SMS over SGs：短信通过 NAS 信令经 MME 和 MSC 传送，不用回落到 2G，是没有 IMS 时的常用方式。\n5G 还增加了 SMS over NAS，由 AMF 和 SMSF 处理。"}},{"@type":"Question","name":"VoLTE 国际漫游的 S8HR 和 LBO 有什么区别？","url":"https://learn.promptso.top/interview-ims.html#s8hr-lbo","acceptedAnswer":{"@type":"Answer","text":"S8HR：IMS APN 的流量通过 S8 接口全部回到归属地，P-CSCF 和 PGW 都在归属网络，拜访地只要提供 4G 接入和 QoS，部署简单，是目前的主流方案；缺点是语音绕回归属地，时延较大，拜访地的监管和紧急呼叫要另外处理。\nLBO：在拜访地使用本地 PGW 和 P-CSCF，路径短，但两网的 IMS 要互通，对接复杂。"}},{"@type":"Question","name":"VoNR 和 VoLTE 在 IMS 侧有什么不同？","url":"https://learn.promptso.top/interview-ims.html#vonr-ims","acceptedAnswer":{"@type":"Answer","text":"IMS 的核心流程基本一样：同样的 SIP 注册、SDP 协商和应用服务器。区别在接入侧：承载从 QCI 变成 5QI 1 的 QoS Flow，策略接口从 PCRF 变成 PCF（P-CSCF 用 Rx 或 N5 对接），会话从 PDN 连接变成 PDU 会话。\n此外 5G 覆盖变差时，VoNR 可以切换到 4G 继续用 VoLTE；从 5G 直接切换到 2G 语音不是常规方案，所以 4G 的连续覆盖仍然重要。"}},{"@type":"Question","name":"VoWiFi 怎么接入运营商的网络？","url":"https://learn.promptso.top/interview-ims.html#vowifi","acceptedAnswer":{"@type":"Answer","text":"家里或公共的 Wi-Fi 属于不可信接入，终端先和运营商的 ePDG 建立 IPsec 隧道并完成鉴权，再通过 ePDG 接到 PGW，之后的 IMS 注册和呼叫与 VoLTE 相同。\n由于共用 PGW 锚点和 IMS，在 Wi-Fi 和 4G 之间移动时可以保持 IP 不变，通话不中断。VoWiFi 适合解决室内弱覆盖，但 Wi-Fi 本身没有 QoS 保证，质量取决于 Wi-Fi 和宽带状况。"}},{"@type":"Question","name":"MOS 低一般怎么分析？","url":"https://learn.promptso.top/interview-ims.html#mos","acceptedAnswer":{"@type":"Answer","text":"先看编码：是不是协商成了窄带，或中途发生了转码。再看三个传输指标：丢包、抖动、时延。然后分段定位：比较空口和各接口的 RTP 统计，看丢包从哪一段开始。\n空口上最常见的是上行弱覆盖、干扰、频繁切换；看 BLER、PHR、RLC 丢包就能判断。空口正常时再查传输和媒体网元。注意只有一个方向差，还是两个方向都差，这能很快缩小范围。"}},{"@type":"Question","name":"给你一个 VoLTE 未接通的案例，怎么定界？","url":"https://learn.promptso.top/interview-ims.html#call-fail","acceptedAnswer":{"@type":"Answer","text":"按呼叫流程找信令停在哪一步：1）INVITE 有没有发出去，没有就查终端、IMS 注册和主叫空口；2）INVITE 有没有到被叫，没到就查被叫注册、域选择和寻呼；3）有没有 183 和 QCI 1 承载，承载建立失败就查 Rx / Gx 和无线资源，常见 580；4）有振铃却没有 200 OK，多半是用户没接；5）看最先发出错误响应的网元和原因字段，后面的多是转发。\n最后区分是单个用户、单个小区还是整网的问题，决定找谁处理。先定界、再定位，是面试官最想听到的思路。"}},{"@type":"Question","name":"通话单通（只有一方听得到），从哪里查？","url":"https://learn.promptso.top/interview-ims.html#one-way","acceptedAnswer":{"@type":"Answer","text":"信令已经成功，问题在媒体面，所以看 RTP。先确认哪个方向没有声音，再沿路径逐段看有没有包：发送端终端、空口、SGW / PGW、SBC 或媒体网关、对端。\n常见原因：SDP 里的地址或端口被错误改写；方向属性是 sendonly 或 inactive（如呼叫保持后没有恢复）；专用承载的 TFT 没匹配上；媒体网元转发异常；某一侧空口上行很差。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"面试题","item":"https://learn.promptso.top/interview.html"},{"@type":"ListItem","position":3,"name":"VoLTE / IMS 面试题","item":"https://learn.promptso.top/interview-ims.html"}]}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img class="brand-logo" src="favicon.svg" alt="" width="24" height="24">通途</a>
+      <span class="tagline">通信人的系统学习路线</span>
+      <nav class="site-nav"><a href="quickstart.html?t=5g">快速入门</a><a href="glossary.html">术语表</a><a href="tools.html">工具箱</a><a href="cases.html">案例库</a><a href="interview.html">面试题</a><a href="exam.html">模拟考试</a><a href="notes.html">我的笔记</a></nav>
+      <form class="site-search" role="search" action="search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
+    </div>
+  </header>
+
+  <main class="wrap guide">
+    <nav class="crumbs" aria-label="位置"><a href="index.html">首页</a> › <a href="interview.html">面试题</a> › VoLTE / IMS</nav>
+    <section class="hero">
+      <h1>VoLTE / IMS 面试题（30 道，附答案）</h1>
+      <p>覆盖 SIP、IMS 网元、注册、呼叫流程、语音连续性和问题定界。先自己说一遍，再点开题目对答案；答案按面试时能直接说出口的方式写，想深入了解就打开对应的讲解。</p>
+      <p class="meta">题目为本站原创整理，不是任何企业的真题。规范细节以 3GPP 官方文本为准。</p>
+    </section>
+    <nav class="chips iv-tabs" aria-label="面试题分类"><a class="chip" href="interview-5g.html">5G</a><a class="chip" href="interview-lte.html">4G LTE</a><a class="chip on" href="interview-ims.html" aria-current="page">VoLTE / IMS</a><a class="chip" href="interview-opt.html">网优</a></nav>
+    <p class="iv-tools"><button type="button" class="btn btn-ghost" id="iv-toggle" hidden>展开全部答案</button></p>
+    <section>
+      <h2>架构与标识</h2>
+        <details class="quiz iv-item" id="volte-csfb">
+          <summary><span class="sec-no">1.</span> VoLTE 是什么？和 CSFB 比有什么优势？ <span class="badge">基础</span></summary>
+          <p>VoLTE 是在 4G 上通过 <strong>IMS</strong> 承载的 IP 语音，通话不离开 4G。和 CSFB 相比：<strong>接通更快</strong>（不用回落）、<strong>音质更好</strong>（AMR-WB 或 EVS 高清编码）、<strong>通话时数据仍在 4G</strong>，还能做视频通话。</p><p>代价是要建设 IMS 网络，并且要有连续的 4G 覆盖，覆盖不好的地方需要 SRVCC 兜底。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-history.html">从电路域语音到全 IP 语音</a></p>
+        </details>
+        <details class="quiz iv-item" id="cscf">
+          <summary><span class="sec-no">2.</span> P-CSCF、I-CSCF、S-CSCF 各做什么？ <span class="badge">基础</span></summary>
+          <p><strong>P-CSCF</strong> 是终端接触 IMS 的第一个点：转发 SIP、和终端建 IPsec、向 PCRF / PCF 申请媒体承载。<strong>I-CSCF</strong> 是归属网络的入口：查询 HSS，为用户选择或找到 S-CSCF。<strong>S-CSCF</strong> 是核心：注册鉴权、保存用户注册状态、按 iFC 触发应用服务器、决定呼叫路由。</p><div class="iv-follow"><p><strong>追问：I-CSCF 在呼叫中一直存在吗？</strong></p><p>不需要。它主要在注册和被叫寻址时起作用，通常不插入 Record-Route，对话建立后的后续消息就不再经过它。</p></div>
+          <p class="meta">详细讲解：<a href="ims/ims-cscf.html">P-CSCF / I-CSCF / S-CSCF</a></p>
+        </details>
+        <details class="quiz iv-item" id="impi-impu">
+          <summary><span class="sec-no">3.</span> IMPI 和 IMPU 有什么区别？ <span class="badge">基础</span></summary>
+          <p><strong>IMPI</strong> 是私有标识，用于鉴权，相当于 IMSI，不对外公开，格式像 user@realm。<strong>IMPU</strong> 是公有标识，用于呼叫寻址，相当于电话号码，可以是 SIP URI 或 Tel URI。</p><p>一个 IMPI 可以对应多个 IMPU。一次注册某个 IMPU 时，同一<strong>隐式注册集</strong>里的其他 IMPU 会一起注册上，所以终端注册一次，SIP URI 和电话号码都能用。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-ids.html">IMS 标识：IMPI / IMPU / Tel URI / GRUU</a></p>
+        </details>
+        <details class="quiz iv-item" id="ifc">
+          <summary><span class="sec-no">4.</span> iFC 是什么？怎么触发业务？ <span class="badge">进阶</span></summary>
+          <p><strong>初始过滤准则</strong>，是用户签约数据的一部分，存在 HSS，注册时下载到 S-CSCF。每条 iFC 包含优先级、触发条件（如方法是 INVITE、主叫还是被叫侧）和目标应用服务器地址。</p><p>S-CSCF 收到初始请求后，按优先级逐条匹配，命中就把请求转给对应 AS，AS 处理后送回，再继续匹配下一条。所以补充业务、彩铃、SRVCC 锚定这些功能，都是靠 iFC 串起来的。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-as.html">应用服务器与 iFC 触发</a></p>
+        </details>
+        <details class="quiz iv-item" id="tas-scc">
+          <summary><span class="sec-no">5.</span> MMTel AS 和 SCC AS 分别负责什么？ <span class="badge">进阶</span></summary>
+          <p><strong>MMTel AS</strong>（也叫 TAS）提供电话的补充业务：呼叫转移、呼叫等待、呼叫保持、多方通话、号码显示限制等。<strong>SCC AS</strong> 负责业务集中和连续性：把呼叫锚定下来，执行 SRVCC 时的会话转移，并做被叫的域选择（T-ADS）。</p><p>现网里两者常常合设在同一台设备上，但逻辑功能不同，分析信令时要分清是哪一个在起作用。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-as.html">应用服务器与 iFC 触发</a></p>
+        </details>
+        <details class="quiz iv-item" id="mgcf">
+          <summary><span class="sec-no">6.</span> VoLTE 用户呼叫固话或 2G 用户，经过哪些互通网元？ <span class="badge">进阶</span></summary>
+          <p>S-CSCF 查不到被叫的 IMS 域地址，把呼叫交给 <strong>BGCF</strong>，由它选择从哪里出局；<strong>MGCF</strong> 负责信令转换（SIP 和 ISUP / BICC）；<strong>IM-MGW</strong> 负责媒体转换（RTP 和 TDM，以及编解码转换）。</p><p>记法：BGCF 选出口，MGCF 转信令，IM-MGW 转语音。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-mgw.html">互通网元：MGCF / IM-MGW / BGCF / MRF</a></p>
+        </details>
+    </section>
+    <section>
+      <h2>SIP 与 SDP</h2>
+        <details class="quiz iv-item" id="sip-headers">
+          <summary><span class="sec-no">7.</span> Via、Route、Record-Route、Contact 有什么区别？ <span class="badge">进阶</span></summary>
+          <p><strong>Via</strong> 记录请求经过的路径，响应按它原路返回。<strong>Record-Route</strong> 由想留在后续路径上的代理加入；对话建立后，终端把它变成后续请求的 <strong>Route</strong>，决定请求要经过哪些代理。<strong>Contact</strong> 是对端的直接地址，用作后续请求的目标（请求行的 URI）。</p><p>一句话：响应看 Via，后续请求看 Route，最终到达 Contact。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-dialog.html">对话、路由与 Route / Record-Route</a></p>
+        </details>
+        <details class="quiz iv-item" id="dialog">
+          <summary><span class="sec-no">8.</span> 怎么判断两条 SIP 消息属于同一个呼叫？ <span class="badge">进阶</span></summary>
+          <p>看<strong>对话标识</strong>：Call-ID、From 标签、To 标签三者相同，就属于同一个对话。事务则看 Via 里的 branch 和 CSeq。</p><p>实际分析时要注意：经过应用服务器（B2BUA）后，前后两段的 <strong>Call-ID 会变</strong>，要靠 P-Charging-Vector 里的 ICID、主被叫号码和时间来关联。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-dialog.html">对话、路由与 Route / Record-Route</a></p>
+        </details>
+        <details class="quiz iv-item" id="offer-answer">
+          <summary><span class="sec-no">9.</span> VoLTE 呼叫里，SDP 的 Offer / Answer 一般在哪些消息里？ <span class="badge">进阶</span></summary>
+          <p>典型的是两轮：第一轮 <strong>INVITE</strong> 带 Offer，<strong>183</strong> 带 Answer，协商出编解码；第二轮在 <strong>PRACK 或 UPDATE</strong> 里带 Offer，对应的 <strong>200 OK</strong> 带 Answer，用来确认编解码、更新资源预留状态。</p><p>如果开始的 INVITE 没有带 SDP，Offer 就会出现在后面对端的可靠响应里。分析单通和编码不一致的问题时，要找最后一次有效的 Offer / Answer。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-sdp.html">SDP 与 Offer/Answer 编解码协商</a></p>
+        </details>
+        <details class="quiz iv-item" id="prack">
+          <summary><span class="sec-no">10.</span> PRACK 是做什么的？ <span class="badge">进阶</span></summary>
+          <p>SIP 里只有最终响应有 ACK 确认，1xx 临时响应默认是不可靠的。VoLTE 的 183 带有 SDP，必须送到，所以用 <strong>100rel</strong> 扩展：响应里带 Require: 100rel 和 RSeq，对方用 <strong>PRACK</strong> 确认，再回 200 OK。没收到 PRACK 时，183 会重发。</p><div class="iv-follow"><p><strong>追问：180 振铃也要 PRACK 吗？</strong></p><p>看它是否要求可靠传送。180 如果带了 Require: 100rel，就要回 PRACK；不带就不用。</p></div>
+          <p class="meta">详细讲解：<a href="ims/ims-sip-ext.html">IMS 里的 SIP 扩展：P- 头、100rel、precondition</a></p>
+        </details>
+        <details class="quiz iv-item" id="precondition">
+          <summary><span class="sec-no">11.</span> precondition（资源预留前置条件）解决什么问题？ <span class="badge">深入</span></summary>
+          <p>避免<strong>幽灵振铃</strong>：如果被叫先振铃、再建立语音专用承载，一旦承载建立失败，用户接起来就没有声音。precondition 让双方在 SDP 里通报资源预留状态（本端、远端是否已经预留好），<strong>两边的专用承载都建好后，被叫才振铃</strong>。</p><p>典型顺序是：183 协商编码，双方各自建 QCI 1 专用承载，主叫用 UPDATE 告诉对方已就绪，被叫再发 180。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-sip-ext.html">IMS 里的 SIP 扩展：P- 头、100rel、precondition</a></p>
+        </details>
+        <details class="quiz iv-item" id="cancel-bye">
+          <summary><span class="sec-no">12.</span> CANCEL 和 BYE 有什么区别？ <span class="badge">基础</span></summary>
+          <p><strong>CANCEL</strong> 用于取消还没有收到最终响应的 INVITE，比如振铃时主叫挂机：先收到对 CANCEL 的 200 OK，INVITE 再以 <strong>487 Request Terminated</strong> 结束。<strong>BYE</strong> 用于结束已经建立的通话，双方都可以发起。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-sip.html">SIP 消息、事务与响应码</a></p>
+        </details>
+        <details class="quiz iv-item" id="sip-codes">
+          <summary><span class="sec-no">13.</span> 常见的 SIP 失败响应码代表什么？ <span class="badge">进阶</span></summary>
+          <p><strong>403</strong> 被拒绝，常见于签约或鉴权问题；<strong>404</strong> 用户不存在；<strong>408</strong> 请求超时，多见于对端无响应；<strong>480</strong> 暂时不可用，如被叫没注册或寻呼无响应；<strong>486</strong> 被叫忙；<strong>487</strong> 呼叫被取消；<strong>488</strong> 媒体协商不支持；<strong>500 / 503</strong> 服务器内部错误或不可用；<strong>504</strong> 网关超时；<strong>580</strong> 资源预留失败；<strong>603</strong> 被叫拒绝。</p><p>其中 486、487、603 多半是用户行为，统计接通率时要先剔除，再去查网络问题。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-setup-opt.html">接通率问题定界</a></p>
+        </details>
+    </section>
+    <section>
+      <h2>注册与呼叫流程</h2>
+        <details class="quiz iv-item" id="pcscf-discovery">
+          <summary><span class="sec-no">14.</span> 终端怎么知道 P-CSCF 的地址？ <span class="badge">进阶</span></summary>
+          <p>最常用的是在建立 <strong>IMS APN</strong> 的 PDN 连接（5G 是 IMS DNN 的 PDU 会话）时，终端在 PCO 里请求 P-CSCF 地址，网络随会话接受消息一起返回。也可以通过 DHCP 加 DNS，或使用卡里预置的地址。</p><p>如果终端没有发起 IMS 注册，应先检查 IMS APN 的默认承载（QCI 5）是否建立，以及有没有拿到 P-CSCF 地址。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-pdn.html">IMS APN 与 P-CSCF 发现</a></p>
+        </details>
+        <details class="quiz iv-item" id="register">
+          <summary><span class="sec-no">15.</span> IMS 注册为什么要发两次 REGISTER？ <span class="badge">进阶</span></summary>
+          <p>因为要做<strong>挑战和应答式鉴权</strong>。第一次 REGISTER 不带鉴权结果，S-CSCF 从 HSS 取鉴权向量，用 <strong>401</strong> 把 RAND、AUTN 发给终端；终端验证网络、算出 RES 和密钥，和 P-CSCF 建立 <strong>IPsec</strong> 后，在安全通道上发第二次 REGISTER，网络核对通过后回 <strong>200 OK</strong>。</p><p>之后终端还会用 SUBSCRIBE 订阅自己的注册状态，这样网络侧注销时终端能及时知道。</p><div class="iv-follow"><p><strong>追问：收到 401 就说明注册失败了吗？</strong></p><p>不是。第一次的 401 是正常的挑战。真正的问题是反复收到 401、收到 403，或者第二次 REGISTER 没有回应。</p></div>
+          <p class="meta">详细讲解：<a href="ims/ims-register.html">IMS 注册流程</a></p>
+        </details>
+        <details class="quiz iv-item" id="ims-aka">
+          <summary><span class="sec-no">16.</span> 终端在 4G 已经鉴权过了，为什么 IMS 还要再鉴权一次？ <span class="badge">进阶</span></summary>
+          <p>两者保护的对象不同：EPS-AKA 保护<strong>接入 4G 网络</strong>，IMS-AKA 保护<strong>使用 IMS 业务</strong>。IMS 和接入网络无关，也可能从 Wi-Fi 接入，不能依赖接入侧的鉴权结果。</p><p>IMS-AKA 产生的 CK、IK 用来建立终端和 P-CSCF 之间的 IPsec，保护 SIP 信令。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-aka.html">IMS-AKA 与 IPsec</a></p>
+        </details>
+        <details class="quiz iv-item" id="volte-call">
+          <summary><span class="sec-no">17.</span> 简述一次 VoLTE 呼叫 VoLTE 的流程。 <span class="badge">进阶</span></summary>
+          <p>1）主叫发 <strong>INVITE</strong>，经主叫侧 P-CSCF、S-CSCF 和应用服务器；2）经 I-CSCF 查 HSS 找到被叫 S-CSCF，触发被叫侧应用服务器，送到被叫；被叫处于空闲态时要先寻呼；3）被叫回 <strong>183</strong>，带 SDP 应答，主叫回 PRACK；4）双方网络各自建立 <strong>QCI 1 专用承载</strong>；5）主叫发 UPDATE 通知资源就绪；6）被叫振铃，回 <strong>180</strong>；7）被叫摘机，回 <strong>200 OK</strong>，主叫回 ACK，开始通话；8）挂机发 <strong>BYE</strong>，释放专用承载。</p><p>面试时边讲边点出哪一步由哪个网元完成，再说明专用承载在什么时候建立，就能体现理解深度。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-call.html">VoLTE 主被叫流程</a></p>
+        </details>
+        <details class="quiz iv-item" id="qci5-qci1">
+          <summary><span class="sec-no">18.</span> VoLTE 通话用到哪些承载？专用承载由谁触发？ <span class="badge">基础</span></summary>
+          <p>IMS APN 的默认承载 <strong>QCI 5</strong> 走 SIP 信令，<strong>QCI 1</strong> 专用承载走语音，视频通话还要 <strong>QCI 2</strong>；同时上网的数据走另一个 APN 的默认承载（如 QCI 9 或 8、6）。</p><p>专用承载由<strong>网络侧触发</strong>：P-CSCF 从 SDP 里取出媒体信息，通过 Rx 接口告诉 PCRF，PCRF 通过 Gx 下发规则给 PGW，PGW 发起专用承载建立。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-bearer.html">资源预留与专用承载（QCI 1 / 5QI 1）</a></p>
+        </details>
+        <details class="quiz iv-item" id="codec">
+          <summary><span class="sec-no">19.</span> AMR-NB、AMR-WB、EVS 有什么区别？ <span class="badge">进阶</span></summary>
+          <p>主要看音频带宽：<strong>AMR-NB</strong> 约 300～3400 Hz，最高 12.2 kbps，是传统电话的音质；<strong>AMR-WB</strong> 约 50～7000 Hz，常用 12.65 或 23.85 kbps，即常说的高清语音；<strong>EVS</strong> 支持到超宽带甚至全频带，相近码率下音质更好，抗丢包能力也更强。</p><p>最终用哪种由双方能力和网络协商决定，一端不支持就会降级。互通到 2G 或固话时，还可能要做转码，音质随之下降。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-codec.html">AMR-WB / EVS 编解码与 RTP / RTCP</a></p>
+        </details>
+        <details class="quiz iv-item" id="rohc">
+          <summary><span class="sec-no">20.</span> VoLTE 为什么要用 ROHC 头压缩？ <span class="badge">进阶</span></summary>
+          <p>语音帧每 20 ms 一个，AMR-WB 12.65 kbps 的净荷只有约 32 字节，而 IPv6 / UDP / RTP 头就有 <strong>60 字节</strong>，头比内容还大。ROHC 利用这些字段变化有规律的特点，把头压缩到几个字节，节省空口资源，也改善小区边缘的上行覆盖。</p><p>它在 PDCP 层完成，只作用在空口这一段。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-codec.html">AMR-WB / EVS 编解码与 RTP / RTCP</a></p>
+        </details>
+        <details class="quiz iv-item" id="emergency">
+          <summary><span class="sec-no">21.</span> VoLTE 紧急呼叫和普通呼叫有什么不同？ <span class="badge">深入</span></summary>
+          <p>接入时 RRC 建立原因是 emergency，优先调度；终端使用<strong>专门的紧急 PDN 连接</strong>，需要时做紧急注册；呼叫由 P-CSCF 识别后交给 <strong>E-CSCF</strong>，再由 LRF 提供位置和路由信息，送到当地的应急中心。</p><p>网络允许时，没有签约或鉴权失败的终端也可以拨打。如果当前网络不支持 IMS 紧急呼叫，终端会选择电路域。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-emergency.html">紧急呼叫</a></p>
+        </details>
+    </section>
+    <section>
+      <h2>连续性、互通与演进</h2>
+        <details class="quiz iv-item" id="srvcc">
+          <summary><span class="sec-no">22.</span> SRVCC 是什么？eSRVCC 改进了什么？ <span class="badge">进阶</span></summary>
+          <p><strong>SRVCC</strong> 是 VoLTE 通话中移动到没有 4G 覆盖的地方时，把语音切到 2G / 3G 电路域，保持通话不断。它包含两件事：无线侧的切换，以及 IMS 侧的会话转移。</p><p>普通 SRVCC 的媒体要一直更新到对端，路径长、中断可能超过 300 ms。<strong>eSRVCC</strong> 在拜访地增加 <strong>ATCF / ATGW</strong>，把信令和媒体锚定在本地，切换时只更新本地这一段，中断时间可以控制在 300 ms 以内。</p><div class="iv-follow"><p><strong>追问：振铃时也能做 SRVCC 吗？</strong></p><p>要看支持哪种增强：通话中是基本的 SRVCC；振铃阶段是 aSRVCC；振铃之前是 bSRVCC。不支持时，在这些阶段切走就会导致未接通。</p></div>
+          <p class="meta">详细讲解：<a href="ims/ims-srvcc.html">SRVCC / eSRVCC 与 T-ADS 域选择</a></p>
+        </details>
+        <details class="quiz iv-item" id="t-ads">
+          <summary><span class="sec-no">23.</span> VoLTE 用户做被叫，网络怎么知道该往 4G 还是 2G 送？ <span class="badge">深入</span></summary>
+          <p>靠 <strong>T-ADS（终结接入域选择）</strong>：被叫侧的 SCC AS 通过 HSS 查询用户当前所在网络是否支持 IMS 语音，支持就从 IMS 域下发 INVITE，不支持就通过 CSRN 路由到电路域。</p><p>如果用户状态更新不及时，网络就会选错域，出现被叫无法接通或接续很慢，这是被叫问题定位的常见方向。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-srvcc.html">SRVCC / eSRVCC 与 T-ADS 域选择</a></p>
+        </details>
+        <details class="quiz iv-item" id="sms">
+          <summary><span class="sec-no">24.</span> 4G 用户收发短信有哪几种方式？ <span class="badge">进阶</span></summary>
+          <p><strong>SMS over IMS</strong>：短信封装在 SIP MESSAGE 里，经 IP-SM-GW 与短信中心互通，要求终端已经注册 IMS。<strong>SMS over SGs</strong>：短信通过 NAS 信令经 MME 和 MSC 传送，不用回落到 2G，是没有 IMS 时的常用方式。</p><p>5G 还增加了 SMS over NAS，由 AMF 和 SMSF 处理。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-sms.html">短信：SMS over IMS 与 SGs</a></p>
+        </details>
+        <details class="quiz iv-item" id="s8hr-lbo">
+          <summary><span class="sec-no">25.</span> VoLTE 国际漫游的 S8HR 和 LBO 有什么区别？ <span class="badge">深入</span></summary>
+          <p><strong>S8HR</strong>：IMS APN 的流量通过 S8 接口全部回到归属地，P-CSCF 和 PGW 都在归属网络，拜访地只要提供 4G 接入和 QoS，部署简单，是目前的主流方案；缺点是语音绕回归属地，时延较大，拜访地的监管和紧急呼叫要另外处理。</p><p><strong>LBO</strong>：在拜访地使用本地 PGW 和 P-CSCF，路径短，但两网的 IMS 要互通，对接复杂。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-roaming.html">漫游：S8HR 与 LBO</a></p>
+        </details>
+        <details class="quiz iv-item" id="vonr-ims">
+          <summary><span class="sec-no">26.</span> VoNR 和 VoLTE 在 IMS 侧有什么不同？ <span class="badge">进阶</span></summary>
+          <p>IMS 的核心流程<strong>基本一样</strong>：同样的 SIP 注册、SDP 协商和应用服务器。区别在接入侧：承载从 QCI 变成 5QI 1 的 QoS Flow，策略接口从 PCRF 变成 PCF（P-CSCF 用 Rx 或 N5 对接），会话从 PDN 连接变成 PDU 会话。</p><p>此外 5G 覆盖变差时，VoNR 可以切换到 4G 继续用 VoLTE；从 5G 直接切换到 2G 语音不是常规方案，所以 4G 的连续覆盖仍然重要。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-vonr.html">VoNR 与 EPS Fallback</a></p>
+        </details>
+        <details class="quiz iv-item" id="vowifi">
+          <summary><span class="sec-no">27.</span> VoWiFi 怎么接入运营商的网络？ <span class="badge">进阶</span></summary>
+          <p>家里或公共的 Wi-Fi 属于<strong>不可信接入</strong>，终端先和运营商的 <strong>ePDG</strong> 建立 IPsec 隧道并完成鉴权，再通过 ePDG 接到 PGW，之后的 IMS 注册和呼叫与 VoLTE 相同。</p><p>由于共用 PGW 锚点和 IMS，在 Wi-Fi 和 4G 之间移动时可以保持 IP 不变，通话不中断。VoWiFi 适合解决室内弱覆盖，但 Wi-Fi 本身没有 QoS 保证，质量取决于 Wi-Fi 和宽带状况。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-vowifi.html">VoWiFi</a></p>
+        </details>
+    </section>
+    <section>
+      <h2>质量与定界</h2>
+        <details class="quiz iv-item" id="mos">
+          <summary><span class="sec-no">28.</span> MOS 低一般怎么分析？ <span class="badge">进阶</span></summary>
+          <p>先看编码：是不是协商成了窄带，或中途发生了转码。再看三个传输指标：<strong>丢包、抖动、时延</strong>。然后分段定位：比较空口和各接口的 RTP 统计，看丢包从哪一段开始。</p><p>空口上最常见的是上行弱覆盖、干扰、频繁切换；看 BLER、PHR、RLC 丢包就能判断。空口正常时再查传输和媒体网元。注意只有一个方向差，还是两个方向都差，这能很快缩小范围。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-quality.html">MOS、丢包、时延与抖动</a></p>
+        </details>
+        <details class="quiz iv-item" id="call-fail">
+          <summary><span class="sec-no">29.</span> 给你一个 VoLTE 未接通的案例，怎么定界？ <span class="badge">深入</span></summary>
+          <p>按呼叫流程找<strong>信令停在哪一步</strong>：1）INVITE 有没有发出去，没有就查终端、IMS 注册和主叫空口；2）INVITE 有没有到被叫，没到就查被叫注册、域选择和寻呼；3）有没有 183 和 QCI 1 承载，承载建立失败就查 Rx / Gx 和无线资源，常见 580；4）有振铃却没有 200 OK，多半是用户没接；5）看<strong>最先发出错误响应的网元</strong>和原因字段，后面的多是转发。</p><p>最后区分是单个用户、单个小区还是整网的问题，决定找谁处理。先定界、再定位，是面试官最想听到的思路。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-setup-opt.html">接通率问题定界</a></p>
+        </details>
+        <details class="quiz iv-item" id="one-way">
+          <summary><span class="sec-no">30.</span> 通话单通（只有一方听得到），从哪里查？ <span class="badge">进阶</span></summary>
+          <p>信令已经成功，问题在<strong>媒体面</strong>，所以看 RTP。先确认哪个方向没有声音，再沿路径逐段看有没有包：发送端终端、空口、SGW / PGW、SBC 或媒体网关、对端。</p><p>常见原因：SDP 里的地址或端口被错误改写；方向属性是 sendonly 或 inactive（如呼叫保持后没有恢复）；专用承载的 TFT 没匹配上；媒体网元转发异常；某一侧空口上行很差。</p>
+          <p class="meta">详细讲解：<a href="ims/ims-trace.html">IMS 信令分析方法</a></p>
+        </details>
+    </section>
+    <p>想检验一下掌握程度？去做<a href="exam.html">模拟考试</a>，或者看<a href="cases.html">网优案例库</a>。</p>
+  </main>
+
+  <footer class="site-footer wrap"><span>规范内容以 3GPP 官方文本为准</span><span class="icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">豫ICP备2026013506号-1</a></span></footer>
+
+  <script src="assets/track.js?v=767fe727"></script>
+  <script src="assets/interview.js?v=9c92cbf6"></script>
+  <script src="assets/site-search.js?v=2dd28927"></script>
+  <script src="assets/mirror-notice.js?v=f35e89a8"></script>
+</body>
+</html>

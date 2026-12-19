@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/lte/lte-refarm.html#resource","name":"频谱重耕、DSS 与 4G 演进","description":"4G LTE「频谱重耕、DSS 与 4G 演进」：理解频谱重耕的动因和 2G/3G→4G→5G 的典型重耕路径；掌握 LTE-NR 动态频谱共享（DSS）的基本原理和开销来源；能评估一个频段是“重耕给 NR”还是“DSS 共享”更合适；了解 5G 时代 LTE 网络的定位：覆盖底座、语音、物联网与…","url":"https://learn.promptso.top/lte/lte-refarm.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 7：演进","timeRequired":"PT3H","teaches":["理解频谱重耕的动因和 2G/3G→4G→5G 的典型重耕路径","掌握 LTE-NR 动态频谱共享（DSS）的基本原理和开销来源","能评估一个频段是“重耕给 NR”还是“DSS 共享”更合适","了解 5G 时代 LTE 网络的定位：覆盖底座、语音、物联网与锚点"],"keywords":"频谱重耕（refarming）, 2G/3G 退网, LTE 带宽档位（1.4–20 MHz）, DSS 动态频谱共享, NR 对 LTE CRS 的速率匹配, MBSFN 子帧方式, 共享开销, 4G 网络精简（减频 / 减站）","isPartOf":{"@type":"Course","name":"4G LTE 学习路线","url":"https://learn.promptso.top/guide-lte.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 36.101","description":"E-UTRA 频段与信道带宽","url":"https://www.3gpp.org/ftp/Specs/archive/36_series/36.101/"},{"@type":"CreativeWork","name":"3GPP TS 38.214","description":"NR PDSCH 速率匹配（含 LTE CRS 图样）","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.214/"},{"@type":"CreativeWork","name":"3GPP TS 38.331","description":"lte-CRS-ToMatchAround 等 DSS 相关配置","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.331/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"4G LTE 学习路线","item":"https://learn.promptso.top/guide-lte.html"},{"@type":"ListItem","position":3,"name":"频谱重耕、DSS 与 4G 演进","item":"https://learn.promptso.top/lte/lte-refarm.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/lte/lte-refarm.html#quiz","mainEntity":[{"@type":"Question","name":"DSS 的开销主要来自哪里？","acceptedAnswer":{"@type":"Answer","text":"同一载波上既要发 LTE 的 CRS、PDCCH 和同步信号，又要发 NR 的 SSB、PDCCH、DMRS 等；NR 必须避开 LTE CRS 所在的资源粒子（速率匹配），或借用 MBSFN 子帧放 NR 信号。两套控制和参考信号叠加，加上调度协调的限制，导致总可用资源少于单独部署 LTE 或 NR。"}},{"@type":"Question","name":"什么情况下宁可把频段直接重耕给 NR，而不是做 DSS？","acceptedAnswer":{"@type":"Answer","text":"当该频段上的 LTE 话务已经很低、主流终端已支持 NR 该频段、且周边 4G 有其他频段可承接 LTE 用户时，直接重耕可避免 DSS 的持续开销，NR 能拿到完整频谱和更好的性能。反之 LTE 用户和话务还多时，DSS 是平滑过渡手段。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/36_series/36.101/" target="_blank" rel="noopener"><code>TS 36.101</code></a> E-UTRA 频段与信道带宽</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.214/" target="_blank" rel="noopener"><code>TS 38.214</code></a> NR PDSCH 速率匹配（含 LTE CRS 图样）</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.331/" target="_blank" rel="noopener"><code>TS 38.331</code></a> lte-CRS-ToMatchAround 等 DSS 相关配置</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>DSS 的开销主要来自哪里？</summary><p>同一载波上既要发 LTE 的 CRS、PDCCH 和同步信号，又要发 NR 的 SSB、PDCCH、DMRS 等；NR 必须避开 LTE CRS 所在的资源粒子（速率匹配），或借用 MBSFN 子帧放 NR 信号。两套控制和参考信号叠加，加上调度协调的限制，导致总可用资源少于单独部署 LTE 或 NR。</p></details><details class="quiz"><summary>什么情况下宁可把频段直接重耕给 NR，而不是做 DSS？</summary><p>当该频段上的 LTE 话务已经很低、主流终端已支持 NR 该频段、且周边 4G 有其他频段可承接 LTE 用户时，直接重耕可避免 DSS 的持续开销，NR 能拿到完整频谱和更好的性能。反之 LTE 用户和话务还多时，DSS 是平滑过渡手段。</p></details>
+      
       <h2>实操任务</h2><p>用公开的工信部频率分配信息和运营商公开报道，整理国内 900 MHz / 1800 MHz / 2.1 GHz 三个频段从 2G/3G 到 4G、5G 的用途变迁时间线，注明信息来源。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="lte-iot.html">← 上一模块<br><span>7.2 NB-IoT 与 eMTC</span></a><span></span></nav>

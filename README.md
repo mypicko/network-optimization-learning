@@ -73,6 +73,9 @@ assets/calc.js           计算器公式（纯函数）
 assets/calc-page.js      工具箱页面
 assets/plan-calc.js      规划优化计算器公式（纯函数）
 assets/plan-calc-page.js 规划优化计算器页面
+interview*.html          面试题专区（整页生成，不要手改）
+data/interview/*.js      面试题数据：5g / lte / ims / opt（网优），原创整理
+assets/interview.js      面试题页：展开全部、按锚点展开
 cases.html               网优案例库
 data/cases/5g.js         网优案例数据（原创，数值为虚构示例）
 assets/cases.js          案例库渲染与作答记录（localStorage）
@@ -109,7 +112,7 @@ node tools/figures/build.mjs
 node tools/prerender.cjs
 python3 tools/bump_version.py
 ```
-`prerender.cjs` 把每个模块写成一张静态页（`5g/`、`lte/`、`ims/` 目录下，共 112 页，含知识讲解、规范出处、自测题、实操任务），学习路线目录（`guide-5g.html` / `guide-lte.html` / `guide-ims.html`）、术语表正文和给 AI 读的导读 `llms.txt` 也一并生成，并更新 `sitemap.xml`；各页 head 里带 JSON-LD 结构化数据（学习资源、面包屑、自测题问答、术语集）。站内其他页面都由 JS 渲染，百度等不执行 JS 的爬虫和 AI 搜索只能通过这些静态页看到正文；模块页引用的 CSS / JS 版本号由它自己计算，所以改了 `assets/` 也要运行。忘了运行时 `tools/tests/prerender.test.cjs` 会报"已过期"。
+`prerender.cjs` 把每个模块写成一张静态页（`5g/`、`lte/`、`ims/` 目录下，共 112 页，含知识讲解、规范出处、自测题、实操任务），学习路线目录（`guide-5g.html` / `guide-lte.html` / `guide-ims.html`）、面试题专区（`interview*.html`，代码在 `tools/prerender-interview.cjs`）、术语表正文和给 AI 读的导读 `llms.txt` 也一并生成，并更新 `sitemap.xml`；各页 head 里带 JSON-LD 结构化数据（学习资源、面包屑、自测题问答、术语集）。站内其他页面都由 JS 渲染，百度等不执行 JS 的爬虫和 AI 搜索只能通过这些静态页看到正文；模块页引用的 CSS / JS 版本号由它自己计算，所以改了 `assets/` 也要运行。忘了运行时 `tools/tests/prerender.test.cjs` 会报"已过期"。
 它会给 HTML 里引用的 JS / CSS 加上按文件内容生成的版本号（`?v=…`），避免浏览器缓存旧文件导致“新页面 + 旧脚本”出错。推送到 master 后 GitHub Pages 会自动重新部署。
 
 ## 新增一个主题

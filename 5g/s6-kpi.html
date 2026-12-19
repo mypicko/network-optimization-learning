@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s6-kpi.html#resource","name":"关键 KPI 与无线测量","description":"5G 移动通信「关键 KPI 与无线测量」：掌握 SS-RSRP、SS-RSRQ、SS-SINR 的含义和经验门限；掌握接入性、保持性、移动性、资源利用、速率五大类 KPI；理解 KPI 的计数器统计口径","url":"https://learn.promptso.top/5g/s6-kpi.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 7：测试与优化","timeRequired":"PT4H","teaches":["掌握 SS-RSRP、SS-RSRQ、SS-SINR 的含义和经验门限","掌握接入性、保持性、移动性、资源利用、速率五大类 KPI","理解 KPI 的计数器统计口径"],"keywords":"SS-RSRP / SS-RSRQ / SS-SINR, RRC 建立成功率, 无线掉线率, 切换成功率, PRB 利用率, 上下行用户平均速率, 性能计数器","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 38.215","description":"物理层测量定义","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.215/"},{"@type":"CreativeWork","name":"3GPP TS 28.552","description":"5G 性能测量","url":"https://www.3gpp.org/ftp/Specs/archive/28_series/28.552/"},{"@type":"CreativeWork","name":"3GPP TS 28.554","description":"5G 端到端 KPI","url":"https://www.3gpp.org/ftp/Specs/archive/28_series/28.554/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"关键 KPI 与无线测量","item":"https://learn.promptso.top/5g/s6-kpi.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s6-kpi.html#quiz","mainEntity":[{"@type":"Question","name":"RSRP 好但速率低，可能是什么原因？","acceptedAnswer":{"@type":"Answer","text":"常见原因：SINR 差（干扰大、重叠覆盖严重）、小区负荷高（PRB 利用率高、用户多）、Rank 低（无法多流传输）、传输或核心网瓶颈、终端能力限制。RSRP 只反映信号强度，不反映信号质量和资源情况。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.215/" target="_blank" rel="noopener"><code>TS 38.215</code></a> 物理层测量定义</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/28_series/28.552/" target="_blank" rel="noopener"><code>TS 28.552</code></a> 5G 性能测量</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/28_series/28.554/" target="_blank" rel="noopener"><code>TS 28.554</code></a> 5G 端到端 KPI</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>RSRP 好但速率低，可能是什么原因？</summary><p>常见原因：SINR 差（干扰大、重叠覆盖严重）、小区负荷高（PRB 利用率高、用户多）、Rank 低（无法多流传输）、传输或核心网瓶颈、终端能力限制。RSRP 只反映信号强度，不反映信号质量和资源情况。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-opt.html#good-signal">RSRP 和 SINR 多少算好？</a></li></ul>
       <h2>实操任务</h2><p>取一个小区一周的 KPI 数据，找出指标最差的时段，结合话务量分析原因。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s6-params.html">← 上一模块<br><span>6.4 参数规划：PCI、邻区、TAC 与 PRACH</span></a><a class="guide-next" href="s7-test.html">下一模块 →<br><span>7.2 路测与定点测试</span></a></nav>

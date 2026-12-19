@@ -10,6 +10,7 @@
     { id: "section", label: "知识讲解" },
     { id: "log", label: "信令日志" },
     { id: "quiz", label: "自测题" },
+    { id: "interview", label: "面试题" },
     { id: "quick", label: "快速入门" },
     { id: "note", label: "我的笔记" }
   ];
@@ -37,7 +38,7 @@
     { type: "tool", title: "峰值速率估算", href: "tools.html#rate", crumb: "工具箱", text: "峰值速率 吞吐量 理论速率 MIMO 层数 调制 256QAM TDD 帧结构 上下行配比 DDDSU TS 38.306" }
   ];
 
-  function buildIndex({ pathways = {}, lessons = {}, glossary = [], quickstart = {}, notes = null, logs = {} }) {
+  function buildIndex({ pathways = {}, lessons = {}, glossary = [], quickstart = {}, notes = null, logs = {}, interview = {} }) {
     const docs = [...TOOL_DOCS];
     Object.values(pathways).forEach((p) => {
       const page = `pathway.html?t=${encodeURIComponent(p.id)}`;
@@ -67,6 +68,9 @@
         }));
       }));
     });
+    Object.values(interview).forEach((set) => set.groups.forEach((g) => g.items.forEach((q) => docs.push({
+      type: "interview", title: q.q, href: `interview-${set.id}.html#${q.id}`, crumb: `${set.title} · ${g.h}`, text: join(q.a, q.f)
+    }))));
     glossary.forEach((e) => docs.push({
       type: "term", title: e.zh ? `${e.t}（${e.zh}）` : e.t, href: `glossary.html#${glossarySlug(e.t)}`,
       crumb: `术语表 · ${e.c || ""}`, text: join(e.en, e.alias, e.d), key: e.t

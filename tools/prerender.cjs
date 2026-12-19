@@ -4,6 +4,7 @@
 //   {主题}/{模块id}.html   每个模块一页：知识讲解、规范出处、自测题、实操任务（AI 引用时能落到具体一页）
 //   guide-{主题}.html      学习路线目录：按阶段列出全部模块和学习目标，链接到各模块页
 //   glossary.html          术语表静态正文
+//   interview*.html       面试题专区（生成代码在 tools/prerender-interview.cjs）
 //   llms.txt               给 AI 读的网站导读（主题、模块和链接）
 //   sitemap.xml            含全部模块页
 // 各页 head 里带 JSON-LD 结构化数据（学习资源、面包屑、问答、术语集）。
@@ -11,10 +12,12 @@
 //       node tools/prerender.cjs --check   只检查是否过期（不写文件），过期时退出码为 1
 // guide 和 glossary 只改 <!-- prerender:start/end --> 与 <!-- jsonld:start/end --> 之间的内容；模块页和 llms.txt 整页生成。
 // 模块页引用的 CSS / JS 版本号由本脚本按文件内容计算，改了 assets/ 后也要重新运行。
-// 改了 data/pathways、data/lessons、data/figures、data/glossary.js 或 assets/ 之后运行，再运行 python3 tools/bump_version.py
+// 改了 data/pathways、data/lessons、data/interview、data/figures、data/glossary.js 或 assets/ 之后运行，再运行 python3 tools/bump_version.py
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+
+const IV = require("./prerender-interview.cjs");
 
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://learn.promptso.top";
@@ -40,6 +43,7 @@ function loadData() {
     for (const f of fs.readdirSync(path.join(ROOT, "data/lessons", t)).filter((x) => x.endsWith(".js")).sort()) req(`data/lessons/${t}/${f}`);
     if (fs.existsSync(path.join(ROOT, `data/figures/${t}.js`))) req(`data/figures/${t}.js`);
   }
+  for (const s of IV.SETS) req(`data/interview/${s}.js`);
   req("data/glossary.js");
   req("assets/lesson.js");
   const w = global.window;
@@ -81,15 +85,16 @@ function header(prefix) {
     <div class="wrap">
       <a class="brand" href="${prefix}index.html"><img class="brand-logo" src="${prefix}favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="${prefix}quickstart.html?t=5g">快速入门</a><a href="${prefix}glossary.html">术语表</a><a href="${prefix}tools.html">工具箱</a><a href="${prefix}cases.html">案例库</a><a href="${prefix}exam.html">模拟考试</a><a href="${prefix}notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="${prefix}quickstart.html?t=5g">快速入门</a><a href="${prefix}glossary.html">术语表</a><a href="${prefix}tools.html">工具箱</a><a href="${prefix}cases.html">案例库</a><a href="${prefix}interview.html">面试题</a><a href="${prefix}exam.html">模拟考试</a><a href="${prefix}notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="${prefix}search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>`;
 }
 
-function headTags(prefix, { title, desc, canonical }) {
+// 根目录页面的版本号默认由 bump_version.py 加；整页生成的根目录页面传 versioned，直接带上同样算法的版本号
+function headTags(prefix, { title, desc, canonical, versioned = Boolean(prefix) }) {
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const v = (rel) => `${prefix}${rel}${prefix ? `?v=${assetVer(rel)}` : ""}`;
+  const v = (rel) => `${prefix}${rel}${versioned ? `?v=${assetVer(rel)}` : ""}`;
   return `  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
@@ -121,6 +126,7 @@ function moduleBody(w, t, item, prevItem, nextItem) {
     return `<li>${u ? `<a href="${u}" target="_blank" rel="noopener"><code>${esc(x.id)}</code></a>` : `<code>${esc(x.id)}</code>`} ${esc(x.note)}</li>`;
   }).join("");
   const quiz = (m.quiz || []).map((q) => `<details class="quiz"><summary>${L.rich(q.q)}</summary><p>${L.rich(q.a)}</p></details>`).join("");
+  const interview = IV.questionsForModule(w, t, m.id).map(({ file, q }) => `<li><a href="../${file}#${esc(q.id)}">${esc(q.q)}</a></li>`).join("");
   const live = `../pathway.html?t=${t}#${esc(m.id)}`;
   const link = (it, dir) => (it ? `<a class="guide-${dir}" href="${esc(it.m.id)}.html">${dir === "prev" ? "← 上一模块" : "下一模块 →"}<br><span>${esc(it.no)} ${esc(it.m.title)}</span></a>` : "<span></span>");
   return `<nav class="crumbs" aria-label="位置"><a href="../index.html">首页</a> › <a href="../guide-${t}.html">${esc(p.title)} 学习路线</a> › <a href="../guide-${t}.html#${esc(stage.id)}">阶段 ${si}　${esc(stage.title)}</a></nav>
@@ -132,6 +138,7 @@ function moduleBody(w, t, item, prevItem, nextItem) {
       ${explain ? `<h2>知识讲解</h2>${explain}` : ""}
       ${specs ? `<h2>规范出处</h2><ul>${specs}</ul>` : ""}
       ${quiz ? `<h2>自测题</h2>${quiz}` : ""}
+      ${interview ? `<h2>相关面试题</h2><ul>${interview}</ul>` : ""}
       ${m.practice ? `<h2>实操任务</h2><p>${L.rich(m.practice)}</p>` : ""}
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块">${link(prevItem, "prev")}${link(nextItem, "next")}</nav>`;
@@ -331,6 +338,9 @@ function llmsTxt(w) {
     for (const { m, no } of modulesOf(p)) lines.push(`- [${no} ${m.title}](${moduleUrl(t, m.id)}): ${clip(m.goals.map(plain).join("；"), 120)}`);
     lines.push("");
   }
+  lines.push("## 面试题", "", `- [通信工程师面试题](${SITE}/interview.html): 共 ${IV.total(w)} 道，附答案`);
+  for (const id of IV.SETS) lines.push(`- [${w.INTERVIEW[id].title}](${SITE}/${IV.interviewFile(id)}): ${w.INTERVIEW[id].desc}，共 ${IV.itemsOf(w.INTERVIEW[id]).length} 道`);
+  lines.push("");
   lines.push("## 其他", "",
     `- [术语表](${SITE}/glossary.html): ${w.GLOSSARY.length} 个 5G、4G、IMS 常用术语和缩写的中英文名称与释义`,
     `- [工具箱](${SITE}/tools.html): 链路预算、PCI 规划等网络规划优化计算工具（交互页面）`,
@@ -362,6 +372,8 @@ function sitemap(today, w = loadData()) {
   const rows = [
     u("", "weekly", "1.0"),
     ...TOPICS.map((t) => u(`guide-${t}.html`, "weekly", "0.9")),
+    u("interview.html", "weekly", "0.9"),
+    ...IV.SETS.map((s) => u(IV.interviewFile(s), "weekly", "0.9")),
     ...TOPICS.flatMap((t) => modulesOf(w.PATHWAYS[t]).map(({ m }) => u(moduleFile(t, m.id), "monthly", "0.8"))),
     ...TOPICS.map((t) => u(`pathway.html?t=${t}`, "weekly", "0.7")),
     ...TOPICS.map((t) => u(`quickstart.html?t=${t}`, "monthly", "0.7")),
@@ -383,6 +395,7 @@ function build(w = loadData()) {
     const items = modulesOf(w.PATHWAYS[t]);
     items.forEach((it, k) => out.push({ file: moduleFile(t, it.m.id), content: modulePage(w, t, it, items[k - 1], items[k + 1]) }));
   }
+  out.push(...IV.buildInterview(w, { SITE, BRAND, PUBLISHER, ICP, plain, clip, assetVer, jsonLd, header, headTags }));
   out.push({ file: "glossary.html", content: fill(read("glossary.html"), glossaryBody(w), glossaryLd(w)) });
   out.push({ file: "llms.txt", content: llmsTxt(w) });
   return out;

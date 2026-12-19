@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s6-capacity.html#resource","name":"容量规划与站点数估算","description":"5G 移动通信「容量规划与站点数估算」：掌握由话务模型推算区域总容量需求的方法；会估算单小区平均吞吐和可支持的用户数；能分别算出覆盖站点数和容量站点数，并取较大值","url":"https://learn.promptso.top/5g/s6-capacity.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 6：网络规划","timeRequired":"PT4H","teaches":["掌握由话务模型推算区域总容量需求的方法","会估算单小区平均吞吐和可支持的用户数","能分别算出覆盖站点数和容量站点数，并取较大值"],"keywords":"话务模型, 忙时平均速率, 单小区平均吞吐, 频谱效率, PRB 利用率门限, 覆盖站点数, 容量站点数, 三扇区站覆盖面积","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 38.306","description":"§4.1.2 峰值速率公式","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.306/"},{"@type":"CreativeWork","name":"3GPP ITU-R M.2410","description":"IMT-2020 平均频谱效率等指标"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"容量规划与站点数估算","item":"https://learn.promptso.top/5g/s6-capacity.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s6-capacity.html#quiz","mainEntity":[{"@type":"Question","name":"覆盖站点数和容量站点数分别怎么得到？最终站点数怎么定？","acceptedAnswer":{"@type":"Answer","text":"覆盖站点数 = 区域面积 ÷ 单站覆盖面积（由链路预算得到半径，三扇区站约 1.95R²）；容量站点数 = 区域忙时总容量需求 ÷ 单站可承载容量（单小区平均吞吐 × 扇区数，并考虑负荷门限）。最终取两者较大值，再结合仿真和站址条件修正。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.306/" target="_blank" rel="noopener"><code>TS 38.306</code></a> §4.1.2 峰值速率公式</li><li><code>ITU-R M.2410</code> IMT-2020 平均频谱效率等指标</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>覆盖站点数和容量站点数分别怎么得到？最终站点数怎么定？</summary><p>覆盖站点数 = 区域面积 ÷ 单站覆盖面积（由链路预算得到半径，三扇区站约 1.95R²）；容量站点数 = 区域忙时总容量需求 ÷ 单站可承载容量（单小区平均吞吐 × 扇区数，并考虑负荷门限）。最终取两者较大值，再结合仿真和站址条件修正。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-opt.html#high-load">小区 PRB 利用率很高，有哪些处理办法？</a></li></ul>
       <h2>实操任务</h2><p>假设一个 2 km² 的商业区，忙时 6000 个活跃用户、每用户平均需求 8 Mbps，单小区平均吞吐按 600 Mbps、负荷门限 70% 计算，估算需要多少个三扇区站。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s6-budget.html">← 上一模块<br><span>6.2 传播模型与链路预算</span></a><a class="guide-next" href="s6-params.html">下一模块 →<br><span>6.4 参数规划：PCI、邻区、TAC 与 PRACH</span></a></nav>

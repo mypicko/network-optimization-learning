@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s3-stack.html#resource","name":"NR 协议栈","description":"5G 移动通信「NR 协议栈」：说出用户面 SDAP / PDCP / RLC / MAC / PHY 和控制面 RRC / NAS 的职责；理解 SDAP 新增的意义：QoS 流到 DRB 的映射；理解 RLC 的 TM / UM / AM 三种模式","url":"https://learn.promptso.top/5g/s3-stack.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 3：NR 高层协议与接入网架构","timeRequired":"PT4H","teaches":["说出用户面 SDAP / PDCP / RLC / MAC / PHY 和控制面 RRC / NAS 的职责","理解 SDAP 新增的意义：QoS 流到 DRB 的映射","理解 RLC 的 TM / UM / AM 三种模式"],"keywords":"SDAP：QoS 流 → DRB 映射, PDCP：加密、完整性保护、重排序, RLC：分段、ARQ, MAC：调度、HARQ、复用, SRB / DRB, 逻辑信道 / 传输信道","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 38.300","description":"§6 层二总体","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.300/"},{"@type":"CreativeWork","name":"3GPP TS 37.324","description":"SDAP","url":"https://www.3gpp.org/ftp/Specs/archive/37_series/37.324/"},{"@type":"CreativeWork","name":"3GPP TS 38.323","description":"PDCP","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.323/"},{"@type":"CreativeWork","name":"3GPP TS 38.322","description":"RLC","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.322/"},{"@type":"CreativeWork","name":"3GPP TS 38.321","description":"MAC","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.321/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"NR 协议栈","item":"https://learn.promptso.top/5g/s3-stack.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s3-stack.html#quiz","mainEntity":[{"@type":"Question","name":"5G 用户面比 LTE 多了哪一层？为什么？","acceptedAnswer":{"@type":"Answer","text":"多了 SDAP。5G QoS 以 QoS 流（QFI 标识）为粒度，而空口以 DRB 承载数据，SDAP 负责把 QoS 流映射到 DRB，并在空口包头标记 QFI。LTE 中 EPS 承载与无线承载是一一对应的，不需要这一层。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.300/" target="_blank" rel="noopener"><code>TS 38.300</code></a> §6 层二总体</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/37_series/37.324/" target="_blank" rel="noopener"><code>TS 37.324</code></a> SDAP</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.323/" target="_blank" rel="noopener"><code>TS 38.323</code></a> PDCP</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.322/" target="_blank" rel="noopener"><code>TS 38.322</code></a> RLC</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.321/" target="_blank" rel="noopener"><code>TS 38.321</code></a> MAC</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>5G 用户面比 LTE 多了哪一层？为什么？</summary><p>多了 SDAP。5G QoS 以 QoS 流（QFI 标识）为粒度，而空口以 DRB 承载数据，SDAP 负责把 QoS 流映射到 DRB，并在空口包头标记 QFI。LTE 中 EPS 承载与无线承载是一一对应的，不需要这一层。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-5g.html#sdap">5G 用户面比 4G 多了哪一层？起什么作用？</a></li></ul>
       <h2>实操任务</h2><p>在终端日志中找一条 RRCReconfiguration，找到其中的 DRB 配置、PDCP 和 RLC 参数，理解每个参数对应哪一层。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s2-beam.html">← 上一模块<br><span>2.5 Massive MIMO 与波束管理</span></a><a class="guide-next" href="s3-rrc.html">下一模块 →<br><span>3.2 RRC 状态与系统消息</span></a></nav>

@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s7-access-rate.html#resource","name":"接入、速率与时延优化","description":"5G 移动通信「接入、速率与时延优化」：能把接入失败定位到随机接入、RRC 建立、NAS、会话建立中的某一段；掌握影响用户速率的主要因素：SINR、MCS、Rank、PRB、调度和终端能力；理解空口时延的组成和常见优化手段","url":"https://learn.promptso.top/5g/s7-access-rate.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 7：测试与优化","timeRequired":"PT5H","teaches":["能把接入失败定位到随机接入、RRC 建立、NAS、会话建立中的某一段","掌握影响用户速率的主要因素：SINR、MCS、Rank、PRB、调度和终端能力","理解空口时延的组成和常见优化手段"],"keywords":"接入失败分段, PRACH 参数, MCS / CQI, Rank, PRB 利用率, BLER, 调度, 空口时延, TCP 慢启动","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 38.214","description":"§5.1.3 MCS 与 CQI 表","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.214/"},{"@type":"CreativeWork","name":"3GPP TS 38.321","description":"§5.1 随机接入；§5.4 上行调度","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.321/"},{"@type":"CreativeWork","name":"3GPP TS 38.306","description":"§4.1.2 峰值速率","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.306/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"接入、速率与时延优化","item":"https://learn.promptso.top/5g/s7-access-rate.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s7-access-rate.html#quiz","mainEntity":[{"@type":"Question","name":"用户速率可以拆成哪几个因素来分析？","acceptedAnswer":{"@type":"Answer","text":"用户速率 ≈ 每个 RB 的传输能力 × 分到的 RB 数 × 被调度的时间比例。每个 RB 的能力由 MCS（取决于 SINR）和 Rank（并行层数）决定；分到的 RB 数和调度比例取决于小区负荷、用户数和调度算法；还要排除终端能力、传输和服务器限速。按这个公式逐项对比，就能判断是质量问题还是容量问题。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.214/" target="_blank" rel="noopener"><code>TS 38.214</code></a> §5.1.3 MCS 与 CQI 表</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.321/" target="_blank" rel="noopener"><code>TS 38.321</code></a> §5.1 随机接入；§5.4 上行调度</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.306/" target="_blank" rel="noopener"><code>TS 38.306</code></a> §4.1.2 峰值速率</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>用户速率可以拆成哪几个因素来分析？</summary><p>用户速率 ≈ 每个 RB 的传输能力 × 分到的 RB 数 × 被调度的时间比例。每个 RB 的能力由 MCS（取决于 SINR）和 Rank（并行层数）决定；分到的 RB 数和调度比例取决于小区负荷、用户数和调度算法；还要排除终端能力、传输和服务器限速。按这个公式逐项对比，就能判断是质量问题还是容量问题。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-5g.html#peak-rate">100 MHz 带宽、4 流、256QAM，下行峰值速率大约是多少？怎么算？</a></li><li><a href="../interview-opt.html#access-fail">RRC 建立成功率低，从哪些方面分析？</a></li><li><a href="../interview-opt.html#low-rate">用户反映 5G 网速慢，怎么分析？</a></li></ul>
       <h2>实操任务</h2><p>找一段测试数据，记录 SINR、MCS、Rank、调度 RB 数和速率，用峰值速率计算器验证：在这些条件下理论速率应该是多少，实测差距主要来自哪一项。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s7-mobility-opt.html">← 上一模块<br><span>7.5 切换与掉线优化</span></a><a class="guide-next" href="s6-troubleshoot.html">下一模块 →<br><span>7.7 典型问题分析方法</span></a></nav>

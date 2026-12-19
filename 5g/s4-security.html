@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s4-security.html#resource","name":"5G 安全","description":"5G 移动通信「5G 安全」：理解 5G-AKA 与 EAP-AKA' 两种鉴权方式；理解密钥层级：K → KAUSF → KSEAF → KAMF → 接入层 / NAS 层密钥；了解 5G 相比 4G 的安全增强","url":"https://learn.promptso.top/5g/s4-security.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 4：5G 核心网（5GC）","timeRequired":"PT3H","teaches":["理解 5G-AKA 与 EAP-AKA' 两种鉴权方式","理解密钥层级：K → KAUSF → KSEAF → KAMF → 接入层 / NAS 层密钥","了解 5G 相比 4G 的安全增强"],"keywords":"5G-AKA, EAP-AKA', SUCI 隐私保护, SEAF, 密钥派生, 用户面完整性保护, SEPP（漫游安全）","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 33.501","description":"§6.1 鉴权；§6.2 密钥层级","url":"https://www.3gpp.org/ftp/Specs/archive/33_series/33.501/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"5G 安全","item":"https://learn.promptso.top/5g/s4-security.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s4-security.html#quiz","mainEntity":[{"@type":"Question","name":"5G 相比 4G 在安全上主要增强了哪些？","acceptedAnswer":{"@type":"Answer","text":"主要有：SUCI 加密永久身份；归属网络参与鉴权确认（拜访网络无法伪造鉴权结果）；支持用户面完整性保护；统一鉴权框架支持非 3GPP 接入；漫游间通过 SEPP 保护信令。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/33_series/33.501/" target="_blank" rel="noopener"><code>TS 33.501</code></a> §6.1 鉴权；§6.2 密钥层级</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>5G 相比 4G 在安全上主要增强了哪些？</summary><p>主要有：SUCI 加密永久身份；归属网络参与鉴权确认（拜访网络无法伪造鉴权结果）；支持用户面完整性保护；统一鉴权框架支持非 3GPP 接入；漫游间通过 SEPP 保护信令。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-5g.html#supi-suci">SUPI、SUCI、5G-GUTI 有什么区别？</a></li><li><a href="../interview-5g.html#5gaka">5G-AKA 和 4G 的 EPS-AKA 相比，加强了什么？</a></li></ul>
       <h2>实操任务</h2><p>在注册抓包中找到 Authentication Request 中的 RAND 和 AUTN，以及 Security Mode Command 中选定的加密和完整性算法。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s4-slicing.html">← 上一模块<br><span>4.5 网络切片</span></a><a class="guide-next" href="s5-e2e.html">下一模块 →<br><span>5.1 从开机到上网：端到端全流程</span></a></nav>

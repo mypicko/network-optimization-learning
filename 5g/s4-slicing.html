@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s4-slicing.html#resource","name":"网络切片","description":"5G 移动通信「网络切片」：理解切片的标识 S-NSSAI（SST + SD）；理解 Requested / Allowed / Configured NSSAI 的区别；理解切片选择过程以及无线侧、核心网侧如何保障切片","url":"https://learn.promptso.top/5g/s4-slicing.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 4：5G 核心网（5GC）","timeRequired":"PT3H","teaches":["理解切片的标识 S-NSSAI（SST + SD）","理解 Requested / Allowed / Configured NSSAI 的区别","理解切片选择过程以及无线侧、核心网侧如何保障切片"],"keywords":"S-NSSAI = SST（8 位）+ SD（24 位，可选）, SST 1 eMBB / 2 URLLC / 3 MIoT, NSSAI, NSSF, 切片隔离, 无线资源预留","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 23.501","description":"§5.15 网络切片","url":"https://www.3gpp.org/ftp/Specs/archive/23_series/23.501/"},{"@type":"CreativeWork","name":"3GPP TS 28.530","description":"切片管理","url":"https://www.3gpp.org/ftp/Specs/archive/28_series/28.530/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"网络切片","item":"https://learn.promptso.top/5g/s4-slicing.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s4-slicing.html#quiz","mainEntity":[{"@type":"Question","name":"切片只是核心网的事吗？","acceptedAnswer":{"@type":"Answer","text":"不是。端到端切片涉及无线（资源预留、调度优先级）、传输（如 FlexE / VPN 隔离）和核心网（专用 SMF/UPF 等）。只在核心网切而无线和传输不配合，无法保证切片的 SLA。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/23_series/23.501/" target="_blank" rel="noopener"><code>TS 23.501</code></a> §5.15 网络切片</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/28_series/28.530/" target="_blank" rel="noopener"><code>TS 28.530</code></a> 切片管理</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>切片只是核心网的事吗？</summary><p>不是。端到端切片涉及无线（资源预留、调度优先级）、传输（如 FlexE / VPN 隔离）和核心网（专用 SMF/UPF 等）。只在核心网切而无线和传输不配合，无法保证切片的 SLA。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-5g.html#slicing">网络切片怎么标识？终端是怎么接入到某个切片的？</a></li></ul>
       <h2>实操任务</h2><p>调研一个国内行业专网案例（如电力、港口、矿山），分析它用的是哪种切片或专网方案。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s4-qos.html">← 上一模块<br><span>4.4 5G QoS 模型</span></a><a class="guide-next" href="s4-security.html">下一模块 →<br><span>4.6 5G 安全</span></a></nav>

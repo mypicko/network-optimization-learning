@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s6-coverage.html#resource","name":"覆盖与干扰优化","description":"5G 移动通信「覆盖与干扰优化」：理解上下行覆盖不平衡问题与上行覆盖增强手段；掌握重叠覆盖、越区覆盖、弱覆盖的识别与处理；了解 TDD 远端干扰和大气波导干扰","url":"https://learn.promptso.top/5g/s6-coverage.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 7：测试与优化","timeRequired":"PT5H","teaches":["理解上下行覆盖不平衡问题与上行覆盖增强手段","掌握重叠覆盖、越区覆盖、弱覆盖的识别与处理","了解 TDD 远端干扰和大气波导干扰"],"keywords":"链路预算, 上行覆盖受限, 重叠覆盖, 越区覆盖, 天线下倾角 / 方位角, 大气波导干扰, 远端干扰, 上行底噪","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 38.104","description":"基站射频指标","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.104/"},{"@type":"CreativeWork","name":"3GPP TS 38.101-1","description":"终端射频指标（FR1）","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.101-1/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"覆盖与干扰优化","item":"https://learn.promptso.top/5g/s6-coverage.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s6-coverage.html#quiz","mainEntity":[{"@type":"Question","name":"为什么 5G 中高频段往往是上行覆盖受限？","acceptedAnswer":{"@type":"Answer","text":"终端发射功率远小于基站（通常 23–26 dBm 对比基站数百瓦），且 3.5 GHz 等中频段路径损耗大；TDD 上行时隙占比又少。因此常用上下行解耦（SUL）、载波聚合到低频、DFT-s-OFDM 等方式增强上行。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.104/" target="_blank" rel="noopener"><code>TS 38.104</code></a> 基站射频指标</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.101-1/" target="_blank" rel="noopener"><code>TS 38.101-1</code></a> 终端射频指标（FR1）</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>为什么 5G 中高频段往往是上行覆盖受限？</summary><p>终端发射功率远小于基站（通常 23–26 dBm 对比基站数百瓦），且 3.5 GHz 等中频段路径损耗大；TDD 上行时隙占比又少。因此常用上下行解耦（SUL）、载波聚合到低频、DFT-s-OFDM 等方式增强上行。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-opt.html#downtilt">下倾角怎么估算？机械下倾和电子下倾有什么区别？</a></li><li><a href="../interview-opt.html#weak-coverage">发现一段路弱覆盖，怎么处理？</a></li><li><a href="../interview-opt.html#overshoot">越区覆盖怎么发现？有什么危害？</a></li><li><a href="../interview-opt.html#rsrp-good-sinr-bad">RSRP 很好，SINR 却很差，可能是什么原因？</a></li><li><a href="../interview-opt.html#interference">小区上行底噪抬升，怎么排查干扰？</a></li><li><a href="../interview-opt.html#atmospheric-duct">什么是大气波导干扰？有什么特点？</a></li></ul>
       <h2>实操任务</h2><p>选一段路测数据，用 RSRP 和 SINR 画出覆盖分布图，找出重叠覆盖区域并提出天线调整建议。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s7-opt-flow.html">← 上一模块<br><span>7.3 优化流程：工程、日常与专项优化</span></a><a class="guide-next" href="s7-mobility-opt.html">下一模块 →<br><span>7.5 切换与掉线优化</span></a></nav>

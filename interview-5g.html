@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5G 面试题 30 道（附答案和追问） · 通途</title>
+  <meta name="description" content="5G 面试题 30 道，覆盖 NR 空口、接入网、核心网和语音业务，附答案。例如：5G 空口和 4G 相比，主要变了什么？5G 为什么要支持多种子载波间隔？SSB 由哪几部分组成？占多少时频资源？">
+  <link rel="canonical" href="https://learn.promptso.top/interview-5g.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script src="assets/theme.js?v=af7d24e7"></script>
+  <link rel="stylesheet" href="assets/style.css?v=05bb5e86">
+  <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","@id":"https://learn.promptso.top/interview-5g.html#faq","name":"5G 面试题","url":"https://learn.promptso.top/interview-5g.html","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"mainEntity":[{"@type":"Question","name":"5G 空口和 4G 相比，主要变了什么？","url":"https://learn.promptso.top/interview-5g.html#nr-vs-lte","acceptedAnswer":{"@type":"Answer","text":"可以从四点回答：带宽更大（FR1 单载波最大 100 MHz，LTE 是 20 MHz）；参数集灵活（子载波间隔从固定 15 kHz 变成 15 / 30 / 60 / 120 kHz 等多种）；天线更多（Massive MIMO 加波束赋形，公共信道也按波束扫描发送）；参考信号按需发送（取消了始终发送的 CRS）。\n波形仍然是 OFDM，这一点没有变。上行除了 DFT-s-OFDM，还支持 CP-OFDM。"}},{"@type":"Question","name":"5G 为什么要支持多种子载波间隔？","url":"https://learn.promptso.top/interview-5g.html#why-scs","acceptedAnswer":{"@type":"Answer","text":"因为要兼顾不同频段和不同时延要求。子载波间隔越大，符号和时隙越短，时延越低，抗频偏和相位噪声的能力也越强，适合高频；间隔越小，循环前缀越长，能承受更大的多径时延，适合低频广覆盖。\n常见用法：700 MHz 用 15 kHz，2.6 / 3.5 GHz 用 30 kHz，毫米波用 120 kHz。"}},{"@type":"Question","name":"SSB 由哪几部分组成？占多少时频资源？","url":"https://learn.promptso.top/interview-5g.html#ssb","acceptedAnswer":{"@type":"Answer","text":"SSB 由 PSS、SSS 和 PBCH（含 PBCH 的 DMRS）组成，时域占 4 个 OFDM 符号，频域占 20 个 RB，也就是 240 个子载波。\n一个半帧（5 ms）内可以发多个 SSB，每个对应一个波束方向。最大个数和频段有关：3 GHz 以下一般是 4 个，FR1 更高频段是 8 个，FR2 是 64 个。"}},{"@type":"Question","name":"说一下 5G 终端的小区搜索过程。","url":"https://learn.promptso.top/interview-5g.html#cell-search","acceptedAnswer":{"@type":"Answer","text":"1）按同步栅格搜索，检测 PSS，得到 N_ID2（3 种取值）和符号同步；2）检测 SSS，得到 N_ID1（336 种取值），算出 PCI = 3 × N_ID1 + N_ID2，共 1008 个；3）解 PBCH 得到 MIB，并确定 SSB 索引和帧定时；4）按 MIB 的指示找到 CORESET 0 和搜索空间 0，解调度信息后读取 SIB1，得到小区选择、接入等参数。"}},{"@type":"Question","name":"5G 取消了 CRS，原来 CRS 的功能由谁来做？","url":"https://learn.promptso.top/interview-5g.html#no-crs","acceptedAnswer":{"@type":"Answer","text":"拆给了几个专用信号：移动性测量由 SSB 或 CSI-RS 完成；信道状态测量由 CSI-RS 完成；数据解调用各信道自己的 DMRS；时频跟踪用 TRS（一种特殊配置的 CSI-RS）；高频的相位噪声补偿用 PTRS。\n好处是没有业务时基站几乎不用发信号，既节能又减少邻区干扰，参考信号还能跟着波束一起赋形。"}},{"@type":"Question","name":"BWP 有哪几种？什么情况下会切换？","url":"https://learn.promptso.top/interview-5g.html#bwp-types","acceptedAnswer":{"@type":"Answer","text":"初始 BWP 用于空闲态接入；专用 BWP 由 RRC 给连接态终端配置，上下行各最多 4 个，同一时刻上下行各只激活 1 个；其中可以指定一个默认 BWP，空闲一段时间后退回到它，用来省电。\n切换方式有四种：DCI 指示、RRC 重配置、bwp-InactivityTimer 超时退回默认 BWP，以及随机接入时当前 BWP 没有 PRACH 资源而回到初始 BWP。"}},{"@type":"Question","name":"K0、K1、K2 分别是什么？","url":"https://learn.promptso.top/interview-5g.html#k0k1k2","acceptedAnswer":{"@type":"Answer","text":"都是以时隙为单位的调度时序：K0 是下行调度 DCI 到 PDSCH 的间隔；K1 是 PDSCH 到 HARQ-ACK 反馈的间隔；K2 是上行调度 DCI 到 PUSCH 的间隔。\nLTE 里这些间隔基本固定，NR 改成由基站灵活指示，所以能支持自包含时隙和低时延业务。"}},{"@type":"Question","name":"5G 为什么数据信道用 LDPC、控制信道用 Polar？","url":"https://learn.promptso.top/interview-5g.html#ldpc-polar","acceptedAnswer":{"@type":"Answer","text":"数据信道的块大、速率高，LDPC 可以并行译码，吞吐量高、时延低，大码块性能好。控制信道的块很小，更看重可靠性，Polar 在短码长、低码率时性能好。\n补充一句会更完整：极短的控制信息（不超过 11 比特的 UCI）用的是重复码、单纯形码或 Reed-Muller 码，不是 Polar。"}},{"@type":"Question","name":"波束管理包括哪些过程？","url":"https://learn.promptso.top/interview-5g.html#beam-mgmt","acceptedAnswer":{"@type":"Answer","text":"下行一般分三步：P1 是收发两端都扫描，用 SSB 找到粗波束；P2 固定终端的接收波束，基站用 CSI-RS 扫更窄的发送波束；P3 固定基站的发送波束，终端扫描自己的接收波束。\n建立之后还有波束测量上报、波束指示（通过 TCI 状态告诉终端用哪个波束接收），以及波束失败恢复：终端检测到波束失败后，选一个新的候选波束，发起随机接入来恢复，避免直接掉到无线链路失败。"}},{"@type":"Question","name":"下行波束赋形的权值怎么来？SRS 权值和 PMI 权值有什么区别？","url":"https://learn.promptso.top/interview-5g.html#srs-pmi","acceptedAnswer":{"@type":"Answer","text":"SRS 权值：终端发 SRS，基站测上行信道，利用 TDD 的上下行互易性算出下行权值，精度高，但受终端发射功率限制，小区边缘 SRS 质量差。PMI 权值：终端测 CSI-RS，从码本里选一个 PMI 上报，精度受码本限制，但在远点更稳定，FDD 也能用。\n实际网络通常按信号质量自适应：近点用 SRS，远点用 PMI。"}},{"@type":"Question","name":"2.5 ms 双周期和 5 ms 单周期的帧结构有什么区别？","url":"https://learn.promptso.top/interview-5g.html#tdd-pattern","acceptedAnswer":{"@type":"Answer","text":"以 30 kHz 子载波间隔为例，1 个时隙 0.5 ms。2.5 ms 双周期是 DDDSU + DDSUU，5 ms 内有 5 个下行、2 个特殊、3 个上行时隙，上行机会多、时延低，常见于 3.5 GHz。5 ms 单周期是 DDDDDDDSUU，下行占比更高，并且便于和同频段 TD-LTE 的 3:1 配比对齐，常见于 2.6 GHz。\n同一区域的同频（以及相邻频率）TDD 网络必须帧结构一致、时间同步，否则会产生上下行交叉时隙干扰。"}},{"@type":"Question","name":"100 MHz 带宽、4 流、256QAM，下行峰值速率大约是多少？怎么算？","url":"https://learn.promptso.top/interview-5g.html#peak-rate","acceptedAnswer":{"@type":"Answer","text":"30 kHz 子载波间隔时有 273 个 RB。每时隙的资源单元数是 273 × 12 × 14 = 45864，乘以 4 流、每符号 8 比特、最高码率 948/1024，再扣掉约 14% 的开销，每个全下行时隙约 1.17 Mbit。1 秒有 2000 个时隙，全下行约 2.34 Gbps。\n再乘以下行占比。2.5 ms 双周期、特殊时隙 10:2:2 时，下行符号约占 64%，所以峰值约 1.5 Gbps。面试时把公式和每一项的含义说清楚，比报一个数字更重要。"}},{"@type":"Question","name":"5G 用户面比 4G 多了哪一层？起什么作用？","url":"https://learn.promptso.top/interview-5g.html#sdap","acceptedAnswer":{"@type":"Answer","text":"多了 SDAP 层，在 PDCP 之上。它负责把 QoS Flow 映射到数据无线承载（DRB），并在数据包上标记 QFI。\n原因是 5G 的 QoS 粒度从承载变成了 QoS Flow：核心网按 Flow 区分业务，基站自己决定几个 Flow 合用一个 DRB，需要有一层来做映射。"}},{"@type":"Question","name":"RRC_INACTIVE 态是什么？解决了什么问题？","url":"https://learn.promptso.top/interview-5g.html#rrc-inactive","acceptedAnswer":{"@type":"Answer","text":"它是介于空闲态和连接态之间的状态。终端和基站都保留上下文，核心网看到终端仍处于连接管理的连接态（CM-CONNECTED），但空口连接已经挂起，终端可以像空闲态一样移动和省电。\n它解决的是小包业务频繁建立、释放连接带来的信令开销和时延：恢复时只需 RRC Resume，不用重新走完整的建立和安全激活。"}},{"@type":"Question","name":"四步随机接入和两步随机接入有什么区别？","url":"https://learn.promptso.top/interview-5g.html#ra-2step","acceptedAnswer":{"@type":"Answer","text":"四步是：Msg1 发前导，Msg2 回随机接入响应（含定时提前和上行授权），Msg3 发 RRC 请求等内容，Msg4 完成竞争解决。\nR16 引入的两步接入把 Msg1 和 Msg3 合成 MsgA，把 Msg2 和 Msg4 合成 MsgB，少一次往返，时延更低。代价是 MsgA 的 PUSCH 在没有准确定时的情况下就要发送，所以更适合小区半径小、信号好的场景；失败时可以回退到四步。"}},{"@type":"Question","name":"NSA 的 Option 3、3a、3x 有什么区别？为什么常用 3x？","url":"https://learn.promptso.top/interview-5g.html#option3x","acceptedAnswer":{"@type":"Answer","text":"三者控制面锚点都在 4G，核心网都是 EPC，区别在用户面从哪里分流：Option 3 从 eNB 分流，要求老的 4G 基站处理 5G 的大流量；3a 由核心网分流到两个基站，只能按承载分，不能动态调整；3x 从 gNB 分流，流量先到 5G 基站，再按需要分一部分给 4G。\n3x 避免了改造 4G 基站，又能按空口质量动态分流，所以成为主流。"}},{"@type":"Question","name":"CU 和 DU 怎么划分？为什么要分开？","url":"https://learn.promptso.top/interview-5g.html#cu-du","acceptedAnswer":{"@type":"Answer","text":"以 PDCP 和 RLC 之间为界：CU 包含 RRC、SDAP、PDCP，处理实时性要求低的功能；DU 包含 RLC、MAC 和高层物理层，处理实时性要求高的功能。两者之间是 F1 接口。CU 还可以再分成控制面 CU-CP 和用户面 CU-UP，之间是 E1 接口。\n分开的好处是 CU 可以集中部署和云化，同一个 CU 下的 DU 间切换不用经过核心网，用户面也可以按业务下沉。是否真正分开部署，由运营商按传输条件和成本决定。"}},{"@type":"Question","name":"Xn 切换和 N2 切换有什么区别？","url":"https://learn.promptso.top/interview-5g.html#xn-n2","acceptedAnswer":{"@type":"Answer","text":"Xn 切换在两个 gNB 之间直接交互切换准备信息，执行完成后再通知 AMF 切换用户面路径，时延低、信令少，前提是两站有 Xn 接口，并且由同一个 AMF 服务。N2 切换由 AMF 中转全部准备信令，在没有 Xn 接口或需要更换 AMF 时使用，流程更长。\n两种切换在空口上对终端是一样的：都是收到带同步重配置的 RRCReconfiguration，到目标小区做随机接入，再回 RRCReconfigurationComplete。"}},{"@type":"Question","name":"AMF、SMF、UPF 分别做什么？对应 4G 的哪些网元？","url":"https://learn.promptso.top/interview-5g.html#amf-smf-upf","acceptedAnswer":{"@type":"Answer","text":"AMF 管接入和移动性：注册、寻呼、NAS 信令终结，大致对应 MME 的移动性部分。SMF 管会话：PDU 会话的建立修改、IP 地址分配、选择和控制 UPF，对应 MME 的会话部分加上 SGW-C、PGW-C。UPF 负责用户数据的转发、QoS 执行和流量统计，对应 SGW-U 加 PGW-U。"}},{"@type":"Question","name":"什么是服务化架构？有什么好处？","url":"https://learn.promptso.top/interview-5g.html#sba","acceptedAnswer":{"@type":"Answer","text":"控制面网元把自己的能力做成服务，通过统一的接口（HTTP/2 + JSON）供其他网元调用，由 NRF 负责服务的注册和发现，不再为每两个网元单独定义点对点接口。\n好处是新增网元或功能时不用改动其他接口，便于云化部署、弹性扩缩和快速上线。注意用户面以及和基站、终端之间的 N1、N2、N3、N4 仍然是传统的参考点接口。"}},{"@type":"Question","name":"简述 5G 初始注册流程。","url":"https://learn.promptso.top/interview-5g.html#registration","acceptedAnswer":{"@type":"Answer","text":"1）终端建立 RRC 连接，在 RRCSetupComplete 里带上 Registration Request；2）gNB 选择 AMF，把请求转过去；3）AMF 需要时向终端要身份（SUCI），再通过 AUSF / UDM 完成双向鉴权；4）NAS 安全模式过程，启动 NAS 加密和完整性保护；5）AMF 向 UDM 登记并取签约数据，和 PCF 建立策略关联；6）AMF 下发 Registration Accept，带 5G-GUTI、跟踪区列表和允许的切片；7）终端回 Registration Complete。"}},{"@type":"Question","name":"PDU 会话建立的关键步骤有哪些？","url":"https://learn.promptso.top/interview-5g.html#pdu-session","acceptedAnswer":{"@type":"Answer","text":"终端发 PDU Session Establishment Request，带 DNN、S-NSSAI 和会话类型；AMF 据此选择 SMF；SMF 查签约、向 PCF 取策略、选择 UPF，并通过 N4 下发转发规则；SMF 经 AMF 通过 N2 把 QoS 参数和 UPF 隧道信息给 gNB，把接受消息给终端；gNB 配置 DRB，并把自己的下行隧道信息回给 SMF，SMF 再更新 UPF。至此上下行用户面都打通。"}},{"@type":"Question","name":"5G 的 QoS Flow 和 4G 的 EPS 承载有什么不同？","url":"https://learn.promptso.top/interview-5g.html#qos-flow","acceptedAnswer":{"@type":"Answer","text":"4G 的 QoS 粒度是承载，每个承载对应独立的核心网隧道和无线承载，新建一个 QoS 等级就要走一遍承载建立。5G 的粒度是 QoS Flow，用 QFI 标识，一个 PDU 会话只需一条 N3 隧道，里面可以有多个 Flow，由基站决定怎么映射到 DRB。\n所以 5G 的 QoS 更细、信令更少，还支持反射 QoS：终端根据下行包自动推出上行规则，不用网络逐条下发。"}},{"@type":"Question","name":"SUPI、SUCI、5G-GUTI 有什么区别？","url":"https://learn.promptso.top/interview-5g.html#supi-suci","acceptedAnswer":{"@type":"Answer","text":"SUPI 是用户的永久标识，通常就是 IMSI 格式，不会在空口明文传送。SUCI 是用归属网络公钥把 SUPI 加密后的临时结果，每次生成都不同。5G-GUTI 是 AMF 分配的临时标识，平时优先使用它。\n这解决了 4G 的一个老问题：在没有可用临时标识时，4G 终端会明文上报 IMSI，容易被伪基站收集。"}},{"@type":"Question","name":"网络切片怎么标识？终端是怎么接入到某个切片的？","url":"https://learn.promptso.top/interview-5g.html#slicing","acceptedAnswer":{"@type":"Answer","text":"用 S-NSSAI 标识，由 SST（切片类型，如 1 = eMBB、2 = URLLC、3 = MIoT 海量物联网）和可选的 SD（区分同类型的不同切片）组成。\n终端注册时带上请求的 NSSAI，网络结合签约返回允许的 NSSAI（一个终端最多同时使用 8 个），必要时为终端换到支持该切片的 AMF。建立 PDU 会话时，再由终端的 URSP 规则决定某个应用使用哪个切片和 DNN。"}},{"@type":"Question","name":"5G-AKA 和 4G 的 EPS-AKA 相比，加强了什么？","url":"https://learn.promptso.top/interview-5g.html#5gaka","acceptedAnswer":{"@type":"Answer","text":"核心是加强归属网络的控制：EPS-AKA 由拜访地的 MME 比较 RES 就算鉴权成功；5G-AKA 中终端返回的 RES* 先由拜访地的 SEAF 校验，再送回归属地的 AUSF 确认，归属网络能知道用户是否真的在那里，减少漫游欺诈。\n另外 5G 还统一支持 EAP-AKA′，可以用于非 3GPP 接入；并且用 SUCI 保护了用户永久标识，用户面也新增了完整性保护。"}},{"@type":"Question","name":"SSC 模式 1、2、3 分别是什么？","url":"https://learn.promptso.top/interview-5g.html#ssc-mode","acceptedAnswer":{"@type":"Answer","text":"说的是终端移动时会话连续性怎么保证。模式 1：会话锚点 UPF 不变，IP 地址不变，适合语音等业务。模式 2：先释放旧会话，再建新会话，IP 会变，中间有中断。模式 3：先建新会话，再释放旧会话，IP 会变，但过渡期间业务不中断，适合边缘计算场景。"}},{"@type":"Question","name":"N26 接口是做什么的？没有它会怎样？","url":"https://learn.promptso.top/interview-5g.html#n26","acceptedAnswer":{"@type":"Answer","text":"N26 是 AMF 和 MME 之间的接口，用来在 4G、5G 互操作时传递终端的移动性和会话上下文，能支持连接态切换，业务中断短。\n没有 N26 时，终端要在对方网络重新注册或附着，由归属网络的合设网元（SMF + PGW-C）保持 IP 地址，但过程更长、中断更明显，会直接影响 EPS Fallback 的时延。"}},{"@type":"Question","name":"VoNR 和 EPS Fallback 有什么区别？","url":"https://learn.promptso.top/interview-5g.html#vonr-epsfb","acceptedAnswer":{"@type":"Answer","text":"两者都用 IMS。VoNR 的语音直接在 5G 上承载（5QI 1），通话时数据业务仍能享受 5G 速率。EPS Fallback 是在 5G 上发起呼叫，要建语音专用 QoS Flow 时，gNB 拒绝并触发终端通过切换或重定向回落到 4G，用 VoLTE 完成通话，所以接续时延更长，通话期间数据也在 4G。\nEPS Fallback 是 5G 覆盖或 VoNR 还不完善时的过渡方案。"}},{"@type":"Question","name":"一部 5G SA 手机从开机到能上网，经历了什么？","url":"https://learn.promptso.top/interview-5g.html#power-on","acceptedAnswer":{"@type":"Answer","text":"这题考的是能不能把知识串起来，按五段讲即可：1）选网和小区搜索：选 PLMN，搜 SSB，读 MIB 和 SIB1，驻留小区；2）随机接入和 RRC 连接建立；3）注册：鉴权、安全激活、拿到 5G-GUTI；4）PDU 会话建立：分配 IP，打通 gNB 到 UPF 的隧道；5）数据传输：基站按信道质量调度，没有数据后释放到空闲态或 INACTIVE 态。\n讲完后可以主动补一句每一段失败时看哪条信令，会很加分。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"面试题","item":"https://learn.promptso.top/interview.html"},{"@type":"ListItem","position":3,"name":"5G 面试题","item":"https://learn.promptso.top/interview-5g.html"}]}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img class="brand-logo" src="favicon.svg" alt="" width="24" height="24">通途</a>
+      <span class="tagline">通信人的系统学习路线</span>
+      <nav class="site-nav"><a href="quickstart.html?t=5g">快速入门</a><a href="glossary.html">术语表</a><a href="tools.html">工具箱</a><a href="cases.html">案例库</a><a href="interview.html">面试题</a><a href="exam.html">模拟考试</a><a href="notes.html">我的笔记</a></nav>
+      <form class="site-search" role="search" action="search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
+    </div>
+  </header>
+
+  <main class="wrap guide">
+    <nav class="crumbs" aria-label="位置"><a href="index.html">首页</a> › <a href="interview.html">面试题</a> › 5G</nav>
+    <section class="hero">
+      <h1>5G 面试题（30 道，附答案）</h1>
+      <p>覆盖 NR 空口、接入网、核心网和语音业务。先自己说一遍，再点开题目对答案；答案按面试时能直接说出口的方式写，想深入了解就打开对应的讲解。</p>
+      <p class="meta">题目为本站原创整理，不是任何企业的真题。规范细节以 3GPP 官方文本为准。</p>
+    </section>
+    <nav class="chips iv-tabs" aria-label="面试题分类"><a class="chip on" href="interview-5g.html" aria-current="page">5G</a><a class="chip" href="interview-lte.html">4G LTE</a><a class="chip" href="interview-ims.html">VoLTE / IMS</a><a class="chip" href="interview-opt.html">网优</a></nav>
+    <p class="iv-tools"><button type="button" class="btn btn-ghost" id="iv-toggle" hidden>展开全部答案</button></p>
+    <section>
+      <h2>NR 空口</h2>
+        <details class="quiz iv-item" id="nr-vs-lte">
+          <summary><span class="sec-no">1.</span> 5G 空口和 4G 相比，主要变了什么？ <span class="badge">基础</span></summary>
+          <p>可以从四点回答：<strong>带宽更大</strong>（FR1 单载波最大 100 MHz，LTE 是 20 MHz）；<strong>参数集灵活</strong>（子载波间隔从固定 15 kHz 变成 15 / 30 / 60 / 120 kHz 等多种）；<strong>天线更多</strong>（Massive MIMO 加波束赋形，公共信道也按波束扫描发送）；<strong>参考信号按需发送</strong>（取消了始终发送的 CRS）。</p><p>波形仍然是 OFDM，这一点没有变。上行除了 DFT-s-OFDM，还支持 CP-OFDM。</p><div class="iv-follow"><p><strong>追问：带宽大了 5 倍，为什么峰值速率不止 5 倍？</strong></p><p>带宽利用率也提高了（100 MHz、30 kHz 时 273 个 RB，约占 98%，LTE 约 90%），再加上更多流数、更高阶调制和更少的公共开销。</p></div>
+          <p class="meta">详细讲解：<a href="5g/s2-numerology.html">参数集、帧结构与 BWP</a></p>
+        </details>
+        <details class="quiz iv-item" id="why-scs">
+          <summary><span class="sec-no">2.</span> 5G 为什么要支持多种子载波间隔？ <span class="badge">基础</span></summary>
+          <p>因为要兼顾不同频段和不同时延要求。子载波间隔越大，符号和时隙越短，时延越低，抗频偏和相位噪声的能力也越强，适合高频；间隔越小，循环前缀越长，能承受更大的多径时延，适合低频广覆盖。</p><p>常见用法：700 MHz 用 15 kHz，2.6 / 3.5 GHz 用 30 kHz，毫米波用 120 kHz。</p>
+          <p class="meta">详细讲解：<a href="5g/s2-numerology.html">参数集、帧结构与 BWP</a></p>
+        </details>
+        <details class="quiz iv-item" id="ssb">
+          <summary><span class="sec-no">3.</span> SSB 由哪几部分组成？占多少时频资源？ <span class="badge">基础</span></summary>
+          <p>SSB 由 <strong>PSS、SSS 和 PBCH</strong>（含 PBCH 的 DMRS）组成，时域占 4 个 OFDM 符号，频域占 20 个 RB，也就是 240 个子载波。</p><p>一个半帧（5 ms）内可以发多个 SSB，每个对应一个波束方向。最大个数和频段有关：3 GHz 以下一般是 4 个，FR1 更高频段是 8 个，FR2 是 64 个。</p><div class="iv-follow"><p><strong>追问：SSB 一定在载波中心吗？</strong></p><p>不一定。LTE 的同步信号固定在载波中心，NR 的 SSB 位置由同步栅格决定，可以不在中心，这样终端搜网的频点更少，载波配置也更灵活。</p></div>
+          <p class="meta">详细讲解：<a href="5g/s2-ssb.html">SSB 与小区搜索</a></p>
+        </details>
+        <details class="quiz iv-item" id="cell-search">
+          <summary><span class="sec-no">4.</span> 说一下 5G 终端的小区搜索过程。 <span class="badge">进阶</span></summary>
+          <p>1）按同步栅格搜索，检测 <strong>PSS</strong>，得到 N_ID2（3 种取值）和符号同步；2）检测 <strong>SSS</strong>，得到 N_ID1（336 种取值），算出 PCI = 3 × N_ID1 + N_ID2，共 1008 个；3）解 <strong>PBCH</strong> 得到 MIB，并确定 SSB 索引和帧定时；4）按 MIB 的指示找到 CORESET 0 和搜索空间 0，解调度信息后读取 <strong>SIB1</strong>，得到小区选择、接入等参数。</p><div class="iv-follow"><p><strong>追问：如果 MIB 能解出来，但读不到 SIB1，可能是什么原因？</strong></p><p>常见有三类：该 SSB 没有关联 SIB1（例如 NSA 的辅小区不一定广播 SIB1）；CORESET 0 所在资源受干扰或 PDCCH 覆盖不足；小区参数配置错误。</p></div>
+          <p class="meta">详细讲解：<a href="5g/s2-ssb.html">SSB 与小区搜索</a></p>
+        </details>
+        <details class="quiz iv-item" id="no-crs">
+          <summary><span class="sec-no">5.</span> 5G 取消了 CRS，原来 CRS 的功能由谁来做？ <span class="badge">进阶</span></summary>
+          <p>拆给了几个专用信号：移动性测量由 <strong>SSB</strong> 或 CSI-RS 完成；信道状态测量由 <strong>CSI-RS</strong> 完成；数据解调用各信道自己的 <strong>DMRS</strong>；时频跟踪用 <strong>TRS</strong>（一种特殊配置的 CSI-RS）；高频的相位噪声补偿用 <strong>PTRS</strong>。</p><p>好处是没有业务时基站几乎不用发信号，既节能又减少邻区干扰，参考信号还能跟着波束一起赋形。</p>
+          <p class="meta">详细讲解：<a href="5g/s2-channels.html">物理信道与参考信号</a></p>
+        </details>
+        <details class="quiz iv-item" id="bwp-types">
+          <summary><span class="sec-no">6.</span> BWP 有哪几种？什么情况下会切换？ <span class="badge">进阶</span></summary>
+          <p><strong>初始 BWP</strong> 用于空闲态接入；<strong>专用 BWP</strong> 由 RRC 给连接态终端配置，上下行各最多 4 个，同一时刻上下行各只激活 1 个；其中可以指定一个<strong>默认 BWP</strong>，空闲一段时间后退回到它，用来省电。</p><p>切换方式有四种：DCI 指示、RRC 重配置、bwp-InactivityTimer 超时退回默认 BWP，以及随机接入时当前 BWP 没有 PRACH 资源而回到初始 BWP。</p>
+          <p class="meta">详细讲解：<a href="5g/s2-numerology.html">参数集、帧结构与 BWP</a></p>
+        </details>
+        <details class="quiz iv-item" id="k0k1k2">
+          <summary><span class="sec-no">7.</span> K0、K1、K2 分别是什么？ <span class="badge">进阶</span></summary>
+          <p>都是以时隙为单位的调度时序：<strong>K0</strong> 是下行调度 DCI 到 PDSCH 的间隔；<strong>K1</strong> 是 PDSCH 到 HARQ-ACK 反馈的间隔；<strong>K2</strong> 是上行调度 DCI 到 PUSCH 的间隔。</p><p>LTE 里这些间隔基本固定，NR 改成由基站灵活指示，所以能支持自包含时隙和低时延业务。</p>
+          <p class="meta">详细讲解：<a href="5g/s2-channels.html">物理信道与参考信号</a></p>
+        </details>
+        <details class="quiz iv-item" id="ldpc-polar">
+          <summary><span class="sec-no">8.</span> 5G 为什么数据信道用 LDPC、控制信道用 Polar？ <span class="badge">进阶</span></summary>
+          <p>数据信道的块大、速率高，<strong>LDPC</strong> 可以并行译码，吞吐量高、时延低，大码块性能好。控制信道的块很小，更看重可靠性，<strong>Polar</strong> 在短码长、低码率时性能好。</p><p>补充一句会更完整：极短的控制信息（不超过 11 比特的 UCI）用的是重复码、单纯形码或 Reed-Muller 码，不是 Polar。</p>
+          <p class="meta">详细讲解：<a href="5g/s2-coding.html">信道编码与 HARQ</a></p>
+        </details>
+        <details class="quiz iv-item" id="beam-mgmt">
+          <summary><span class="sec-no">9.</span> 波束管理包括哪些过程？ <span class="badge">深入</span></summary>
+          <p>下行一般分三步：<strong>P1</strong> 是收发两端都扫描，用 SSB 找到粗波束；<strong>P2</strong> 固定终端的接收波束，基站用 CSI-RS 扫更窄的发送波束；<strong>P3</strong> 固定基站的发送波束，终端扫描自己的接收波束。</p><p>建立之后还有波束测量上报、波束指示（通过 TCI 状态告诉终端用哪个波束接收），以及<strong>波束失败恢复</strong>：终端检测到波束失败后，选一个新的候选波束，发起随机接入来恢复，避免直接掉到无线链路失败。</p>
+          <p class="meta">详细讲解：<a href="5g/s2-beam.html">Massive MIMO 与波束管理</a></p>
+        </details>
+        <details class="quiz iv-item" id="srs-pmi">
+          <summary><span class="sec-no">10.</span> 下行波束赋形的权值怎么来？SRS 权值和 PMI 权值有什么区别？ <span class="badge">深入</span></summary>
+          <p><strong>SRS 权值</strong>：终端发 SRS，基站测上行信道，利用 TDD 的上下行互易性算出下行权值，精度高，但受终端发射功率限制，小区边缘 SRS 质量差。<strong>PMI 权值</strong>：终端测 CSI-RS，从码本里选一个 PMI 上报，精度受码本限制，但在远点更稳定，FDD 也能用。</p><p>实际网络通常按信号质量自适应：近点用 SRS，远点用 PMI。</p><div class="iv-follow"><p><strong>追问：1T4R 是什么意思？</strong></p><p>终端一次只能从 1 根天线发 SRS，但有 4 根接收天线，所以要轮流在 4 根天线上各发一次，基站才能得到完整的下行信道。2T4R 一次发 2 根，轮发更快，权值更及时。</p></div>
+          <p class="meta">详细讲解：<a href="5g/s2-beam.html">Massive MIMO 与波束管理</a></p>
+        </details>
+        <details class="quiz iv-item" id="tdd-pattern">
+          <summary><span class="sec-no">11.</span> 2.5 ms 双周期和 5 ms 单周期的帧结构有什么区别？ <span class="badge">进阶</span></summary>
+          <p>以 30 kHz 子载波间隔为例，1 个时隙 0.5 ms。<strong>2.5 ms 双周期</strong>是 DDDSU + DDSUU，5 ms 内有 5 个下行、2 个特殊、3 个上行时隙，上行机会多、时延低，常见于 3.5 GHz。<strong>5 ms 单周期</strong>是 DDDDDDDSUU，下行占比更高，并且便于和同频段 TD-LTE 的 3:1 配比对齐，常见于 2.6 GHz。</p><p>同一区域的同频（以及相邻频率）TDD 网络必须帧结构一致、时间同步，否则会产生上下行交叉时隙干扰。</p>
+          <p class="meta">详细讲解：<a href="5g/s2-numerology.html">参数集、帧结构与 BWP</a></p>
+        </details>
+        <details class="quiz iv-item" id="peak-rate">
+          <summary><span class="sec-no">12.</span> 100 MHz 带宽、4 流、256QAM，下行峰值速率大约是多少？怎么算？ <span class="badge">深入</span></summary>
+          <p>30 kHz 子载波间隔时有 273 个 RB。每时隙的资源单元数是 273 × 12 × 14 = 45864，乘以 4 流、每符号 8 比特、最高码率 948/1024，再扣掉约 14% 的开销，每个全下行时隙约 1.17 Mbit。1 秒有 2000 个时隙，全下行约 <strong>2.34 Gbps</strong>。</p><p>再乘以下行占比。2.5 ms 双周期、特殊时隙 10:2:2 时，下行符号约占 64%，所以峰值约 <strong>1.5 Gbps</strong>。面试时把公式和每一项的含义说清楚，比报一个数字更重要。</p>
+          <p class="meta">详细讲解：<a href="5g/s7-access-rate.html">接入、速率与时延优化</a></p>
+        </details>
+    </section>
+    <section>
+      <h2>接入网与高层协议</h2>
+        <details class="quiz iv-item" id="sdap">
+          <summary><span class="sec-no">13.</span> 5G 用户面比 4G 多了哪一层？起什么作用？ <span class="badge">基础</span></summary>
+          <p>多了 <strong>SDAP</strong> 层，在 PDCP 之上。它负责把 QoS Flow 映射到数据无线承载（DRB），并在数据包上标记 QFI。</p><p>原因是 5G 的 QoS 粒度从承载变成了 QoS Flow：核心网按 Flow 区分业务，基站自己决定几个 Flow 合用一个 DRB，需要有一层来做映射。</p>
+          <p class="meta">详细讲解：<a href="5g/s3-stack.html">NR 协议栈</a></p>
+        </details>
+        <details class="quiz iv-item" id="rrc-inactive">
+          <summary><span class="sec-no">14.</span> RRC_INACTIVE 态是什么？解决了什么问题？ <span class="badge">进阶</span></summary>
+          <p>它是介于空闲态和连接态之间的状态。终端和基站都<strong>保留上下文</strong>，核心网看到终端仍处于连接管理的连接态（CM-CONNECTED），但空口连接已经挂起，终端可以像空闲态一样移动和省电。</p><p>它解决的是小包业务频繁建立、释放连接带来的信令开销和时延：恢复时只需 RRC Resume，不用重新走完整的建立和安全激活。</p><div class="iv-follow"><p><strong>追问：INACTIVE 态的终端由谁来寻呼？</strong></p><p>由接入网发起，在 RNA（RAN 通知区）范围内寻呼；而空闲态由 AMF 在跟踪区范围内寻呼。</p></div>
+          <p class="meta">详细讲解：<a href="5g/s3-rrc.html">RRC 状态与系统消息</a></p>
+        </details>
+        <details class="quiz iv-item" id="ra-2step">
+          <summary><span class="sec-no">15.</span> 四步随机接入和两步随机接入有什么区别？ <span class="badge">进阶</span></summary>
+          <p>四步是：Msg1 发前导，Msg2 回随机接入响应（含定时提前和上行授权），Msg3 发 RRC 请求等内容，Msg4 完成竞争解决。</p><p>R16 引入的两步接入把 Msg1 和 Msg3 合成 <strong>MsgA</strong>，把 Msg2 和 Msg4 合成 <strong>MsgB</strong>，少一次往返，时延更低。代价是 MsgA 的 PUSCH 在没有准确定时的情况下就要发送，所以更适合小区半径小、信号好的场景；失败时可以回退到四步。</p>
+          <p class="meta">详细讲解：<a href="5g/s3-access.html">随机接入与 RRC 连接建立</a></p>
+        </details>
+        <details class="quiz iv-item" id="option3x">
+          <summary><span class="sec-no">16.</span> NSA 的 Option 3、3a、3x 有什么区别？为什么常用 3x？ <span class="badge">进阶</span></summary>
+          <p>三者控制面锚点都在 4G，核心网都是 EPC，区别在<strong>用户面从哪里分流</strong>：Option 3 从 eNB 分流，要求老的 4G 基站处理 5G 的大流量；3a 由核心网分流到两个基站，只能按承载分，不能动态调整；3x 从 <strong>gNB</strong> 分流，流量先到 5G 基站，再按需要分一部分给 4G。</p><p>3x 避免了改造 4G 基站，又能按空口质量动态分流，所以成为主流。</p>
+          <p class="meta">详细讲解：<a href="5g/s1-deploy.html">部署方式：NSA 与 SA</a></p>
+        </details>
+        <details class="quiz iv-item" id="cu-du">
+          <summary><span class="sec-no">17.</span> CU 和 DU 怎么划分？为什么要分开？ <span class="badge">进阶</span></summary>
+          <p>以 PDCP 和 RLC 之间为界：<strong>CU</strong> 包含 RRC、SDAP、PDCP，处理实时性要求低的功能；<strong>DU</strong> 包含 RLC、MAC 和高层物理层，处理实时性要求高的功能。两者之间是 F1 接口。CU 还可以再分成控制面 CU-CP 和用户面 CU-UP，之间是 E1 接口。</p><p>分开的好处是 CU 可以集中部署和云化，同一个 CU 下的 DU 间切换不用经过核心网，用户面也可以按业务下沉。是否真正分开部署，由运营商按传输条件和成本决定。</p>
+          <p class="meta">详细讲解：<a href="5g/s3-ran-arch.html">NG-RAN 架构：CU / DU 与接口</a></p>
+        </details>
+        <details class="quiz iv-item" id="xn-n2">
+          <summary><span class="sec-no">18.</span> Xn 切换和 N2 切换有什么区别？ <span class="badge">进阶</span></summary>
+          <p><strong>Xn 切换</strong>在两个 gNB 之间直接交互切换准备信息，执行完成后再通知 AMF 切换用户面路径，时延低、信令少，前提是两站有 Xn 接口，并且由同一个 AMF 服务。<strong>N2 切换</strong>由 AMF 中转全部准备信令，在没有 Xn 接口或需要更换 AMF 时使用，流程更长。</p><p>两种切换在空口上对终端是一样的：都是收到带同步重配置的 RRCReconfiguration，到目标小区做随机接入，再回 RRCReconfigurationComplete。</p>
+          <p class="meta">详细讲解：<a href="5g/s3-mobility.html">移动性管理：测量与切换</a></p>
+        </details>
+    </section>
+    <section>
+      <h2>核心网</h2>
+        <details class="quiz iv-item" id="amf-smf-upf">
+          <summary><span class="sec-no">19.</span> AMF、SMF、UPF 分别做什么？对应 4G 的哪些网元？ <span class="badge">基础</span></summary>
+          <p><strong>AMF</strong> 管接入和移动性：注册、寻呼、NAS 信令终结，大致对应 MME 的移动性部分。<strong>SMF</strong> 管会话：PDU 会话的建立修改、IP 地址分配、选择和控制 UPF，对应 MME 的会话部分加上 SGW-C、PGW-C。<strong>UPF</strong> 负责用户数据的转发、QoS 执行和流量统计，对应 SGW-U 加 PGW-U。</p><div class="iv-follow"><p><strong>追问：为什么要把移动性和会话分开？</strong></p><p>两者的扩容需求不同，分开后可以独立伸缩；同一个终端的不同会话还可以由不同的 SMF 管理，方便切片和 UPF 下沉。</p></div>
+          <p class="meta">详细讲解：<a href="5g/s4-sba.html">服务化架构与网元</a></p>
+        </details>
+        <details class="quiz iv-item" id="sba">
+          <summary><span class="sec-no">20.</span> 什么是服务化架构？有什么好处？ <span class="badge">进阶</span></summary>
+          <p>控制面网元把自己的能力做成服务，通过统一的接口（HTTP/2 + JSON）供其他网元调用，由 <strong>NRF</strong> 负责服务的注册和发现，不再为每两个网元单独定义点对点接口。</p><p>好处是新增网元或功能时不用改动其他接口，便于云化部署、弹性扩缩和快速上线。注意用户面以及和基站、终端之间的 N1、N2、N3、N4 仍然是传统的参考点接口。</p>
+          <p class="meta">详细讲解：<a href="5g/s4-sba.html">服务化架构与网元</a></p>
+        </details>
+        <details class="quiz iv-item" id="registration">
+          <summary><span class="sec-no">21.</span> 简述 5G 初始注册流程。 <span class="badge">进阶</span></summary>
+          <p>1）终端建立 RRC 连接，在 RRCSetupComplete 里带上 Registration Request；2）gNB 选择 AMF，把请求转过去；3）AMF 需要时向终端要身份（SUCI），再通过 AUSF / UDM 完成<strong>双向鉴权</strong>；4）NAS 安全模式过程，启动 NAS 加密和完整性保护；5）AMF 向 UDM 登记并取签约数据，和 PCF 建立策略关联；6）AMF 下发 Registration Accept，带 5G-GUTI、跟踪区列表和允许的切片；7）终端回 Registration Complete。</p><div class="iv-follow"><p><strong>追问：注册完成后就能上网了吗？</strong></p><p>不能。和 4G 附着时一定建立默认承载不同，5G 的注册和会话是分开的，还需要再建立 PDU 会话才有 IP 地址和用户面通道。</p></div>
+          <p class="meta">详细讲解：<a href="5g/s4-registration.html">注册流程</a></p>
+        </details>
+        <details class="quiz iv-item" id="pdu-session">
+          <summary><span class="sec-no">22.</span> PDU 会话建立的关键步骤有哪些？ <span class="badge">进阶</span></summary>
+          <p>终端发 PDU Session Establishment Request，带 DNN、S-NSSAI 和会话类型；AMF 据此选择 SMF；SMF 查签约、向 PCF 取策略、选择 UPF，并通过 <strong>N4</strong> 下发转发规则；SMF 经 AMF 通过 <strong>N2</strong> 把 QoS 参数和 UPF 隧道信息给 gNB，把接受消息给终端；gNB 配置 DRB，并把自己的下行隧道信息回给 SMF，SMF 再更新 UPF。至此上下行用户面都打通。</p>
+          <p class="meta">详细讲解：<a href="5g/s4-pdu.html">PDU 会话建立</a></p>
+        </details>
+        <details class="quiz iv-item" id="qos-flow">
+          <summary><span class="sec-no">23.</span> 5G 的 QoS Flow 和 4G 的 EPS 承载有什么不同？ <span class="badge">进阶</span></summary>
+          <p>4G 的 QoS 粒度是承载，每个承载对应独立的核心网隧道和无线承载，新建一个 QoS 等级就要走一遍承载建立。5G 的粒度是 <strong>QoS Flow</strong>，用 QFI 标识，一个 PDU 会话只需一条 N3 隧道，里面可以有多个 Flow，由基站决定怎么映射到 DRB。</p><p>所以 5G 的 QoS 更细、信令更少，还支持<strong>反射 QoS</strong>：终端根据下行包自动推出上行规则，不用网络逐条下发。</p><div class="iv-follow"><p><strong>追问：5QI 和 QFI 有什么区别？</strong></p><p>5QI 表示 QoS 特性（时延、误包率、优先级等），QFI 是会话内某条 Flow 的编号。两条 Flow 可以有相同的 5QI，但在同一会话内 QFI 不能重复。</p></div>
+          <p class="meta">详细讲解：<a href="5g/s4-qos.html">5G QoS 模型</a></p>
+        </details>
+        <details class="quiz iv-item" id="supi-suci">
+          <summary><span class="sec-no">24.</span> SUPI、SUCI、5G-GUTI 有什么区别？ <span class="badge">进阶</span></summary>
+          <p><strong>SUPI</strong> 是用户的永久标识，通常就是 IMSI 格式，不会在空口明文传送。<strong>SUCI</strong> 是用归属网络公钥把 SUPI 加密后的临时结果，每次生成都不同。<strong>5G-GUTI</strong> 是 AMF 分配的临时标识，平时优先使用它。</p><p>这解决了 4G 的一个老问题：在没有可用临时标识时，4G 终端会明文上报 IMSI，容易被伪基站收集。</p>
+          <p class="meta">详细讲解：<a href="5g/s4-security.html">5G 安全</a></p>
+        </details>
+        <details class="quiz iv-item" id="slicing">
+          <summary><span class="sec-no">25.</span> 网络切片怎么标识？终端是怎么接入到某个切片的？ <span class="badge">进阶</span></summary>
+          <p>用 <strong>S-NSSAI</strong> 标识，由 SST（切片类型，如 1 = eMBB、2 = URLLC、3 = MIoT 海量物联网）和可选的 SD（区分同类型的不同切片）组成。</p><p>终端注册时带上请求的 NSSAI，网络结合签约返回允许的 NSSAI（一个终端最多同时使用 8 个），必要时为终端换到支持该切片的 AMF。建立 PDU 会话时，再由终端的 URSP 规则决定某个应用使用哪个切片和 DNN。</p>
+          <p class="meta">详细讲解：<a href="5g/s4-slicing.html">网络切片</a></p>
+        </details>
+        <details class="quiz iv-item" id="5gaka">
+          <summary><span class="sec-no">26.</span> 5G-AKA 和 4G 的 EPS-AKA 相比，加强了什么？ <span class="badge">深入</span></summary>
+          <p>核心是<strong>加强归属网络的控制</strong>：EPS-AKA 由拜访地的 MME 比较 RES 就算鉴权成功；5G-AKA 中终端返回的 RES* 先由拜访地的 SEAF 校验，再送回归属地的 <strong>AUSF 确认</strong>，归属网络能知道用户是否真的在那里，减少漫游欺诈。</p><p>另外 5G 还统一支持 EAP-AKA′，可以用于非 3GPP 接入；并且用 SUCI 保护了用户永久标识，用户面也新增了完整性保护。</p>
+          <p class="meta">详细讲解：<a href="5g/s4-security.html">5G 安全</a></p>
+        </details>
+        <details class="quiz iv-item" id="ssc-mode">
+          <summary><span class="sec-no">27.</span> SSC 模式 1、2、3 分别是什么？ <span class="badge">深入</span></summary>
+          <p>说的是终端移动时会话连续性怎么保证。<strong>模式 1</strong>：会话锚点 UPF 不变，IP 地址不变，适合语音等业务。<strong>模式 2</strong>：先释放旧会话，再建新会话，IP 会变，中间有中断。<strong>模式 3</strong>：先建新会话，再释放旧会话，IP 会变，但过渡期间业务不中断，适合边缘计算场景。</p>
+          <p class="meta">详细讲解：<a href="5g/s4-pdu.html">PDU 会话建立</a></p>
+        </details>
+        <details class="quiz iv-item" id="n26">
+          <summary><span class="sec-no">28.</span> N26 接口是做什么的？没有它会怎样？ <span class="badge">进阶</span></summary>
+          <p>N26 是 <strong>AMF 和 MME 之间</strong>的接口，用来在 4G、5G 互操作时传递终端的移动性和会话上下文，能支持连接态切换，业务中断短。</p><p>没有 N26 时，终端要在对方网络重新注册或附着，由归属网络的合设网元（SMF + PGW-C）保持 IP 地址，但过程更长、中断更明显，会直接影响 EPS Fallback 的时延。</p>
+          <p class="meta">详细讲解：<a href="5g/s5-voice.html">5G 语音：EPS Fallback 与 VoNR</a></p>
+        </details>
+    </section>
+    <section>
+      <h2>端到端业务</h2>
+        <details class="quiz iv-item" id="vonr-epsfb">
+          <summary><span class="sec-no">29.</span> VoNR 和 EPS Fallback 有什么区别？ <span class="badge">进阶</span></summary>
+          <p>两者都用 IMS。<strong>VoNR</strong> 的语音直接在 5G 上承载（5QI 1），通话时数据业务仍能享受 5G 速率。<strong>EPS Fallback</strong> 是在 5G 上发起呼叫，要建语音专用 QoS Flow 时，gNB 拒绝并触发终端通过切换或重定向回落到 4G，用 VoLTE 完成通话，所以接续时延更长，通话期间数据也在 4G。</p><p>EPS Fallback 是 5G 覆盖或 VoNR 还不完善时的过渡方案。</p>
+          <p class="meta">详细讲解：<a href="5g/s5-voice.html">5G 语音：EPS Fallback 与 VoNR</a></p>
+        </details>
+        <details class="quiz iv-item" id="power-on">
+          <summary><span class="sec-no">30.</span> 一部 5G SA 手机从开机到能上网，经历了什么？ <span class="badge">进阶</span></summary>
+          <p>这题考的是能不能把知识串起来，按五段讲即可：1）<strong>选网和小区搜索</strong>：选 PLMN，搜 SSB，读 MIB 和 SIB1，驻留小区；2）<strong>随机接入和 RRC 连接建立</strong>；3）<strong>注册</strong>：鉴权、安全激活、拿到 5G-GUTI；4）<strong>PDU 会话建立</strong>：分配 IP，打通 gNB 到 UPF 的隧道；5）<strong>数据传输</strong>：基站按信道质量调度，没有数据后释放到空闲态或 INACTIVE 态。</p><p>讲完后可以主动补一句每一段失败时看哪条信令，会很加分。</p>
+          <p class="meta">详细讲解：<a href="5g/s5-e2e.html">从开机到上网：端到端全流程</a></p>
+        </details>
+    </section>
+    <p>想检验一下掌握程度？去做<a href="exam.html">模拟考试</a>，或者看<a href="cases.html">网优案例库</a>。</p>
+  </main>
+
+  <footer class="site-footer wrap"><span>规范内容以 3GPP 官方文本为准</span><span class="icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">豫ICP备2026013506号-1</a></span></footer>
+
+  <script src="assets/track.js?v=767fe727"></script>
+  <script src="assets/interview.js?v=9c92cbf6"></script>
+  <script src="assets/site-search.js?v=2dd28927"></script>
+  <script src="assets/mirror-notice.js?v=f35e89a8"></script>
+</body>
+</html>

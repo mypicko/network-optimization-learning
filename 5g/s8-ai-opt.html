@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s8-ai-opt.html#resource","name":"AI 赋能网络优化","description":"5G 移动通信「AI 赋能网络优化」：了解网优常用的多源数据（KPI、MR、信令、工参、投诉）及其处理流程；了解机器学习在异常检测、根因分析、参数寻优、负荷预测中的应用；理解大模型智能体辅助网优的基本架构和局限；了解自智网络（Autonomous Networks）的分级概念","url":"https://learn.promptso.top/5g/s8-ai-opt.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 8：演进与前沿","timeRequired":"PT3H","teaches":["了解网优常用的多源数据（KPI、MR、信令、工参、投诉）及其处理流程","了解机器学习在异常检测、根因分析、参数寻优、负荷预测中的应用","理解大模型智能体辅助网优的基本架构和局限","了解自智网络（Autonomous Networks）的分级概念"],"keywords":"多源数据融合, MR 栅格化, KPI 异常检测, 根因分类, 参数寻优, 负荷预测, 大模型 + RAG, AI 智能体, 自智网络 L0–L5","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 28.104","description":"管理数据分析（MDA）","url":"https://www.3gpp.org/ftp/Specs/archive/28_series/28.104/"},{"@type":"CreativeWork","name":"3GPP TR 38.843","description":"R18 AI/ML 空口研究","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.843/"},{"@type":"CreativeWork","name":"3GPP TS 28.100","description":"自智网络等级","url":"https://www.3gpp.org/ftp/Specs/archive/28_series/28.100/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"AI 赋能网络优化","item":"https://learn.promptso.top/5g/s8-ai-opt.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s8-ai-opt.html#quiz","mainEntity":[{"@type":"Question","name":"为什么 AI 给出的网优建议仍需要工程师审核？","acceptedAnswer":{"@type":"Answer","text":"模型结论依赖数据质量（工参错、数据缺失会导致误判），机器学习模型可能把相关性当因果，大模型还可能编造依据。网络调整会影响大量用户，因此通常采用“AI 给出建议并附上数据依据 → 工程师审核 → 执行 → 效果回传”的闭环，逐步提高自动化程度。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/28_series/28.104/" target="_blank" rel="noopener"><code>TS 28.104</code></a> 管理数据分析（MDA）</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.843/" target="_blank" rel="noopener"><code>TR 38.843</code></a> R18 AI/ML 空口研究</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/28_series/28.100/" target="_blank" rel="noopener"><code>TS 28.100</code></a> 自智网络等级</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>为什么 AI 给出的网优建议仍需要工程师审核？</summary><p>模型结论依赖数据质量（工参错、数据缺失会导致误判），机器学习模型可能把相关性当因果，大模型还可能编造依据。网络调整会影响大量用户，因此通常采用“AI 给出建议并附上数据依据 → 工程师审核 → 执行 → 效果回传”的闭环，逐步提高自动化程度。</p></details>
+      
       <h2>实操任务</h2><p>从工具箱的 KPI 计算器出发，设想一个“自动找出掉线率异常小区”的小工具：写出它需要哪些输入数据、用什么规则或模型判断异常、输出什么结果。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s7-advanced.html">← 上一模块<br><span>8.2 5G-Advanced 与 6G 展望</span></a><span></span></nav>

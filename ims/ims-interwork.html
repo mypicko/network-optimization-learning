@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/ims/ims-interwork.html#resource","name":"与 CS / PSTN 互通","description":"IMS 与语音「与 CS / PSTN 互通」：能说明 ENUM 查询失败后 S-CSCF → BGCF → MGCF 的出局路由过程；掌握 SIP 与 ISUP 主要消息和原因值的映射关系；理解 IM-MGW 在转码、回铃音、DTMF 方面的作用，能定界互通问题","url":"https://learn.promptso.top/ims/ims-interwork.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 5：语音连续性与互通","timeRequired":"PT4H","teaches":["能说明 ENUM 查询失败后 S-CSCF → BGCF → MGCF 的出局路由过程","掌握 SIP 与 ISUP 主要消息和原因值的映射关系","理解 IM-MGW 在转码、回铃音、DTMF 方面的作用，能定界互通问题"],"keywords":"ENUM 与 NAPTR, BGCF 出局选择, MGCF 信令转换, IM-MGW 与 H.248（Mn）, INVITE↔IAM、180↔ACM、200↔ANM、BYE↔REL, ISUP 原因值映射, 转码与 G.711, 早期媒体与带内回铃音, 号码规整与 phone-context","isPartOf":{"@type":"Course","name":"IMS 与语音 学习路线","url":"https://learn.promptso.top/guide-ims.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 29.163","description":"IMS 与电路域网络的互通","url":"https://www.3gpp.org/ftp/Specs/archive/29_series/29.163/"},{"@type":"CreativeWork","name":"3GPP TS 29.332","description":"MGCF 与 IM-MGW 之间的 Mn 接口","url":"https://www.3gpp.org/ftp/Specs/archive/29_series/29.332/"},{"@type":"CreativeWork","name":"3GPP RFC 3398","description":"ISUP 与 SIP 的映射"},{"@type":"CreativeWork","name":"3GPP RFC 6116","description":"ENUM"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"IMS 与语音 学习路线","item":"https://learn.promptso.top/guide-ims.html"},{"@type":"ListItem","position":3,"name":"与 CS / PSTN 互通","item":"https://learn.promptso.top/ims/ims-interwork.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/ims/ims-interwork.html#quiz","mainEntity":[{"@type":"Question","name":"S-CSCF 什么时候把呼叫交给 BGCF？","acceptedAnswer":{"@type":"Answer","text":"当被叫 Tel URI 经 ENUM 查询得不到 SIP URI（号码不属于 IMS 用户）时，S-CSCF 认为被叫在电路域或 PSTN，就把请求交给 BGCF；BGCF 再选择本网 MGCF 出局，或交给另一网络的 BGCF。"}},{"@type":"Question","name":"IMS 用户呼叫固话，振铃时听到的回铃音是从哪里来的？","acceptedAnswer":{"@type":"Answer","text":"通常来自电路域侧：被叫交换机在带内送回铃音，IM-MGW 透传到 IMS 侧，MGCF 发 183 带 SDP（配合 P-Early-Media 等）让 IMS 终端播放早期媒体，而不是终端本地生成。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/29_series/29.163/" target="_blank" rel="noopener"><code>TS 29.163</code></a> IMS 与电路域网络的互通</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/29_series/29.332/" target="_blank" rel="noopener"><code>TS 29.332</code></a> MGCF 与 IM-MGW 之间的 Mn 接口</li><li><code>RFC 3398</code> ISUP 与 SIP 的映射</li><li><code>RFC 6116</code> ENUM</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>S-CSCF 什么时候把呼叫交给 BGCF？</summary><p>当被叫 Tel URI 经 ENUM 查询得不到 SIP URI（号码不属于 IMS 用户）时，S-CSCF 认为被叫在电路域或 PSTN，就把请求交给 BGCF；BGCF 再选择本网 MGCF 出局，或交给另一网络的 BGCF。</p></details><details class="quiz"><summary>IMS 用户呼叫固话，振铃时听到的回铃音是从哪里来的？</summary><p>通常来自电路域侧：被叫交换机在带内送回铃音，IM-MGW 透传到 IMS 侧，MGCF 发 183 带 SDP（配合 P-Early-Media 等）让 IMS 终端播放早期媒体，而不是终端本地生成。</p></details>
+      
       <h2>实操任务</h2><p>按 RFC 6116 的规则，把示例号码 +8615500000003 转换成 ENUM 查询域名；再用 Wireshark 打开一份公开的 ISUP 或 SIP-I 样例抓包（如有），对照本模块表格写出每条 ISUP 消息对应的 SIP 消息。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="ims-srvcc.html">← 上一模块<br><span>5.1 SRVCC / eSRVCC 与 T-ADS 域选择</span></a><a class="guide-next" href="ims-roaming.html">下一模块 →<br><span>5.3 漫游：S8HR 与 LBO</span></a></nav>

@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s4-qos.html#resource","name":"5G QoS 模型","description":"5G 移动通信「5G QoS 模型」：理解 QoS 流（QFI）作为 5G QoS 的最小粒度；掌握 5QI、ARP、GBR / Non-GBR 的含义；理解 QoS 规则在 UE、gNB、UPF 三处的作用","url":"https://learn.promptso.top/5g/s4-qos.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 4：5G 核心网（5GC）","timeRequired":"PT3H","teaches":["理解 QoS 流（QFI）作为 5G QoS 的最小粒度","掌握 5QI、ARP、GBR / Non-GBR 的含义","理解 QoS 规则在 UE、gNB、UPF 三处的作用"],"keywords":"QoS 流 / QFI, 5QI, 5QI 1：语音（GBR）, 5QI 5：IMS 信令, 5QI 9：默认尽力而为, ARP, GFBR / MFBR, Session-AMBR / UE-AMBR, 反射 QoS","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 23.501","description":"§5.7 QoS 模型；表 5.7.4-1 标准 5QI","url":"https://www.3gpp.org/ftp/Specs/archive/23_series/23.501/"},{"@type":"CreativeWork","name":"3GPP TS 23.503","description":"策略与计费控制","url":"https://www.3gpp.org/ftp/Specs/archive/23_series/23.503/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"5G QoS 模型","item":"https://learn.promptso.top/5g/s4-qos.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s4-qos.html#quiz","mainEntity":[{"@type":"Question","name":"一个 PDU 会话里可以有多个 QoS 流吗？和 DRB 什么关系？","acceptedAnswer":{"@type":"Answer","text":"可以。一个 PDU 会话可包含多个 QoS 流，每个由 QFI 标识；gNB 通过 SDAP 把一个或多个 QoS 流映射到 DRB，映射关系由 gNB 决定，比 4G 承载一一对应更灵活。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/23_series/23.501/" target="_blank" rel="noopener"><code>TS 23.501</code></a> §5.7 QoS 模型；表 5.7.4-1 标准 5QI</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/23_series/23.503/" target="_blank" rel="noopener"><code>TS 23.503</code></a> 策略与计费控制</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>一个 PDU 会话里可以有多个 QoS 流吗？和 DRB 什么关系？</summary><p>可以。一个 PDU 会话可包含多个 QoS 流，每个由 QFI 标识；gNB 通过 SDAP 把一个或多个 QoS 流映射到 DRB，映射关系由 gNB 决定，比 4G 承载一一对应更灵活。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-5g.html#qos-flow">5G 的 QoS Flow 和 4G 的 EPS 承载有什么不同？</a></li></ul>
       <h2>实操任务</h2><p>查阅 TS 23.501 的标准 5QI 表，找出时延预算最小的几个 5QI，思考它们对应什么业务。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s4-pdu.html">← 上一模块<br><span>4.3 PDU 会话建立</span></a><a class="guide-next" href="s4-slicing.html">下一模块 →<br><span>4.5 网络切片</span></a></nav>

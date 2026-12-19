@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s1-deploy.html#resource","name":"部署方式：NSA 与 SA","description":"5G 移动通信「部署方式：NSA 与 SA」：区分 Option 3x（NSA）和 Option 2（SA）的架构差异；理解 EN-DC 双连接中主节点、辅节点的角色；了解国内运营商 5G 频段分布与共建共享","url":"https://learn.promptso.top/5g/s1-deploy.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 1：5G 全局视图","timeRequired":"PT3H","teaches":["区分 Option 3x（NSA）和 Option 2（SA）的架构差异","理解 EN-DC 双连接中主节点、辅节点的角色","了解国内运营商 5G 频段分布与共建共享"],"keywords":"NSA Option 3x, SA Option 2, EN-DC, MeNB / SgNB, MCG / SCG, 共建共享, n41 / n78 / n79 / n28","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 37.340","description":"多连接（EN-DC）总体描述","url":"https://www.3gpp.org/ftp/Specs/archive/37_series/37.340/"},{"@type":"CreativeWork","name":"3GPP TS 38.101-1","description":"FR1 频段定义","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.101-1/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"部署方式：NSA 与 SA","item":"https://learn.promptso.top/5g/s1-deploy.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s1-deploy.html#quiz","mainEntity":[{"@type":"Question","name":"NSA Option 3x 中，控制面和用户面分别怎么走？","acceptedAnswer":{"@type":"Answer","text":"控制面锚定在 LTE eNB（主节点）和 EPC；用户面数据在 gNB（辅节点）分流，大部分数据直接经 gNB 传输。核心网仍是 EPC，所以 NSA 无法使用 5GC 才有的网络切片等能力。"}},{"@type":"Question","name":"国内四家运营商的 5G 主力频段大致是？","acceptedAnswer":{"@type":"Answer","text":"中国移动：n41（2.6 GHz）+ n79（4.9 GHz）；中国电信与中国联通共建共享 n78（3.5 GHz）；中国广电：n28（700 MHz，与中国移动共建共享）+ n79。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/37_series/37.340/" target="_blank" rel="noopener"><code>TS 37.340</code></a> 多连接（EN-DC）总体描述</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.101-1/" target="_blank" rel="noopener"><code>TS 38.101-1</code></a> FR1 频段定义</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>NSA Option 3x 中，控制面和用户面分别怎么走？</summary><p>控制面锚定在 LTE eNB（主节点）和 EPC；用户面数据在 gNB（辅节点）分流，大部分数据直接经 gNB 传输。核心网仍是 EPC，所以 NSA 无法使用 5GC 才有的网络切片等能力。</p></details><details class="quiz"><summary>国内四家运营商的 5G 主力频段大致是？</summary><p>中国移动：n41（2.6 GHz）+ n79（4.9 GHz）；中国电信与中国联通共建共享 n78（3.5 GHz）；中国广电：n28（700 MHz，与中国移动共建共享）+ n79。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-5g.html#option3x">NSA 的 Option 3、3a、3x 有什么区别？为什么常用 3x？</a></li></ul>
       <h2>实操任务</h2><p>用手机工程模式或网络测试 App 查看当前接入的是 NSA 还是 SA、频段是多少、PCI 是多少。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s1-releases.html">← 上一模块<br><span>1.2 3GPP 标准演进：R15 到 R18</span></a><a class="guide-next" href="s2-numerology.html">下一模块 →<br><span>2.1 参数集、帧结构与 BWP</span></a></nav>

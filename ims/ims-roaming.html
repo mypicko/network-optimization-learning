@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/ims/ims-roaming.html#resource","name":"漫游：S8HR 与 LBO","description":"IMS 与语音「漫游：S8HR 与 LBO」：说清 VoLTE 漫游中 IMS APN 的 PGW、P-CSCF 和媒体放在哪一边会形成哪些架构；比较 LBO 与 S8HR 的优缺点，理解 S8HR 成为主流的原因；了解 S8HR 下紧急呼叫、合法监听、SRVCC、VoPS 指示等需要额外处理的问题","url":"https://learn.promptso.top/ims/ims-roaming.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 5：语音连续性与互通","timeRequired":"PT3H","teaches":["说清 VoLTE 漫游中 IMS APN 的 PGW、P-CSCF 和媒体放在哪一边会形成哪些架构","比较 LBO 与 S8HR 的优缺点，理解 S8HR 成为主流的原因","了解 S8HR 下紧急呼叫、合法监听、SRVCC、VoPS 指示等需要额外处理的问题"],"keywords":"拜访网 VPLMN / 归属网 HPLMN, LBO-HR / LBO-VR, S8HR, P-Visited-Network-ID, IBCF 与 IPX, 漫游 VoPS 指示, 本地紧急呼叫, 5G 归属路由","isPartOf":{"@type":"Course","name":"IMS 与语音 学习路线","url":"https://learn.promptso.top/guide-ims.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP GSMA IR.65","description":"IMS 漫游与互通指南"},{"@type":"CreativeWork","name":"3GPP GSMA IR.88","description":"LTE 漫游指南"},{"@type":"CreativeWork","name":"3GPP TS 23.228","description":"IMS 架构中的漫游相关描述","url":"https://www.3gpp.org/ftp/Specs/archive/23_series/23.228/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"IMS 与语音 学习路线","item":"https://learn.promptso.top/guide-ims.html"},{"@type":"ListItem","position":3,"name":"漫游：S8HR 与 LBO","item":"https://learn.promptso.top/ims/ims-roaming.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/ims/ims-roaming.html#quiz","mainEntity":[{"@type":"Question","name":"S8HR 为什么比 LBO 更容易部署？","acceptedAnswer":{"@type":"Answer","text":"S8HR 中 IMS APN 和普通数据一样经 S8 回到归属网 PGW，P-CSCF 也在归属网，拜访网 IMS 不参与普通呼叫，只需拜访网支持 QCI 1 / QCI 5 的漫游承载并正确设置 VoPS 指示；LBO 则要求双方部署 IMS 互联并对齐大量 SIP 细节，互通测试成本高。"}},{"@type":"Question","name":"S8HR 方案下紧急呼叫怎么处理？","acceptedAnswer":{"@type":"Answer","text":"紧急呼叫必须本地处理，不能回归属网。终端在拜访网建立本地紧急 PDN 连接并做本地 IMS 紧急注册，由拜访网 E-CSCF 路由到当地 PSAP；拜访网不支持 IMS 紧急时，终端走电路域。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><code>GSMA IR.65</code> IMS 漫游与互通指南</li><li><code>GSMA IR.88</code> LTE 漫游指南</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/23_series/23.228/" target="_blank" rel="noopener"><code>TS 23.228</code></a> IMS 架构中的漫游相关描述</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>S8HR 为什么比 LBO 更容易部署？</summary><p>S8HR 中 IMS APN 和普通数据一样经 S8 回到归属网 PGW，P-CSCF 也在归属网，拜访网 IMS 不参与普通呼叫，只需拜访网支持 QCI 1 / QCI 5 的漫游承载并正确设置 VoPS 指示；LBO 则要求双方部署 IMS 互联并对齐大量 SIP 细节，互通测试成本高。</p></details><details class="quiz"><summary>S8HR 方案下紧急呼叫怎么处理？</summary><p>紧急呼叫必须本地处理，不能回归属网。终端在拜访网建立本地紧急 PDN 连接并做本地 IMS 紧急注册，由拜访网 E-CSCF 路由到当地 PSAP；拜访网不支持 IMS 紧急时，终端走电路域。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-ims.html#s8hr-lbo">VoLTE 国际漫游的 S8HR 和 LBO 有什么区别？</a></li></ul>
       <h2>实操任务</h2><p>画两张图分别表示 LBO 与 S8HR 下一次漫游 VoLTE 呼叫的信令路径和媒体路径，标出每个网元所在的网络；对照 GSMA IR.65 的公开版本，列出 S8HR 需要拜访网配合的事项清单。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="ims-interwork.html">← 上一模块<br><span>5.2 与 CS / PSTN 互通</span></a><a class="guide-next" href="ims-vonr.html">下一模块 →<br><span>5.4 VoNR 与 EPS Fallback</span></a></nav>

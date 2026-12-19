@@ -12,6 +12,7 @@
         glossary: window.GLOSSARY || [],
         quickstart: window.QUICKSTART || {},
         logs: window.SIGLOGS || {},
+        interview: window.INTERVIEW || {},
         notes: window.NotesStore ? window.NotesStore.all() : null
       });
     }

@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s2-ssb.html#resource","name":"SSB 与小区搜索","description":"5G 移动通信「SSB 与小区搜索」：知道 SSB 的组成：PSS、SSS、PBCH；理解 PCI 的计算和规划原则；理解 SSB 波束扫描与 MIB/SIB1 的获取过程","url":"https://learn.promptso.top/5g/s2-ssb.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 2：NR 空口物理层","timeRequired":"PT4H","teaches":["知道 SSB 的组成：PSS、SSS、PBCH","理解 PCI 的计算和规划原则","理解 SSB 波束扫描与 MIB/SIB1 的获取过程"],"keywords":"PSS / SSS / PBCH, SSB 占 4 个符号、20 个 RB, PCI 共 1008 个（3 × 336）, SSB 波束扫描, MIB, SIB1, SS-RSRP / SS-SINR","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 38.211","description":"§7.4.3 SS/PBCH 块","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.211/"},{"@type":"CreativeWork","name":"3GPP TS 38.213","description":"§4.1 小区搜索","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.213/"},{"@type":"CreativeWork","name":"3GPP TS 38.215","description":"物理层测量（SS-RSRP 等定义）","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.215/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"SSB 与小区搜索","item":"https://learn.promptso.top/5g/s2-ssb.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s2-ssb.html#quiz","mainEntity":[{"@type":"Question","name":"PCI 规划要避免哪些冲突？","acceptedAnswer":{"@type":"Answer","text":"要避免同频相邻小区 PCI 相同（冲突）和同一小区的两个邻区 PCI 相同（混淆）；另外要尽量规避 PCI mod 3 相同，减少 PSS 序列和部分参考信号之间的干扰。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.211/" target="_blank" rel="noopener"><code>TS 38.211</code></a> §7.4.3 SS/PBCH 块</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.213/" target="_blank" rel="noopener"><code>TS 38.213</code></a> §4.1 小区搜索</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.215/" target="_blank" rel="noopener"><code>TS 38.215</code></a> 物理层测量（SS-RSRP 等定义）</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>PCI 规划要避免哪些冲突？</summary><p>要避免同频相邻小区 PCI 相同（冲突）和同一小区的两个邻区 PCI 相同（混淆）；另外要尽量规避 PCI mod 3 相同，减少 PSS 序列和部分参考信号之间的干扰。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-5g.html#ssb">SSB 由哪几部分组成？占多少时频资源？</a></li><li><a href="../interview-5g.html#cell-search">说一下 5G 终端的小区搜索过程。</a></li></ul>
       <h2>实操任务</h2><p>在路测或终端日志里找到 MIB 和 SIB1 的解码内容，对照 TS 38.331 理解每个字段的含义。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s2-numerology.html">← 上一模块<br><span>2.1 参数集、帧结构与 BWP</span></a><a class="guide-next" href="s2-channels.html">下一模块 →<br><span>2.3 物理信道与参考信号</span></a></nav>

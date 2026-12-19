@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s2-channels.html#resource","name":"物理信道与参考信号","description":"5G 移动通信「物理信道与参考信号」：说出上下行各物理信道的用途；区分 DMRS、CSI-RS、SRS、PTRS 的作用；理解 PDCCH、CORESET、搜索空间、DCI 的关系","url":"https://learn.promptso.top/5g/s2-channels.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 2：NR 空口物理层","timeRequired":"PT6H","teaches":["说出上下行各物理信道的用途","区分 DMRS、CSI-RS、SRS、PTRS 的作用","理解 PDCCH、CORESET、搜索空间、DCI 的关系"],"keywords":"PDSCH / PDCCH / PBCH, PUSCH / PUCCH / PRACH, DMRS：解调, CSI-RS：信道测量, SRS：上行探测, PTRS：相位跟踪（高频）, CORESET, 搜索空间, DCI 格式","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 38.211","description":"物理信道和参考信号","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.211/"},{"@type":"CreativeWork","name":"3GPP TS 38.212","description":"DCI / UCI 格式","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.212/"},{"@type":"CreativeWork","name":"3GPP TS 38.213","description":"§10 PDCCH 监听","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.213/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"物理信道与参考信号","item":"https://learn.promptso.top/5g/s2-channels.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s2-channels.html#quiz","mainEntity":[{"@type":"Question","name":"5G 为什么取消了 LTE 的 CRS（小区参考信号）？","acceptedAnswer":{"@type":"Answer","text":"CRS 是“永远在线”的信号，即使无业务也持续发送，带来干扰和能耗，并限制了灵活性。5G 改为按需发送的 DMRS、CSI-RS 等，实现“极简载波”，更节能也更适合波束赋形。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.211/" target="_blank" rel="noopener"><code>TS 38.211</code></a> 物理信道和参考信号</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.212/" target="_blank" rel="noopener"><code>TS 38.212</code></a> DCI / UCI 格式</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.213/" target="_blank" rel="noopener"><code>TS 38.213</code></a> §10 PDCCH 监听</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>5G 为什么取消了 LTE 的 CRS（小区参考信号）？</summary><p>CRS 是“永远在线”的信号，即使无业务也持续发送，带来干扰和能耗，并限制了灵活性。5G 改为按需发送的 DMRS、CSI-RS 等，实现“极简载波”，更节能也更适合波束赋形。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-5g.html#no-crs">5G 取消了 CRS，原来 CRS 的功能由谁来做？</a></li><li><a href="../interview-5g.html#k0k1k2">K0、K1、K2 分别是什么？</a></li></ul>
       <h2>实操任务</h2><p>在一份终端日志中找一条 DCI 1_1 调度，读出它分配的 RB、MCS、HARQ 进程号，算出这次调度的传输块大致大小。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s2-ssb.html">← 上一模块<br><span>2.2 SSB 与小区搜索</span></a><a class="guide-next" href="s2-coding.html">下一模块 →<br><span>2.4 信道编码与 HARQ</span></a></nav>

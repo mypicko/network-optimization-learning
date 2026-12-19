@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/ims/ims-quality.html#resource","name":"MOS、丢包、时延与抖动","description":"IMS 与语音「MOS、丢包、时延与抖动」：理解主观 MOS、POLQA 客观 MOS 和 E-model 估算 MOS 的区别与适用场景；能说清丢包、抖动、端到端时延如何相互转化并共同影响 MOS；会读 RTCP 报告中的丢包率、累计丢包和到达间隔抖动，并能计算 RTT；能对单通、断续、回声、杂…","url":"https://learn.promptso.top/ims/ims-quality.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 6：语音质量与优化","timeRequired":"PT4H","teaches":["理解主观 MOS、POLQA 客观 MOS 和 E-model 估算 MOS 的区别与适用场景","能说清丢包、抖动、端到端时延如何相互转化并共同影响 MOS","会读 RTCP 报告中的丢包率、累计丢包和到达间隔抖动，并能计算 RTT","能对单通、断续、回声、杂音等语音质量问题做分段定界"],"keywords":"MOS 1–5 分, POLQA（P.863）与 PESQ（P.862）, E-model 与 R 值（G.107）, 丢包与 PLC, 抖动缓冲（JBM）, 口到耳时延（G.114）, RTCP SR / RR 与 RTT 计算, 单通与 TFT / NAT / SDP 地址, 编码速率自适应（CMR / ANBR）","isPartOf":{"@type":"Course","name":"IMS 与语音 学习路线","url":"https://learn.promptso.top/guide-ims.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP ITU-T P.863","description":"POLQA 客观语音质量评估"},{"@type":"CreativeWork","name":"3GPP ITU-T G.107","description":"E-model 传输规划模型"},{"@type":"CreativeWork","name":"3GPP ITU-T G.114","description":"单向传输时延建议"},{"@type":"CreativeWork","name":"3GPP TS 26.114","description":"IMS 多媒体电话的媒体处理与抖动缓冲要求","url":"https://www.3gpp.org/ftp/Specs/archive/26_series/26.114/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"IMS 与语音 学习路线","item":"https://learn.promptso.top/guide-ims.html"},{"@type":"ListItem","position":3,"name":"MOS、丢包、时延与抖动","item":"https://learn.promptso.top/ims/ims-quality.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/ims/ims-quality.html#quiz","mainEntity":[{"@type":"Question","name":"为什么说“抖动最终会变成时延或丢包”？","acceptedAnswer":{"@type":"Answer","text":"接收端用抖动缓冲把到达时间不均的包重新排齐后匀速播放。缓冲调大，晚到的包也能等到，但每个包都多等了一段时间，端到端时延增加；缓冲调小，时延小，但超过缓冲深度才到的包只能当作丢失。所以抖动对用户而言只会表现为时延增加或丢包增加。"}},{"@type":"Question","name":"通话中一方能听到另一方、另一方听不到（单通），可以从哪几段排查？","acceptedAnswer":{"@type":"Answer","text":"先确认是哪个方向的 RTP 中断：看发送端是否发包、接收端是否收包、中间 SBC / ATGW 是否转发。常见原因有：SDP 中 c= 地址或端口错误、NAT 或 SBC 媒体锚定异常、专用承载 TFT 与实际媒体端口不匹配导致包被丢、RoHC 上下文异常、上行覆盖受限等。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><code>ITU-T P.863</code> POLQA 客观语音质量评估</li><li><code>ITU-T G.107</code> E-model 传输规划模型</li><li><code>ITU-T G.114</code> 单向传输时延建议</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/26_series/26.114/" target="_blank" rel="noopener"><code>TS 26.114</code></a> IMS 多媒体电话的媒体处理与抖动缓冲要求</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>为什么说“抖动最终会变成时延或丢包”？</summary><p>接收端用抖动缓冲把到达时间不均的包重新排齐后匀速播放。缓冲调大，晚到的包也能等到，但每个包都多等了一段时间，端到端时延增加；缓冲调小，时延小，但超过缓冲深度才到的包只能当作丢失。所以抖动对用户而言只会表现为时延增加或丢包增加。</p></details><details class="quiz"><summary>通话中一方能听到另一方、另一方听不到（单通），可以从哪几段排查？</summary><p>先确认是哪个方向的 RTP 中断：看发送端是否发包、接收端是否收包、中间 SBC / ATGW 是否转发。常见原因有：SDP 中 c= 地址或端口错误、NAT 或 SBC 媒体锚定异常、专用承载 TFT 与实际媒体端口不匹配导致包被丢、RoHC 上下文异常、上行覆盖受限等。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-ims.html#mos">MOS 低一般怎么分析？</a></li></ul>
       <h2>实操任务</h2><p>用 Wireshark 打开公开的 RTP 示例抓包（或自己用软电话抓的包），找到一条 RTCP RR，手工计算 RTT（A − LSR − DLSR），再用 RTP Stream Analysis 对比丢包和抖动；最后用本模块的示例时延预算表，估算你的场景下的口到耳时延。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="ims-setup-opt.html">← 上一模块<br><span>6.3 接通率问题定界</span></a><a class="guide-next" href="ims-drop-opt.html">下一模块 →<br><span>6.5 掉话与 SRVCC 优化</span></a></nav>

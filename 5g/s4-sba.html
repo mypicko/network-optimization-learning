@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s4-sba.html#resource","name":"服务化架构与网元","description":"5G 移动通信「服务化架构与网元」：画出 5GC 服务化架构图，说出每个网元的职责；理解 SBA 与传统点对点接口的区别；理解 NRF 的服务注册与发现机制","url":"https://learn.promptso.top/5g/s4-sba.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 4：5G 核心网（5GC）","timeRequired":"PT5H","teaches":["画出 5GC 服务化架构图，说出每个网元的职责","理解 SBA 与传统点对点接口的区别","理解 NRF 的服务注册与发现机制"],"keywords":"AMF：接入与移动性, SMF：会话管理, UPF：用户面, AUSF：鉴权服务, UDM / UDR：签约数据, PCF：策略, NRF：服务发现, NSSF：切片选择, NEF：能力开放, SBI（HTTP/2 + JSON）, N1 / N2 / N3 / N4 / N6","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 23.501","description":"§4 架构；§6 网元功能","url":"https://www.3gpp.org/ftp/Specs/archive/23_series/23.501/"},{"@type":"CreativeWork","name":"3GPP TS 29.500","description":"SBA 技术实现","url":"https://www.3gpp.org/ftp/Specs/archive/29_series/29.500/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"服务化架构与网元","item":"https://learn.promptso.top/5g/s4-sba.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s4-sba.html#quiz","mainEntity":[{"@type":"Question","name":"N2、N3、N4、N6 分别连接什么？","acceptedAnswer":{"@type":"Answer","text":"N2：gNB ↔ AMF（控制面，NGAP）；N3：gNB ↔ UPF（用户面，GTP-U）；N4：SMF ↔ UPF（PFCP，下发转发规则）；N6：UPF ↔ 数据网络（如互联网）。"}},{"@type":"Question","name":"4G 网元在 5GC 中大致对应什么？","acceptedAnswer":{"@type":"Answer","text":"MME 的移动性管理 → AMF，会话管理 → SMF；SGW/PGW 用户面 → UPF，PGW 控制面 → SMF；HSS → UDM/AUSF；PCRF → PCF。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/23_series/23.501/" target="_blank" rel="noopener"><code>TS 23.501</code></a> §4 架构；§6 网元功能</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/29_series/29.500/" target="_blank" rel="noopener"><code>TS 29.500</code></a> SBA 技术实现</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>N2、N3、N4、N6 分别连接什么？</summary><p>N2：gNB ↔ AMF（控制面，NGAP）；N3：gNB ↔ UPF（用户面，GTP-U）；N4：SMF ↔ UPF（PFCP，下发转发规则）；N6：UPF ↔ 数据网络（如互联网）。</p></details><details class="quiz"><summary>4G 网元在 5GC 中大致对应什么？</summary><p>MME 的移动性管理 → AMF，会话管理 → SMF；SGW/PGW 用户面 → UPF，PGW 控制面 → SMF；HSS → UDM/AUSF；PCRF → PCF。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-5g.html#amf-smf-upf">AMF、SMF、UPF 分别做什么？对应 4G 的哪些网元？</a></li><li><a href="../interview-5g.html#sba">什么是服务化架构？有什么好处？</a></li></ul>
       <h2>实操任务</h2><p>用开源 5GC（如 free5GC 或 Open5GS）搭一套实验环境，跑通 NF 注册到 NRF 的过程，抓包观察 SBI 的 HTTP/2 消息。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s3-ran-arch.html">← 上一模块<br><span>3.5 NG-RAN 架构：CU / DU 与接口</span></a><a class="guide-next" href="s4-registration.html">下一模块 →<br><span>4.2 注册流程</span></a></nav>

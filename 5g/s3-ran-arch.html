@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s3-ran-arch.html#resource","name":"NG-RAN 架构：CU / DU 与接口","description":"5G 移动通信「NG-RAN 架构：CU / DU 与接口」：理解 gNB 拆分为 CU 和 DU，以及 CU-CP / CU-UP 的进一步拆分；说出 NG、Xn、F1、E1 接口的作用；了解前传、中传、回传的概念","url":"https://learn.promptso.top/5g/s3-ran-arch.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 3：NR 高层协议与接入网架构","timeRequired":"PT3H","teaches":["理解 gNB 拆分为 CU 和 DU，以及 CU-CP / CU-UP 的进一步拆分","说出 NG、Xn、F1、E1 接口的作用","了解前传、中传、回传的概念"],"keywords":"gNB-CU / gNB-DU, CU-CP / CU-UP, F1 接口（F1AP）, E1 接口, NG 接口（NGAP / N3）, Xn 接口, 前传 / 中传 / 回传, eCPRI","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 38.401","description":"NG-RAN 总体架构","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.401/"},{"@type":"CreativeWork","name":"3GPP TS 38.413","description":"NGAP","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.413/"},{"@type":"CreativeWork","name":"3GPP TS 38.423","description":"XnAP","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.423/"},{"@type":"CreativeWork","name":"3GPP TS 38.473","description":"F1AP","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.473/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"NG-RAN 架构：CU / DU 与接口","item":"https://learn.promptso.top/5g/s3-ran-arch.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s3-ran-arch.html#quiz","mainEntity":[{"@type":"Question","name":"CU / DU 之间按什么协议层切分？","acceptedAnswer":{"@type":"Answer","text":"3GPP 标准化的 F1 切分点在 PDCP 与 RLC 之间（高层切分 Option 2）：CU 包含 RRC、SDAP、PDCP，DU 包含 RLC、MAC、PHY。DU 与射频单元之间的低层切分（如 O-RAN 7.2x）不属于 3GPP F1 范畴。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.401/" target="_blank" rel="noopener"><code>TS 38.401</code></a> NG-RAN 总体架构</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.413/" target="_blank" rel="noopener"><code>TS 38.413</code></a> NGAP</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.423/" target="_blank" rel="noopener"><code>TS 38.423</code></a> XnAP</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.473/" target="_blank" rel="noopener"><code>TS 38.473</code></a> F1AP</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>CU / DU 之间按什么协议层切分？</summary><p>3GPP 标准化的 F1 切分点在 PDCP 与 RLC 之间（高层切分 Option 2）：CU 包含 RRC、SDAP、PDCP，DU 包含 RLC、MAC、PHY。DU 与射频单元之间的低层切分（如 O-RAN 7.2x）不属于 3GPP F1 范畴。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-5g.html#cu-du">CU 和 DU 怎么划分？为什么要分开？</a></li></ul>
       <h2>实操任务</h2><p>画出你所在网络的实际组网：AAU、BBU（或 CU/DU）、传输设备、核心网之间的连接关系和接口名称。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s3-mobility.html">← 上一模块<br><span>3.4 移动性管理：测量与切换</span></a><a class="guide-next" href="s4-sba.html">下一模块 →<br><span>4.1 服务化架构与网元</span></a></nav>

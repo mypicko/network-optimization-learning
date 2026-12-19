@@ -1,6 +1,7 @@
 // 顶栏：按 / 键聚焦搜索框（正在输入时不拦截）；导航里高亮当前页面
 (function () {
-  const page = location.pathname.split("/").pop() || "index.html";
+  // 面试题分类页（interview-5g.html 等）在导航里都归到「面试题」
+  const page = (location.pathname.split("/").pop() || "index.html").replace(/^interview-[a-z0-9]+\.html$/, "interview.html");
   document.querySelectorAll(".site-nav a").forEach((a) => {
     if (a.getAttribute("href").split("?")[0] === page) a.setAttribute("aria-current", "page");
   });

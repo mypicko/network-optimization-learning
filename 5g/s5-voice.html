@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s5-voice.html#resource","name":"5G 语音：EPS Fallback 与 VoNR","description":"5G 移动通信「5G 语音：EPS Fallback 与 VoNR」：理解 5G 语音的两种方案：EPS Fallback 与 VoNR；理解 IMS 在 5G 语音中的角色；了解影响语音体验的关键指标：接续时延、掉话率、MOS","url":"https://learn.promptso.top/5g/s5-voice.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 5：端到端业务与信令","timeRequired":"PT4H","teaches":["理解 5G 语音的两种方案：EPS Fallback 与 VoNR","理解 IMS 在 5G 语音中的角色","了解影响语音体验的关键指标：接续时延、掉话率、MOS"],"keywords":"IMS, P-CSCF, SIP, EPS Fallback, VoNR, 5QI 1 / 5QI 5, 接续时延, MOS","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 23.501","description":"§5.16.3 IMS 语音支持","url":"https://www.3gpp.org/ftp/Specs/archive/23_series/23.501/"},{"@type":"CreativeWork","name":"3GPP TS 23.502","description":"§4.13.6 EPS Fallback","url":"https://www.3gpp.org/ftp/Specs/archive/23_series/23.502/"},{"@type":"CreativeWork","name":"3GPP TS 23.228","description":"IMS 架构","url":"https://www.3gpp.org/ftp/Specs/archive/23_series/23.228/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"5G 语音：EPS Fallback 与 VoNR","item":"https://learn.promptso.top/5g/s5-voice.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s5-voice.html#quiz","mainEntity":[{"@type":"Question","name":"EPS Fallback 的接续时延为什么比 VoNR 长？","acceptedAnswer":{"@type":"Answer","text":"EPS Fallback 在呼叫建立过程中需要把 UE 从 5G 回落到 4G（通过重定向或切换），再在 LTE 上建立 VoLTE 承载，多了一次跨系统转换，因此接续时延更长；VoNR 直接在 5G 上建立语音 QoS 流。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/23_series/23.501/" target="_blank" rel="noopener"><code>TS 23.501</code></a> §5.16.3 IMS 语音支持</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/23_series/23.502/" target="_blank" rel="noopener"><code>TS 23.502</code></a> §4.13.6 EPS Fallback</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/23_series/23.228/" target="_blank" rel="noopener"><code>TS 23.228</code></a> IMS 架构</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>EPS Fallback 的接续时延为什么比 VoNR 长？</summary><p>EPS Fallback 在呼叫建立过程中需要把 UE 从 5G 回落到 4G（通过重定向或切换），再在 LTE 上建立 VoLTE 承载，多了一次跨系统转换，因此接续时延更长；VoNR 直接在 5G 上建立语音 QoS 流。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-5g.html#n26">N26 接口是做什么的？没有它会怎样？</a></li><li><a href="../interview-5g.html#vonr-epsfb">VoNR 和 EPS Fallback 有什么区别？</a></li></ul>
       <h2>实操任务</h2><p>用支持 VoNR 的手机分别在开启和关闭 VoNR 时拨打电话，比较接续时延，并在日志中找到回落发生的时刻。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s5-paging.html">← 上一模块<br><span>5.2 服务请求与寻呼</span></a><a class="guide-next" href="s6-plan.html">下一模块 →<br><span>6.1 规划流程、目标与站址勘察</span></a></nav>

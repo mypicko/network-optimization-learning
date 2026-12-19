@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s4-registration.html#resource","name":"注册流程","description":"5G 移动通信「注册流程」：掌握初始注册的完整流程和每一步的目的；区分初始注册、移动性注册更新、周期性注册；理解 5G-GUTI 与 SUCI 在注册中的使用","url":"https://learn.promptso.top/5g/s4-registration.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 4：5G 核心网（5GC）","timeRequired":"PT4H","teaches":["掌握初始注册的完整流程和每一步的目的","区分初始注册、移动性注册更新、周期性注册","理解 5G-GUTI 与 SUCI 在注册中的使用"],"keywords":"Registration Request / Accept / Complete, 注册类型, 5G-GUTI, SUCI / SUPI, AMF 选择, UE 上下文","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 23.502","description":"§4.2.2.2 注册流程","url":"https://www.3gpp.org/ftp/Specs/archive/23_series/23.502/"},{"@type":"CreativeWork","name":"3GPP TS 24.501","description":"§5.5.1 注册过程（NAS）","url":"https://www.3gpp.org/ftp/Specs/archive/24_series/24.501/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"注册流程","item":"https://learn.promptso.top/5g/s4-registration.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s4-registration.html#quiz","mainEntity":[{"@type":"Question","name":"UE 首次注册时发 SUCI 而不是 SUPI，为什么？","acceptedAnswer":{"@type":"Answer","text":"SUPI（通常是 IMSI）是永久身份，明文传输会被窃听跟踪。SUCI 是用归属网络公钥加密后的 SUPI，只有归属网络（UDM 的 SIDF）能解密，解决了 4G 中 IMSI 明文暴露的隐私问题。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/23_series/23.502/" target="_blank" rel="noopener"><code>TS 23.502</code></a> §4.2.2.2 注册流程</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/24_series/24.501/" target="_blank" rel="noopener"><code>TS 24.501</code></a> §5.5.1 注册过程（NAS）</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>UE 首次注册时发 SUCI 而不是 SUPI，为什么？</summary><p>SUPI（通常是 IMSI）是永久身份，明文传输会被窃听跟踪。SUCI 是用归属网络公钥加密后的 SUPI，只有归属网络（UDM 的 SIDF）能解密，解决了 4G 中 IMSI 明文暴露的隐私问题。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-5g.html#registration">简述 5G 初始注册流程。</a></li></ul>
       <h2>实操任务</h2><p>在开源 5GC + 模拟终端（如 UERANSIM）环境中抓一次注册流程的包，按上图逐条对应 NAS 和 NGAP 消息。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s4-sba.html">← 上一模块<br><span>4.1 服务化架构与网元</span></a><a class="guide-next" href="s4-pdu.html">下一模块 →<br><span>4.3 PDU 会话建立</span></a></nav>

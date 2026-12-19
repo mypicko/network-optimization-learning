@@ -10,7 +10,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script src="../assets/theme.js?v=af7d24e7"></script>
-  <link rel="stylesheet" href="../assets/style.css?v=25d77c4a">
+  <link rel="stylesheet" href="../assets/style.css?v=05bb5e86">
   <script defer src="https://stats.promptso.top/tt.js" data-website-id="890e2f78-ac60-41a0-9685-b81ce6e13f74" data-domains="learn.promptso.top"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://learn.promptso.top/5g/s2-numerology.html#resource","name":"参数集、帧结构与 BWP","description":"5G 移动通信「参数集、帧结构与 BWP」：掌握 μ 与子载波间隔、时隙长度的对应关系；理解时隙格式与 TDD 上下行配比；理解 BWP（部分带宽）的设计目的","url":"https://learn.promptso.top/5g/s2-numerology.html","inLanguage":"zh-CN","learningResourceType":"教程","educationalLevel":"阶段 2：NR 空口物理层","timeRequired":"PT5H","teaches":["掌握 μ 与子载波间隔、时隙长度的对应关系","理解时隙格式与 TDD 上下行配比","理解 BWP（部分带宽）的设计目的"],"keywords":"SCS = 15 × 2^μ kHz, 帧 10 ms / 子帧 1 ms, 正常 CP 下每时隙 14 符号, 每子帧 2^μ 个时隙, PRB = 12 个子载波, FR1 最大 100 MHz / FR2 最大 400 MHz, TDD 帧结构（如 DDDSU）, BWP","isPartOf":{"@type":"Course","name":"5G 移动通信 学习路线","url":"https://learn.promptso.top/guide-5g.html","provider":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"}},"publisher":{"@type":"Organization","name":"通途","url":"https://learn.promptso.top/"},"isAccessibleForFree":true,"citation":[{"@type":"CreativeWork","name":"3GPP TS 38.211","description":"§4.2 参数集；§4.3 帧结构","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.211/"},{"@type":"CreativeWork","name":"3GPP TS 38.213","description":"§11.1 时隙格式配置","url":"https://www.3gpp.org/ftp/Specs/archive/38_series/38.213/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://learn.promptso.top/"},{"@type":"ListItem","position":2,"name":"5G 移动通信 学习路线","item":"https://learn.promptso.top/guide-5g.html"},{"@type":"ListItem","position":3,"name":"参数集、帧结构与 BWP","item":"https://learn.promptso.top/5g/s2-numerology.html"}]},{"@type":"FAQPage","@id":"https://learn.promptso.top/5g/s2-numerology.html#quiz","mainEntity":[{"@type":"Question","name":"SCS = 30 kHz 时，一个时隙多长？一个子帧有几个时隙？","acceptedAnswer":{"@type":"Answer","text":"μ = 1，每个子帧 2 个时隙，时隙长 0.5 ms，每时隙 14 个符号（正常 CP）。"}},{"@type":"Question","name":"为什么需要 BWP？","acceptedAnswer":{"@type":"Answer","text":"5G 载波可达 100 MHz 甚至 400 MHz，要求所有终端都在全带宽收发既耗电又不必要。BWP 让终端只在部分带宽上工作，可按业务量切换，节省功耗，也便于支持不同能力的终端。"}}]}]}</script>
 </head>
@@ -19,7 +19,7 @@
     <div class="wrap">
       <a class="brand" href="../index.html"><img class="brand-logo" src="../favicon.svg" alt="" width="24" height="24">通途</a>
       <span class="tagline">通信人的系统学习路线</span>
-      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
+      <nav class="site-nav"><a href="../quickstart.html?t=5g">快速入门</a><a href="../glossary.html">术语表</a><a href="../tools.html">工具箱</a><a href="../cases.html">案例库</a><a href="../interview.html">面试题</a><a href="../exam.html">模拟考试</a><a href="../notes.html">我的笔记</a></nav>
       <form class="site-search" role="search" action="../search.html"><input type="search" name="q" placeholder="搜索（按 / 键）" aria-label="站内搜索"></form>
     </div>
   </header>
@@ -37,6 +37,7 @@
     </div>
       <h2>规范出处</h2><ul><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.211/" target="_blank" rel="noopener"><code>TS 38.211</code></a> §4.2 参数集；§4.3 帧结构</li><li><a href="https://www.3gpp.org/ftp/Specs/archive/38_series/38.213/" target="_blank" rel="noopener"><code>TS 38.213</code></a> §11.1 时隙格式配置</li></ul>
       <h2>自测题</h2><details class="quiz"><summary>SCS = 30 kHz 时，一个时隙多长？一个子帧有几个时隙？</summary><p>μ = 1，每个子帧 2 个时隙，时隙长 0.5 ms，每时隙 14 个符号（正常 CP）。</p></details><details class="quiz"><summary>为什么需要 BWP？</summary><p>5G 载波可达 100 MHz 甚至 400 MHz，要求所有终端都在全带宽收发既耗电又不必要。BWP 让终端只在部分带宽上工作，可按业务量切换，节省功耗，也便于支持不同能力的终端。</p></details>
+      <h2>相关面试题</h2><ul><li><a href="../interview-5g.html#nr-vs-lte">5G 空口和 4G 相比，主要变了什么？</a></li><li><a href="../interview-5g.html#why-scs">5G 为什么要支持多种子载波间隔？</a></li><li><a href="../interview-5g.html#bwp-types">BWP 有哪几种？什么情况下会切换？</a></li><li><a href="../interview-5g.html#tdd-pattern">2.5 ms 双周期和 5 ms 单周期的帧结构有什么区别？</a></li></ul>
       <h2>实操任务</h2><p>根据你所在网络的 TDD 配置（如 2.5 ms 双周期或 5 ms 单周期），画出一个周期内的 D/S/U 时隙分布，并估算上下行资源比例。</p>
     </article>
     <nav class="guide-pager" aria-label="上一个、下一个模块"><a class="guide-prev" href="s1-deploy.html">← 上一模块<br><span>1.3 部署方式：NSA 与 SA</span></a><a class="guide-next" href="s2-ssb.html">下一模块 →<br><span>2.2 SSB 与小区搜索</span></a></nav>

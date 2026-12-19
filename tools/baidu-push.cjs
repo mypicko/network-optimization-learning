@@ -4,7 +4,7 @@
 //       node tools/baidu-push.cjs --dry-run                  只列出今天会推哪些网址，不联网、不需要令牌
 // 环境变量：BAIDU_PUSH_TOKEN  推送令牌（百度后台「普通收录 → API提交」示例里 token= 后面那串），是密钥，只放 GitHub Secrets
 //           BAIDU_PUSH_LIMIT  每天推几条，默认 10（新站的常见额度；API 提交和手动提交共用额度）
-// 选网址：从 sitemap.xml 读出全部网址，按「首页 → 学习路线目录 → 术语表 → 各模块页 → 其他」排序，
+// 选网址：从 sitemap.xml 读出全部网址，按「首页 → 学习路线目录、面试题 → 术语表 → 各模块页 → 其他」排序，
 //         每天从上次的位置往后取一批，推完一轮再从头开始；位置按日期算，不需要记录推送进度。重复推送不影响收录。
 // 安全：令牌只拼进请求地址，不打印；请求失败时也不输出含令牌的地址。
 const fs = require("fs");
@@ -26,7 +26,7 @@ function sitemapUrls(xml) {
 function rank(url) {
   const p = url.slice(SITE.length);
   if (p === "/" || p === "") return 0;
-  if (/^\/guide-[a-z0-9]+\.html$/.test(p)) return 1;
+  if (/^\/(guide|interview)(-[a-z0-9]+)?\.html$/.test(p)) return 1;
   if (p === "/glossary.html") return 2;
   if (/^\/(5g|lte|ims)\/[^/]+\.html$/.test(p)) return 3;
   return 4;
